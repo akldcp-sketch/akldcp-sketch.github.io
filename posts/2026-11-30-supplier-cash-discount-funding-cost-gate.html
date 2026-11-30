@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛 - 扶摇</title>
+  <meta name="description" content="供应商早付折扣别按折扣率拍板，要换算成等效年化资金成本。六家、年采购 7,390 万元算例：2/10 net 60 折成 14.90%，条款横跨 12.41% 到 29.71%；全额吃下年净 75.5 万元，现金只有 500 万元时按每元现金净收益排队留 55.38 万元。附零依赖脚本。">
+  <meta property="og:title" content="供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛 - 扶摇">
+  <meta property="og:description" content="供应商早付折扣别按折扣率拍板，要换算成等效年化资金成本。六家、年采购 7,390 万元算例：2/10 net 60 折成 14.90%，条款横跨 12.41% 到 29.71%；全额吃下年净 75.5 万元，现金只有 500 万元时按每元现金净收益排队留 55.38 万元。附零依赖脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛 - 扶摇">
+  <meta name="twitter:description" content="供应商早付折扣别按折扣率拍板，要换算成等效年化资金成本。六家、年采购 7,390 万元算例：2/10 net 60 折成 14.90%，条款横跨 12.41% 到 29.71%；全额吃下年净 75.5 万元，现金只有 500 万元时按每元现金净收益排队留 55.38 万元。附零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html"},"headline":"供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛","description":"供应商早付折扣别按折扣率拍板，要换算成等效年化资金成本。六家、年采购 7,390 万元算例：2/10 net 60 折成 14.90%，条款横跨 12.41% 到 29.71%；全额吃下年净 75.5 万元，现金只有 500 万元时按每元现金净收益排队留 55.38 万元。附零依赖脚本。","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"早付折扣,现金折扣,等效年化资金成本,账期,供应商谈判,资金占用,商业操盘,跨境电商"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛","item":"https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html"},"headline":"Do Not Price Early-Pay Discounts by the Discount Rate: The Equivalent Funding-Cost Gate","description":"Early-pay discounts should not be judged by the discount rate but converted into an equivalent annual funding cost. Six suppliers, 73.90 million yuan of annual spend: 2/10 net 60 works out to 14.90%, terms range 12.41% to 29.71%, taking all of them nets 755,000 yuan against 7.597 million yuan of cash. With only 5 million available, ranking by net gain per yuan of cash keeps 553,800 yuan, ranking by spend keeps 504,500 - a 49,300-yuan gap. Zero-dependency script included.","inLanguage":"en","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"早付折扣,现金折扣,等效年化资金成本,账期,供应商谈判,资金占用,商业操盘,跨境电商"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Price Early-Pay Discounts by the Discount Rate: The Equivalent Funding-Cost Gate","item":"https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.paygate.title">供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛</h1>
+        <p class="post-meta"><time datetime="2026-11-30">2026-11-30</time> · <span data-i18n="post.paygate.tag">商业操盘</span></p>
+<div class="post-body">
+        <p data-i18n="post.paygate.lead">折扣率 2% 看着是个小数字，折成资金价格是 14.90%——我方供应链贷款利率 5.6% 的 2.66 倍。六家供应商、年采购 7,390 万元的算例：五家给了早付折扣，条款从「1%/10 天/net 30」到「3%/7 天/net 45」，等效年化横跨 12.41% 到 29.71%，五家全部过线。全额吃下年净收益 75.5 万元，占用现金 759.8 万元，现金收益率 9.94%。但现金只有 500 万元，按每元现金净收益排队留 55.38 万元，按采购额排队只留 50.45 万元，差 4.93 万元。一笔 0.12% 的购汇点差把面料供应商从第二顺位打到第四顺位。折扣不是优惠，是有价格的短贷。</p>
+        <h2 data-i18n="post.paygate.h1">一、2% 的折扣是 14.90% 的资金价格：先换量纲再谈值不值</h2>
+        <p data-i18n="post.paygate.p1a">六家供应商、年采购 7,390 万元，其中五家给了早付折扣条款，覆盖 6,410 万元。折扣率从 1% 到 3%，看着都在「小数点后一位」的量级，实际资金价格差了三倍多。把每一条折成等效年化成本，区间 12.41% 到 29.71%，全部高于我方 5.6% 的资金成本。</p>
+        <p data-i18n="post.paygate.p1b">换算的意义是把量纲统一。折扣率 2% 是一次性让利比例，贷款利率 5.6% 是年化资金价格，两个数直接比，等于拿米比公斤。唯一的共同尺度是年化：放弃折扣等于按 d ÷ (1 − d) × 365 ÷ (N − D) 的利率借钱给供应商。2/10 net 60 折出来是 14.90%，是我方融资成本的 2.66 倍——这不是折扣，是高息短贷。</p>
+        <p data-i18n="post.paygate.p1c">反向的一笔同样要算。塑胶件供应商没有折扣，只有净 45 天账期，看起来「没有优惠」。但账期本身是免费资金：980 万元采购、45 天占用、按 5.6% 计，一年价值 6.8 万元。账期的价值不是零，折扣的成本也不是零，两边都要入账，否则表上永远只有一个方向的钱。</p>
+        <h2 data-i18n="post.paygate.h2">二、最低可接受折扣 d*：账期差 20 天要 0.31%，75 天要 1.14%</h2>
+        <p data-i18n="post.paygate.p2a">把不等式反过来解，得到门槛 d* = r × gap ÷ (365 + r × gap)，其中 gap = N − D。它回答的是：在这条账期上，供应商至少要给多少，早付才不亏。r 取 5.6% 时，gap 20 天对应 0.306%，38 天 0.580%，45 天 0.686%，60 天 0.912%，75 天 1.138%。</p>
+        <pre class="formula"><code>E   = d / (1 - d) * 365 / gap          # equivalent annual cost of skipping the discount
+d*  = r * gap / (365 + r * gap)        # smallest discount worth taking
+C   = spend * (1 - d) * gap / 365      # cash tied up by paying early
+net = spend * d - C * r - fx_spend * spread   # net gain, spread only on USD terms
+rule: take the discount iff E &gt; r ; queue by net / C</code></pre>
+        <p data-i18n="post.paygate.p2b">门槛的方向常被搞反。团队直觉是「折扣越大越该拿」，实际 gap 越大门槛越高——早付占用的时间更长，同样的折扣被摊到更多天数上，年化收益反而被稀释。3% 配 75 天折成 15.05%，3% 配 38 天折成 29.71%，折扣率一模一样，资金价格差一倍。</p>
+        <p data-i18n="post.paygate.p2c">这张门槛表可以直接当谈判底稿。供应商报 1/10 net 30，你回一句就够：按 5.6% 的资金成本，这条账期上 0.31% 就该早付，1% 是你多付的价格；要么把净期拉到 45 天、折扣不变，要么折扣降到 0.9% 换净 60 天。谈判里最有分量的不是拒绝，是报出对方条款的真实年化。</p>
+        <h2 data-i18n="post.paygate.h3">三、六家条款横着比：12.41% 到 29.71%，五家过线</h2>
+        <p data-i18n="post.paygate.p3a">表 1 按等效年化排序。三条要读出来：第一，折扣率最高的不是最贵的——辅料 3% 配 38 天折成 29.71% 最贵，包装 2% 配 60 天只有 12.41% 最便宜，2% 的条款比 1% 的（电子模组 18.43%）还便宜，因为它多买了 40 天。第二，五家全部过线，但过线只说明该考虑，不等于该全做，净收益在第四节。第三，唯一不过线的是无折扣的净 45 天，它的价值要单独记为免费融资 6.8 万元，不能被当成零。</p>
+        <p class="table-cap" data-i18n="post.paygate.t1cap">表 1：六家供应商条款的等效年化资金成本（基准资金成本 r = 5.6%）。判定按等效成本是否高于 r。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.paygate.t1c0">供应商</th><th data-i18n="post.paygate.t1c1">条款 d/D/N</th><th data-i18n="post.paygate.t1c2">账期差 gap</th><th data-i18n="post.paygate.t1c3">等效年化</th><th data-i18n="post.paygate.t1c4">年采购额</th><th data-i18n="post.paygate.t1c5">判定</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>fasterners 五金件</td><td>2%/10/60</td><td>50</td><td>14.90%</td><td>1,860 万元</td><td>过线</td></tr>
+              <tr><td>fabric 面料（美元）</td><td>3%/15/90</td><td>75</td><td>15.05%</td><td>1,240 万元</td><td>过线</td></tr>
+              <tr><td>modules 电子模组</td><td>1%/10/30</td><td>20</td><td>18.43%</td><td>2,350 万元</td><td>过线</td></tr>
+              <tr><td>packaging 包装（美元）</td><td>2%/30/90</td><td>60</td><td>12.41%</td><td>640 万元</td><td>过线</td></tr>
+              <tr><td>trim 辅料</td><td>3%/7/45</td><td>38</td><td>29.71%</td><td>320 万元</td><td>过线</td></tr>
+              <tr><td>plastics 塑胶件</td><td>无折扣/net 45</td><td>45</td><td>0.00%</td><td>980 万元</td><td>不过线</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.paygate.h4">四、过线不等于该做：净收益要扣资金占用与购汇点差</h2>
+        <p data-i18n="post.paygate.p4a">净收益 = 采购额 × d − 早付占用现金 × r − 外币采购额 × 点差。早付占用的不是全额采购额，而是 采购额 × (1 − d) × gap ÷ 365：这笔钱本来也要付，早付只是把付款日往前挪了 gap 天。把全额采购额当成占用，会把收益率算低一半，也会把该做的条款算成不该做。</p>
+        <p data-i18n="post.paygate.p4b">五家合计净收益 75.5 万元，占用现金 759.8 万元，现金收益率 9.94%，比 5.6% 的资金成本高 4.34 个百分点。这 4.34 个点才是早付折扣的真实利差，折扣率本身不是。财务汇报里写「折扣率 2%」，等于把利润和价格混为一谈。</p>
+        <p data-i18n="post.paygate.p4c">被低估的是点差。面料与包装以美元结算，购汇点差 0.12%：面料 1,240 万元采购对应 1.49 万元，包装 640 万元对应 0.77 万元。看着可以忽略，但面料这一点差把每元现金净收益从 9.45% 压到 8.85%，顺位从第二掉到第四，输给了没有点差的五金件 9.30%。跨境早付的第一道检查是结算币种，不是折扣率。</p>
+        <p class="table-cap" data-i18n="post.paygate.t2cap">表 2：净收益与每元现金净收益（元/年，按每元现金净收益排序）。早付占用 = 采购额 × (1 − d) × gap ÷ 365。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.paygate.t2c0">供应商</th><th data-i18n="post.paygate.t2c1">折扣收益</th><th data-i18n="post.paygate.t2c2">早付占用现金</th><th data-i18n="post.paygate.t2c3">购汇点差</th><th data-i18n="post.paygate.t2c4">净收益</th><th data-i18n="post.paygate.t2c5">每元现金净收益</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>trim 辅料</td><td>9.6 万元</td><td>32.3 万元</td><td>—</td><td>7.79 万元</td><td>24.11%</td></tr>
+              <tr><td>modules 电子模组</td><td>23.5 万元</td><td>127.5 万元</td><td>—</td><td>16.36 万元</td><td>12.83%</td></tr>
+              <tr><td>fasteners 五金件</td><td>37.2 万元</td><td>249.7 万元</td><td>—</td><td>23.22 万元</td><td>9.30%</td></tr>
+              <tr><td>fabric 面料</td><td>37.2 万元</td><td>247.2 万元</td><td>1.49 万元</td><td>21.87 万元</td><td>8.85%</td></tr>
+              <tr><td>packaging 包装</td><td>12.8 万元</td><td>103.1 万元</td><td>0.77 万元</td><td>6.29 万元</td><td>6.07%</td></tr>
+              <tr><td>合计</td><td>120.3 万元</td><td>759.8 万元</td><td>2.26 万元</td><td>75.53 万元</td><td>9.94%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.paygate.h5">五、现金只有 500 万：按每元现金收益排队，比按采购额多赚 4.93 万元</h2>
+        <p data-i18n="post.paygate.p5a">五家全做要 759.8 万元现金，实际可动用 500 万元。问题于是从「哪些值得做」变成「先做哪些」——这是两个完全不同的问题，而多数团队只用一张表回答。</p>
+        <p data-i18n="post.paygate.p5b">按每元现金净收益排序：辅料 24.11% → 电子模组 12.83% → 五金件 9.30% → 面料 8.85% → 包装 6.07%。500 万元现金前四家吃到 409.5 万元，剩下 90.5 万元给面料（覆盖 36.6%），净收益 55.38 万元，现金收益率 11.08%，比全量做的 9.94% 高 1.14 个百分点——现金越紧，边际收益率越高。</p>
+        <p data-i18n="post.paygate.p5c">按采购额排序（团队最常见的做法）会先做电子模组和五金件，两家占 377.2 万元，剩 122.8 万元给面料（覆盖 49.7%），净收益 50.45 万元，现金收益率 10.09%。同样的 500 万元，两种排法差 4.93 万元、9.8%。排序不产生新钱，它只决定同样的钱花在哪。</p>
+        <p data-i18n="post.paygate.p5d">一个容易误读的点：包装每元现金净收益 6.07%，比其他四家低，但仍高于 5.6% 的资金成本。它不是不该做，是排在最后——现金宽松时它就是白捡的利差。排序的末位不等于否决位，把两者混起来，团队会把排队问题当成价值判断。</p>
+        <p class="table-cap" data-i18n="post.paygate.t3cap">表 3：500 万元现金在两种排序口径下的分配结果。覆盖比例不足 100% 表示该条款只做一部分额度。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.paygate.t3c0">排序口径</th><th data-i18n="post.paygate.t3c1">顺序与覆盖</th><th data-i18n="post.paygate.t3c2">动用现金</th><th data-i18n="post.paygate.t3c3">净收益</th><th data-i18n="post.paygate.t3c4">现金收益率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>按每元现金净收益</td><td>辅料 100% → 电子模组 100% → 五金件 100% → 面料 36.6%</td><td>500.0 万元</td><td>55.38 万元</td><td>11.08%</td></tr>
+              <tr><td>按采购额</td><td>电子模组 100% → 五金件 100% → 面料 49.7% → 包装 0%</td><td>500.0 万元</td><td>50.45 万元</td><td>10.09%</td></tr>
+              <tr><td>差额</td><td>—</td><td>—</td><td>4.93 万元</td><td>0.99pp</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.paygate.h6">六、折扣换净价：把 14.90% 的条款换成 4.41% 的双赢结构</h2>
+        <p data-i18n="post.paygate.p6a">五金件 2/10 net 60，我方净赚 23.22 万元，代价是占用 249.7 万元、按 14.90% 的价格借钱给上游。这门生意能做，但它不是最优解。最优解是让供应商把折扣改成净价让利。</p>
+        <p data-i18n="post.paygate.p6b">提一个替代条款：账期保持 net 60，净价降 0.60%。我方拿到无条件 0.60%（11.2 万元/年），零资金占用，等效年化 4.41%，低于 5.6% 的资金成本；供应商的现金成本从 37.2 万元降到 11.2 万元。同一个账面让步，双方都更便宜，因为跳过了借钱这一环。</p>
+        <p data-i18n="post.paygate.p6c">这也是谈判的锚点顺序：先谈账期（不加价延长净期），再谈净价（把折扣折成降价），最后才是折扣。折扣排在最后，因为接受折扣等于我方按 14.90% 借钱给上游，只在现金确实宽裕、净价谈不动时才用它。反过来，供应商坚持给折扣时，第二个问题应当是：这个折扣能不能折成净价、账期不变？</p>
+        <h2 data-i18n="post.paygate.h7">七、可复现脚本：零依赖，跑一遍复现三张表</h2>
+        <p data-i18n="post.paygate.p7a">脚本只用标准库，六家条款与参数硬编码在表里，输出即上面三张表与两种排序的差额。把自己供应商的条款、年采购额、资金成本、点差换进去，就能拿到自己的门槛与顺位。三点注意：率一律用小数；早付占用按 (1 − d) × gap ÷ 365 而不是全额；外币条款必须带点差。</p>
+        <pre><code># cash_discount_gate.py - early-pay discount read as an annual funding cost
+R_FUND = 0.056      # marginal cost of cash: supply-chain loan, annualised
+FX_SPREAD = 0.0012  # acquisition spread on USD-settled POs
+CASH = 5_000_000    # cash actually available for early payment
+
+# supplier, (d, discount day, net day), annual spend, usd settled
+BOOK = [
+    ("fasteners", 0.02, 10, 60, 18_600_000, False),
+    ("fabric",    0.03, 15, 90, 12_400_000, True),
+    ("modules",   0.01, 10, 30, 23_500_000, False),
+    ("packaging", 0.02, 30, 90,  6_400_000, True),
+    ("plastics",  0.00,  0, 45,  9_800_000, False),
+    ("trim",      0.03,  7, 45,  3_200_000, False),
+]
+
+def equiv_annual_cost(d, disc_day, net_day):
+    """Price of NOT taking the discount, annualised on the cash freed."""
+    if d &lt;= 0 or net_day &lt;= disc_day:
+        return 0.0
+    return d / (1 - d) * 365 / (net_day - disc_day)
+
+def min_discount(r, net_day, disc_day):
+    """Smallest concession worth taking at funding cost r."""
+    gap = net_day - disc_day
+    return r * gap / (365 + r * gap) if gap &gt; 0 else 1.0
+
+rows = []
+for name, d, dd, nd, spend, usd in BOOK:
+    cost = equiv_annual_cost(d, dd, nd)
+    take = cost &gt; R_FUND
+    gain = spend * d
+    cash_used = spend * (1 - d) * (nd - dd) / 365
+    fx = spend * FX_SPREAD if (usd and take) else 0.0
+    net = gain - cash_used * R_FUND - fx
+    rows.append((name, spend, cash_used, net, net / cash_used if cash_used else 0))
+    print(f"{name:10s} {d:.0%}/{dd}/{nd} equiv={cost:6.2%} take={take} "
+          f"cash={cash_used/1e4:7.1f}w net={net/1e4:7.1f}w per-yuan={net/cash_used:6.2%}")
+
+live = [r for r in rows if r[3] &gt; 0]
+print(f"\nnet {sum(r[3] for r in live)/1e4:.2f}w on cash {sum(r[2] for r in live)/1e4:.1f}w "
+      f"yield {sum(r[3] for r in live)/sum(r[2] for r in live):.2%}")
+
+def allocate(order, cash):
+    used = kept = 0.0
+    for r in order:
+        take = min(r[2], cash - used)
+        kept += r[3] * take / r[2]
+        used += take
+        if used &gt;= cash - 1:
+            break
+    return kept, used
+
+for label, order in (("per-yuan", sorted(live, key=lambda x: -x[4])),
+                     ("by-spend", sorted(live, key=lambda x: -x[1]))):
+    kept, used = allocate(order, CASH)
+    print(f"{label:9s} kept {kept/1e4:6.2f}w on {used/1e4:.1f}w  yield {kept/used:.2%}")
+
+print("\ngate d* at r=5.6%:", "  ".join(
+    f"gap{g}:{min_discount(R_FUND, g + 10, 10):.3%}" for g in (20, 38, 45, 60, 75)))</code></pre>
+        <h2 data-i18n="post.paygate.h8">八、落地口径：把 d* 与每元现金净收益写进付款审批表</h2>
+        <ol>
+          <li data-i18n="post.paygate.li1">付款审批表加三列：等效年化资金成本、最低可接受折扣 d*、每元现金净收益。三列齐了，早付折扣从「财务说划算」变成可比、可排序、可复盘的数字。</li>
+          <li data-i18n="post.paygate.li2">资金成本用边际成本，不用账面平均成本。5.6% 是供应链贷款的实际价格；换成集团平均融资成本会把门槛压低，导致该拒的折扣被接了。</li>
+          <li data-i18n="post.paygate.li3">外币条款先查点差再算折扣。0.12% 在 1,240 万元采购上是 1.49 万元，足够改变顺位；结算币种是排序的第一道筛子。</li>
+          <li data-i18n="post.paygate.li4">现金受限时按每元现金净收益排队，不按采购额。500 万元的分法差 4.93 万元，差的是排序，不是谈判。</li>
+          <li data-i18n="post.paygate.li5">优先级是账期 &gt; 净价 &gt; 折扣。折扣是最后手段，因为它等于按 14.90% 借钱给上游；净价让利没有资金占用，是同等让利里最便宜的一种。</li>
+        </ol>
+</div>
+      </div>
+    </article>
+  </main>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

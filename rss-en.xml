@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Price Early-Pay Discounts by the Discount Rate: The Equivalent Funding-Cost Gate</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>Early-pay discounts should not be judged by the discount rate but converted into an equivalent annual funding cost. Six suppliers, 73.90 million yuan of annual spend: 2/10 net 60 works out to 14.90%, terms range 12.41% to 29.71%, taking all of them nets 755,000 yuan against 7.597 million yuan of cash. With only 5 million available, ranking by net gain per yuan of cash keeps 553,800 yuan, ranking by spend keeps 504,500 - a 49,300-yuan gap. Zero-dependency script included.</description>
+    </item>
     <item>
       <title>Stop Capping Returns at an Industry Average: The Reverse-Cost and Salvage Gate</title>
       <link>https://akldcp-sketch.github.io/posts/2026-11-28-return-rate-net-profit-gate.html</link>

@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-11-30-supplier-cash-discount-funding-cost-gate",
+    en: { title: "Do Not Price Early-Pay Discounts by the Discount Rate: The Equivalent Funding-Cost Gate", summary: "Early-pay discounts should not be judged by the discount rate but converted into an equivalent annual funding cost. Six suppliers, 73.90 million yuan of annual spend: 2/10 net 60 works out to 14.90%, terms range 12.41% to 29.71%, taking all of them nets 755,000 yuan against 7.597 million yuan of cash. With only 5 million available, ranking by net gain per yuan of cash keeps 553,800 yuan, ranking by spend keeps 504,500 - a 49,300-yuan gap. Zero-dependency script included." },
+    title: "供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛",
+    date: "2026-11-30",
+    tag: "商业操盘",
+    summary: "供应商早付折扣不该按折扣率拍板，要换算成等效年化资金成本。六家供应商、年采购 7,390 万元算例：2/10 net 60 折成 14.90%，条款横跨 12.41% 到 29.71%；全额吃下年净收益 75.5 万元、占用现金 759.8 万元，现金只有 500 万元时按每元现金净收益排队留 55.38 万元，按采购额排队只留 50.45 万元。附零依赖脚本。"
+  },
+  {
     file: "2026-11-28-return-rate-net-profit-gate",
     en: { title: "Stop Capping Returns at an Industry Average: The Reverse-Cost and Salvage Gate", summary: "Return-rate caps borrowed from industry averages are guesses. This piece derives the cap from reverse cost and salvage value: six SKUs, 36.35 million yuan of annual GMV, 62.37 to 329.14 yuan lost per return, break-even thresholds of 21.3% to 30.7% and margin-floor thresholds of just 12.8% to 18.4%. The womenswear line at 24% sits flush against break-even with 10,900 yuan left, carrying 43.7% of site-wide return losses. Rank fixes by units times loss and 501,876 yuan a year comes back free." },
     title: "退货率别按行业均值定上限：逆向成本与残值回收的净利闸门",

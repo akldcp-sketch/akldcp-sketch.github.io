@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>供应商早付折扣不该按折扣率拍板，要换算成等效年化资金成本。六家供应商、年采购 7,390 万元算例：2/10 net 60 折成 14.90%，条款横跨 12.41% 到 29.71%；全额吃下年净收益 75.5 万元、占用现金 759.8 万元，现金只有 500 万元时按每元现金净收益排队留 55.38 万元，按采购额排队只留 50.45 万元。附零依赖脚本。</description>
+    </item>
     <item>
       <title>退货率别按行业均值定上限：逆向成本与残值回收的净利闸门</title>
       <link>https://akldcp-sketch.github.io/posts/2026-11-28-return-rate-net-profit-gate.html</link>
