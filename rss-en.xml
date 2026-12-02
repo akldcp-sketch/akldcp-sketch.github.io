@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Sign Off an AI Skill-Pack Rewrite by Overall Pass Rate: The Paired Discordant Cells and the McNemar Gate</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Skill Pack</category>
+      <description>Do not sign off an AI skill-pack rewrite by overall pass rate; count only the two discordant cells. A 300-item case: pass rate 84.0% to 87.0%, four cells 231 pass both / 18 fail both / 21 old-only / 30 new-only, a net difference of just 9 items. The exact two-sided binomial test over 51 discordant items gives p = 0.2624, not significant, while an uncorrected chi-square understates it at 0.2076. Significance needs 33 to 18; six rules shipped together push the Bonferroni gate to 70.6%, and making three points stand up needs 1,481 items. Zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Price Early-Pay Discounts by the Discount Rate: The Equivalent Funding-Cost Gate</title>
       <link>https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html</link>

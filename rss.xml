@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 技能包</category>
+      <description>AI 技能包改版别用整体通过率验收，只算新旧两版判定不一致的两格。300 题算例：通过率 84.0% 升到 87.0%，四格 231 都过 / 18 都不过 / 21 旧过新不过 / 30 新过旧不过，净差只有 9 道；51 个不一致样本精确二项 p 值 0.2624，判不了显著，未校正卡方把 p 低估到 0.2076；判显著需 33 比 18，6 条规则齐发的 Bonferroni 门槛抬到 70.6%，想站住 3 个百分点得 1,481 题。附零依赖脚本。</description>
+    </item>
     <item>
       <title>供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛</title>
       <link>https://akldcp-sketch.github.io/posts/2026-11-30-supplier-cash-discount-funding-cost-gate.html</link>

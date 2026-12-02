@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-02-skill-pack-mcnemar-paired-gate",
+    en: { title: "Do Not Sign Off an AI Skill-Pack Rewrite by Overall Pass Rate: The Paired Discordant Cells and the McNemar Gate", summary: "Do not sign off an AI skill-pack rewrite by overall pass rate; count only the two discordant cells. A 300-item case: pass rate 84.0% to 87.0%, four cells 231 pass both / 18 fail both / 21 old-only / 30 new-only, a net difference of just 9 items. The exact two-sided binomial test over 51 discordant items gives p = 0.2624, not significant, while an uncorrected chi-square understates it at 0.2076. Significance needs 33 to 18; six rules shipped together push the Bonferroni gate to 70.6%, and making three points stand up needs 1,481 items. Zero-dependency script included." },
+    title: "AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛",
+    date: "2026-12-02",
+    tag: "AI 技能包",
+    summary: "AI 技能包改版别用整体通过率验收，只算新旧两版判定不一致的两格。300 题算例：通过率 84.0% 升到 87.0%，四格 231 都过 / 18 都不过 / 21 旧过新不过 / 30 新过旧不过，净差只有 9 道；51 个不一致样本精确二项 p 值 0.2624，判不了显著，未校正卡方把 p 低估到 0.2076；判显著需 33 比 18，6 条规则齐发的 Bonferroni 门槛抬到 70.6%，想站住 3 个百分点得 1,481 题。附零依赖脚本。"
+  },
+  {
     file: "2026-11-30-supplier-cash-discount-funding-cost-gate",
     en: { title: "Do Not Price Early-Pay Discounts by the Discount Rate: The Equivalent Funding-Cost Gate", summary: "Early-pay discounts should not be judged by the discount rate but converted into an equivalent annual funding cost. Six suppliers, 73.90 million yuan of annual spend: 2/10 net 60 works out to 14.90%, terms range 12.41% to 29.71%, taking all of them nets 755,000 yuan against 7.597 million yuan of cash. With only 5 million available, ranking by net gain per yuan of cash keeps 553,800 yuan, ranking by spend keeps 504,500 - a 49,300-yuan gap. Zero-dependency script included." },
     title: "供应商早付折扣别按折扣率拍板：等效年化资金成本的取舍门槛",

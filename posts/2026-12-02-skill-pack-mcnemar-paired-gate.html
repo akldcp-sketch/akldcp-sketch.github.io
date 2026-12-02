@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛 - 扶摇</title>
+  <meta name="description" content="AI 技能包改版别凭整体通过率验收，只算新旧两版不一致的两格。300 题算例：84.0% 到 87.0%，四格 231/18/21/30，51 个不一致样本精确二项 p 值 0.2624，判不了显著；未校正卡方把 p 低估到 0.2076。判显著需 33 比 18，站住 3 个百分点需 1,481 题。">
+  <meta property="og:title" content="AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛 - 扶摇">
+  <meta property="og:description" content="AI 技能包改版别凭整体通过率验收，只算新旧两版不一致的两格。300 题算例：84.0% 到 87.0%，四格 231/18/21/30，51 个不一致样本精确二项 p 值 0.2624，判不了显著；未校正卡方把 p 低估到 0.2076。判显著需 33 比 18，站住 3 个百分点需 1,481 题。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛 - 扶摇">
+  <meta name="twitter:description" content="AI 技能包改版别凭整体通过率验收，只算新旧两版不一致的两格。300 题算例：84.0% 到 87.0%，四格 231/18/21/30，51 个不一致样本精确二项 p 值 0.2624，判不了显著；未校正卡方把 p 低估到 0.2076。判显著需 33 比 18，站住 3 个百分点需 1,481 题。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html"},"headline":"AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛","description":"AI 技能包改版别凭整体通过率验收，只算新旧两版不一致的两格。300 题算例：84.0% 到 87.0%，四格 231/18/21/30，51 个不一致样本精确二项 p 值 0.2624，判不了显著；未校正卡方把 p 低估到 0.2076。判显著需 33 比 18，站住 3 个百分点需 1,481 题。","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI 技能包实战","keywords":"AI技能包,提示词工程,McNemar检验,配对检验,评测样本量,显著性检验,消融实验,AI技能包实战"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI技能包实战","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛","item":"https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html"},"headline":"Do Not Sign Off an AI Skill-Pack Rewrite by Overall Pass Rate: The Paired Discordant Cells and the McNemar Gate","description":"Do not sign off an AI skill-pack rewrite by overall pass rate; count only the two discordant cells. A 300-item case: pass rate 84.0% to 87.0%, four cells 231/18/21/30, exact two-sided p = 0.2624 over 51 discordant items, not significant; an uncorrected chi-square understates p at 0.2076. Significance needs 33 to 18, and three points needs 1,481 items. Zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI Skill Pack in Practice","keywords":"AI技能包,提示词工程,McNemar检验,配对检验,评测样本量,显著性检验,消融实验,AI技能包实战"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI Skill Pack","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"Do Not Sign Off an AI Skill-Pack Rewrite by Overall Pass Rate: The Paired Discordant Cells and the McNemar Gate","item":"https://akldcp-sketch.github.io/posts/2026-12-02-skill-pack-mcnemar-paired-gate.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../ai-skill-practice.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.mcnemar.title">AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛</h1>
+        <p class="post-meta"><time datetime="2026-12-02">2026-12-02</time> · <span data-i18n="post.mcnemar.tag">AI 技能包实战</span></p>
+        <p data-i18n="post.mcnemar.lead">300 道评测题、新旧两版各跑一遍：整体通过率从 84.0% 升到 87.0%，周报上就写成「提升 3 个百分点」。拆成四格是 231 道都过、18 道都不过、21 道旧过新不过、30 道旧不过新过——真正提供证据的只有 51 道判定翻转的题。精确二项检验 p = 0.2624，判不了显著；未做连续性校正的卡方把 p 低估到 0.2076。51 个不一致样本要判显著需要 33 比 18。想让 3 个百分点的差异站住，按 power 0.8 需 1,481 道题。附零依赖脚本。</p>
+        <h2 data-i18n="post.mcnemar.h1">一、84.0% 到 87.0%：那 3 个百分点里只有 51 道题在动</h2>
+        <p data-i18n="post.mcnemar.p1a">300 道题，旧版过 231 + 21 = 252 道，新版过 231 + 30 = 261 道，84.0% 对 87.0%。算术没错，错在它被当成了证据。</p>
+        <p data-i18n="post.mcnemar.p1b">249 道题（231 都过 + 18 都不过）两版判定完全一致，对「谁更好」零信息。它们唯一的作用是把分母撑大：同一个结果被数了两遍，然后相减，差值再摊到 300 上，看起来稳，其实没多出一份证据。</p>
+        <p data-i18n="post.mcnemar.p1c">净差是 30 − 21 = 9 道题。9 道题撑起一个「3 个百分点」的经营结论，再去驱动一轮题库扩容和一次全量上线，这个动作比数字更值得警惕。样本不改，结论不会因为汇报语气变坚定而变成真的。</p>
+        <h2 data-i18n="post.mcnemar.h2">二、四格表：只算两个不一致格，别把 249 道一致题塞进检验</h2>
+        <p data-i18n="post.mcnemar.p2a">把 300 道题按新旧两版判定切成四格：n11 = 231、n00 = 18、n10 = 21、n01 = 30。原假设是「在不一致的题上，翻转方向对半开」，检验对象是 30 和 21 这两个数，不是 84.0% 和 87.0%。</p>
+        <p class="table-cap" data-i18n="post.mcnemar.t1cap">表 1：300 道评测题的新旧两版四格表。n10 为旧过新不过、n01 为旧不过新过，只有这两格进入检验。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.mcnemar.t1c0">格</th><th data-i18n="post.mcnemar.t1c1">旧版通过</th><th data-i18n="post.mcnemar.t1c2">旧版不通过</th><th data-i18n="post.mcnemar.t1c3">合计</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>新版通过</td><td>231 n11</td><td>30 n01</td><td>261</td></tr>
+              <tr><td>新版不通过</td><td>21 n10</td><td>18 n00</td><td>39</td></tr>
+              <tr><td>合计</td><td>252</td><td>48</td><td>300</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.mcnemar.p2b">为什么不能把 n11 和 n00 算进去：两版在同一道题上的判定高度相关，把 249 道一致题当成 249 份独立证据，等于人为放大样本量，p 值被压到接近 0，于是任何一次改版都「显著提升」。那不叫统计，叫背书。</p>
+        <p data-i18n="post.mcnemar.p2c">三个口径必须分清：精确二项检验、未校正 McNemar 卡方、连续性校正卡方。它们回答同一个问题，精度和代价不同，而 51 个不一致样本恰好落在「必须挑口径」的区间。</p>
+        <h2 data-i18n="post.mcnemar.h3">三、精确 p 值 0.2624：这一版改动还没被证明更好</h2>
+        <p data-i18n="post.mcnemar.p3a">精确双侧检验：51 次翻转里 X ≥ 30 的概率是 13.12%，双侧 p = 0.2624。判不了显著。30 比 21 的 9 个净翻转，在 51 次对半抛硬币里属于常见波动。</p>
+        <p data-i18n="post.mcnemar.p3b">把门槛摊开看更直观（不一致样本固定为 51）：</p>
+        <p class="table-cap" data-i18n="post.mcnemar.t2cap">表 2：不一致样本固定为 51 时，不同翻转组合的双侧精确 p 值（α = 0.05）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.mcnemar.t2c0">新过旧不过 n01</th><th data-i18n="post.mcnemar.t2c1">旧过新不过 n10</th><th data-i18n="post.mcnemar.t2c2">双侧 p 值</th><th data-i18n="post.mcnemar.t2c3">判定</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>30</td><td>21</td><td>0.2624</td><td>不显著</td></tr>
+              <tr><td>31</td><td>20</td><td>0.1608</td><td>不显著</td></tr>
+              <tr><td>32</td><td>19</td><td>0.0919</td><td>不显著</td></tr>
+              <tr><td>33</td><td>18</td><td>0.0489</td><td>显著</td></tr>
+              <tr><td>34</td><td>17</td><td>0.0241</td><td>显著</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.mcnemar.p3c">对照一下方向：如果四格是 n01 = 40、n10 = 11，同样 51 个不一致样本、同样「新版更好」的说法，p = 0.0001。差的不是样本量，是净翻转的悬殊程度。这就是为什么结论要落在四格上，而不是落在通过率上。</p>
+        <h2 data-i18n="post.mcnemar.h4">四、卡方近似别裸用：1.588 与 1.255 差出的 0.055</h2>
+        <p data-i18n="post.mcnemar.p4a">未校正卡方：χ² = (30 − 21)² ÷ 51 = 1.588，p = 0.2076。做连续性校正后：χ² = (|30 − 21| − 1)² ÷ 51 = 1.255，p = 0.2626，与精确值 0.2624 只差 0.0002。</p>
+        <p data-i18n="post.mcnemar.p4b">裸卡方在这组数据上把 p 低估了 0.055，方向恰好是「更容易判显著」。样本越少，低估越狠。所以口径要写死：不一致样本低于 100，一律走精确二项检验；非要用卡方，必须做连续性校正，并在报告里注明。</p>
+        <p data-i18n="post.mcnemar.p4c">顺手纠正一个常见说法：「卡方近似要 51 以上才准」不成立。准不准取决于有没有做连续性校正，不看样本量过没过某个整数——校正后 51 就与精确值对上了，未校正的 51 反而偏差明显。</p>
+        <h2 data-i18n="post.mcnemar.h5">五、最小可判别差异：51 个不一致样本要 33 比 18</h2>
+        <p data-i18n="post.mcnemar.p5a">固定不一致样本量，判显著所需的新版胜出比例随样本量下降：30 个要 70.0%，51 个要 64.7%，120 个要 60.0%，400 个要 55.2%。样本越少，要求越悬殊。</p>
+        <p class="table-cap" data-i18n="post.mcnemar.t3cap">表 3：α = 0.05 下，不同不一致样本量判显著所需的新版胜出格（精确二项双侧）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.mcnemar.t3c0">不一致样本 n</th><th data-i18n="post.mcnemar.t3c1">显著所需 n01</th><th data-i18n="post.mcnemar.t3c2">占比</th><th data-i18n="post.mcnemar.t3c3">对应 n10</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>30</td><td>21</td><td>70.0%</td><td>9</td></tr>
+              <tr><td>51</td><td>33</td><td>64.7%</td><td>18</td></tr>
+              <tr><td>80</td><td>50</td><td>62.5%</td><td>30</td></tr>
+              <tr><td>120</td><td>72</td><td>60.0%</td><td>48</td></tr>
+              <tr><td>200</td><td>115</td><td>57.5%</td><td>85</td></tr>
+              <tr><td>400</td><td>221</td><td>55.2%</td><td>179</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.mcnemar.p5b">这次的 30 比 21 是 58.8%，离 64.7% 差 6 个百分点——换算成题，还差 3 个净翻转。3 道题的差距靠「再抽一批看看」补不回来，只能靠扩题库，或者等一个更明确的改动。</p>
+        <p data-i18n="post.mcnemar.p5c">注意这条线会往上抬。样本越少，「看起来更好」越容易，但「被判为更好」越难。这两个方向相反，正是评测设计里最常被忽略的一处。</p>
+        <h2 data-i18n="post.mcnemar.h6">六、300 题检不出 3 个百分点：最小可判别样本量 1,481</h2>
+        <p data-i18n="post.mcnemar.p6a">给定预期的不一致率，检出指定差异所需题量为 N = [z(α/2)·√p_d + z(β)·√(p_d − δ²)]² ÷ δ²，其中 p_d = p01 + p10 是两个方向翻转的联合概率，δ = p01 − p10。</p>
+        <p data-i18n="post.mcnemar.p6b">代入本文算例：p01 = 0.10、p10 = 0.07、p_d = 0.17、δ = 0.03，α = 0.05、power = 0.8，得 N = 1,481。300 题连零头都不够。</p>
+        <p class="table-cap" data-i18n="post.mcnemar.t4cap">表 4：α = 0.05、power = 0.8 下，不同翻转结构所需的最小评测题量。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.mcnemar.t4c0">新过旧不过 p01</th><th data-i18n="post.mcnemar.t4c1">旧过新不过 p10</th><th data-i18n="post.mcnemar.t4c2">δ = p01 − p10</th><th data-i18n="post.mcnemar.t4c3">所需题量 N</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.10</td><td>0.07</td><td>0.03</td><td>1,481</td></tr>
+              <tr><td>0.10</td><td>0.05</td><td>0.05</td><td>469</td></tr>
+              <tr><td>0.12</td><td>0.08</td><td>0.04</td><td>979</td></tr>
+              <tr><td>0.08</td><td>0.04</td><td>0.04</td><td>587</td></tr>
+              <tr><td>0.15</td><td>0.05</td><td>0.10</td><td>155</td></tr>
+              <tr><td>0.20</td><td>0.10</td><td>0.10</td><td>234</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.mcnemar.p6c">反过来说，300 题在不一致率 17% 的条件下，只能稳定检出约 6.6 个百分点的方向差（约 20 道净翻转）。想把 3 个百分点的改动判出来，题库得扩到 1,500 量级；扩不了，就得承认这一版「没法判」，而不是「有提升」。</p>
+        <h2 data-i18n="post.mcnemar.h7">七、一次改六条规则：判真门槛从 64.7% 抬到 70.6%</h2>
+        <p data-i18n="post.mcnemar.p7a">一次改版六条规则、六次比较，若各次独立，族错误率升到 1 − 0.95⁶ = 26.5%。Bonferroni 把单次门槛压到 0.05 ÷ 6 = 0.00833，同一批 51 个不一致样本需要 36 比 15（70.6%）才算显著。</p>
+        <p data-i18n="post.mcnemar.p7b">这就是「六条一起上、效果很好」的报告为什么不可信：不是数据一定假，是六次机会里总有一次会碰巧过关。要回答「到底哪条规则有用」，只有消融——一次只上一条，题库跑一遍，四格表逐条对齐。</p>
+        <p data-i18n="post.mcnemar.p7c">如果业务上必须六条齐发，那就换个说法：这是决策，不是验证。决策可以拍，但别把拍板写成 p 值。</p>
+        <h2 data-i18n="post.mcnemar.h8">八、落地口径：台账存逐题四格，一次只改一条</h2>
+        <ol>
+          <li data-i18n="post.mcnemar.li1">评测台账存逐题逐版结果，不只存通过率。四格里的每一格都要能从原始记录复算出来，包括翻转的到底是哪几道题。</li>
+          <li data-i18n="post.mcnemar.li2">跑之前先算样本量。声明「想检出几个百分点、不一致率是多少」，把所需题量写进方案；算出一千多题就直说，别用 300 题出一份带 p 值的报告。</li>
+          <li data-i18n="post.mcnemar.li3">口径写死：不一致样本低于 100 走精确二项检验；用卡方必须做连续性校正，并在报告里注明用的是哪一种。</li>
+          <li data-i18n="post.mcnemar.li4">改版一次只动一条规则，其余冻结。同时改六条等于同时换六个变量，事后无法归因，只能全部重跑。</li>
+          <li data-i18n="post.mcnemar.li5">翻转的题要人工看。统计显著不等于提升的是你要的能力：30 道新过的题里如果一半只是格式合规、另一半实质判断仍然错，统计过线、业务白干。</li>
+        </ol>
+        <p class="table-cap" data-i18n="post.mcnemar.codecap">附：零依赖复现脚本（只用标准库，直接 python3 运行）。</p>
+        <pre><code>from math import comb, sqrt, erf, ceil
+
+
+def exact_two_sided(k, n):
+    """Two-sided exact binomial p under H0: flip direction is 0.5/0.5."""
+    upper = sum(comb(n, i) * 0.5 ** n for i in range(k, n + 1))
+    return min(1.0, 2 * upper)
+
+
+def normal_two_sided(z):
+    return 2 * (1 - 0.5 * (1 + erf(z / sqrt(2))))
+
+
+def mcnemar(n01, n10, correct=True):
+    """McNemar chi-square; correction is mandatory below ~100 discordant pairs."""
+    d = abs(n01 - n10) - (1 if correct else 0)
+    chi2 = d * d / (n01 + n10)
+    return chi2, normal_two_sided(sqrt(chi2))
+
+
+def min_k(n_disc, alpha=0.05):
+    """Minimum n01 that clears alpha for a fixed discordant total."""
+    for k in range(n_disc // 2, n_disc + 1):
+        if exact_two_sided(k, n_disc) &lt; alpha:
+            return k
+    return None
+
+
+def _inv_norm(p):
+    lo, hi = -10.0, 10.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if 0.5 * (1 + erf(mid / sqrt(2))) &lt; p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def n_needed(p01, p10, alpha=0.05, power=0.8):
+    """Items required to detect delta = p01 - p10 at the given power."""
+    za, zb = _inv_norm(1 - alpha / 2), _inv_norm(power)
+    pd, delta = p01 + p10, p01 - p10
+    return ceil((za * sqrt(pd) + zb * sqrt(pd - delta ** 2)) ** 2 / delta ** 2)
+
+
+# --- 300-item case: 231 pass both, 18 fail both, 21 old-only, 30 new-only ---
+n11, n00, n10, n01 = 231, 18, 21, 30
+n_disc = n10 + n01
+print("N            :", n11 + n00 + n10 + n01)
+print("old pass rate:", f"{(n11 + n10) / 300:.1%}", " new:", f"{(n11 + n01) / 300:.1%}")
+print("discordant   :", n_disc, " net flips:", n01 - n10)
+print("exact p      :", f"{exact_two_sided(n01, n_disc):.4f}")
+print("chi2 bare    :", tuple(round(v, 4) for v in mcnemar(n01, n10, False)))
+print("chi2 corrected:", tuple(round(v, 4) for v in mcnemar(n01, n10, True)))
+k = min_k(n_disc)
+print("gate at 51   :", k, "vs", n_disc - k, f"({k / n_disc:.1%})")
+print("bonferroni 6 :", min_k(n_disc, 0.05 / 6))
+print("N needed     :", n_needed(n01 / 300, n10 / 300))
+</code></pre>
+</div>
+      </div>
+    </article>
+  </main>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>
