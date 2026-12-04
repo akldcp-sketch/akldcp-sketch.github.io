@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven",
+    en: { title: "Do Not Report Only Accuracy for an AI Skill Pack: A Unit Task Cost of 2.87 Yuan and a Monthly Break-Even of 48.08 Orders", summary: "Do not report only accuracy for an AI skill pack, report unit task cost: 12.60 yuan a task by hand against 2.8664 on the AI path, with 3.15% residual errors at 30% spot checks. Nine errors in 200 orders give a Wilson interval of 2.39% to 8.33%, or 2.20 to 4.07 yuan a task. 468 yuan of monthly upkeep pins the breakeven at 48.08 orders; 40 orders loses 78.66 yuan a month and never turns positive, while doubling rework costs 0.8474 yuan, 70 times the 0.006 yuan saved by halving the token price. The review threshold is a 43.33-yuan cost per error, not a guessed 30%. Zero-dependency script included." },
+    title: "AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单",
+    date: "2026-12-04",
+    tag: "AI 技能包",
+    summary: "AI 技能包别只报准确率，要报单位任务成本。订单单据核对算例：人工一单 12.60 元，AI 路径 2.8664 元，30% 抽检下剩 3.15% 残余错误；200 单抽 9 个错，Wilson 区间 2.39% 到 8.33%，单位成本 2.20 到 4.07 元。月维护 468 元把回本拐点压在 48.08 单，40 单每月净亏 78.66 元、永不为正；返工率翻倍多花 0.8474 元，是 token 单价砍半省下的 0.006 元的 70 倍。复核门槛 43.33 元，不是拍 30%。附零依赖脚本。"
+  },
+  {
     file: "2026-12-02-skill-pack-mcnemar-paired-gate",
     en: { title: "Do Not Sign Off an AI Skill-Pack Rewrite by Overall Pass Rate: The Paired Discordant Cells and the McNemar Gate", summary: "Do not sign off an AI skill-pack rewrite by overall pass rate; count only the two discordant cells. A 300-item case: pass rate 84.0% to 87.0%, four cells 231 pass both / 18 fail both / 21 old-only / 30 new-only, a net difference of just 9 items. The exact two-sided binomial test over 51 discordant items gives p = 0.2624, not significant, while an uncorrected chi-square understates it at 0.2076. Significance needs 33 to 18; six rules shipped together push the Bonferroni gate to 70.6%, and making three points stand up needs 1,481 items. Zero-dependency script included." },
     title: "AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛",

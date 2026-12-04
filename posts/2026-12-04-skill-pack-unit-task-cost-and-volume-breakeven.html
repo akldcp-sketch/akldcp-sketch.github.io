@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单 - 扶摇</title>
+  <meta name="description" content="AI 技能包别只报准确率。200 单抽 9 个错，Wilson 区间 2.39% 至 8.33%；单位任务成本 2.87 元，人工 12.60 元。月维护 468 元把回本拐点压在 48.08 单：40 单每月净亏 78.66 元，300 单 1.53 个月回本。复核门槛 43.33 元，不是拍 30%。">
+  <meta property="og:title" content="AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单 - 扶摇">
+  <meta property="og:description" content="AI 技能包别只报准确率。200 单抽 9 个错，Wilson 区间 2.39% 至 8.33%；单位任务成本 2.87 元，人工 12.60 元。月维护 468 元把回本拐点压在 48.08 单：40 单每月净亏 78.66 元，300 单 1.53 个月回本。复核门槛 43.33 元，不是拍 30%。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单 - 扶摇">
+  <meta name="twitter:description" content="AI 技能包别只报准确率。200 单抽 9 个错，Wilson 区间 2.39% 至 8.33%；单位任务成本 2.87 元，人工 12.60 元。月维护 468 元把回本拐点压在 48.08 单：40 单每月净亏 78.66 元，300 单 1.53 个月回本。复核门槛 43.33 元，不是拍 30%。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html"},"headline":"AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单","description":"AI 技能包别只报准确率。200 单抽 9 个错，Wilson 区间 2.39% 至 8.33%；单位任务成本 2.87 元，人工 12.60 元。月维护 468 元把回本拐点压在 48.08 单：40 单每月净亏 78.66 元，300 单 1.53 个月回本。复核门槛 43.33 元，不是拍 30%。","inLanguage":"zh-CN","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI 技能包实战","keywords":"AI技能包,单位任务成本,复核率,返工率,回本拐点,Wilson区间,抽样样本量,AI技能包实战"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI技能包实战","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单","item":"https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html"},"headline":"Do Not Report Only Accuracy for an AI Skill Pack: A Unit Task Cost of 2.87 Yuan and a Monthly Break-Even of 48.08 Orders","description":"Do not report only accuracy for an AI skill pack. Nine errors in a 200-order sample give a Wilson interval of 2.39% to 8.33%; unit task cost lands at 2.87 yuan against 12.60 by hand, a 77.3% saving. But 468 yuan of monthly upkeep pins the breakeven at 48.08 orders: 40 orders loses 78.66 yuan a month, 60 orders pays back in 32.27 months, 300 in 1.53 months. The review threshold is a 43.33-yuan cost per error, not a guessed 30%. Zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI Skill Pack in Practice","keywords":"AI技能包,单位任务成本,复核率,返工率,回本拐点,Wilson区间,抽样样本量,AI技能包实战"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI Skill Pack","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"Do Not Report Only Accuracy for an AI Skill Pack: A Unit Task Cost of 2.87 Yuan and a Monthly Break-Even of 48.08 Orders","item":"https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../ai-skill-practice.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.unitcost.title">AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单</h1>
+        <p class="post-meta"><time datetime="2026-12-04">2026-12-04</time> · <span data-i18n="post.unitcost.tag">AI 技能包实战</span></p>
+        <p data-i18n="post.unitcost.lead">一套订单单据核对技能包上线，验收会上报的是「准确率 95.5%」。可它每月维护要 6 小时、构建花掉 48 小时，业务方真正该问的是单位任务成本：AI 路径 2.87 元一单，人工 12.60 元，省 77.3%。但月维护 468 元把回本拐点压在 48.08 单——月单量 40 单时，每月净亏 78.66 元，累计口径永远追不回 3,744 元构建投入。200 单抽样 9 个错，Wilson 区间 2.39% 到 8.33%；复核率不是拍 30%，门槛是单次错误处置成本 43.33 元。附零依赖脚本，表格可逐行复算。</p>
+        <h2 data-i18n="post.unitcost.h1">一、单位任务成本 2.87 元对 12.60 元：拆成四项，别只报一个「省 77%」</h2>
+        <p data-i18n="post.unitcost.p1a">任务定清楚：一笔跨境订单的单据核对，人工路径 9 分钟一单，人力成本 78 元/小时，折 11.70 元；人工错误率 2.0%，单次错误处置 45 元，折 0.90 元。合计 12.60 元一单，这是分母。</p>
+        <p data-i18n="post.unitcost.p1b">AI 路径不是一个数字，是四个加项：token 0.012 元；按 30% 抽检，每单期望复核 0.276 条，单条复核 1.2 分钟折 1.56 元，期望 0.4306 元；残余错误 1.4159 元；输出不可用需整单重做 8%，折 1.008 元。合计 2.8664 元。</p>
+        <p data-i18n="post.unitcost.p1c">四项里有两项是「人的时间」，占 2.8664 元的 85.2%：复核 0.4306 元加上返工 1.008 元等于 1.4386 元。真正属于模型的 token 只有 0.012 元，占 0.4%。把 AI 技能包当「token 成本」来算，从第一行就错了。</p>
+        <p class="table-cap" data-i18n="post.unitcost.t1cap">表 1：三条路径的单位任务成本拆解（元/单，30% 抽检为基准，全量复核作对照）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.unitcost.t1c0">路径</th><th data-i18n="post.unitcost.t1c1">token</th><th data-i18n="post.unitcost.t1c2">复核</th><th data-i18n="post.unitcost.t1c3">残余错误</th><th data-i18n="post.unitcost.t1c4">返工</th><th data-i18n="post.unitcost.t1c5">合计</th><th data-i18n="post.unitcost.t1c6">相对人工</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>人工全额</td><td>—</td><td>—</td><td>0.9000</td><td>—</td><td>12.6000</td><td>基准</td></tr>
+              <tr><td>AI 零复核</td><td>0.0120</td><td>0.0000</td><td>1.8630</td><td>1.0080</td><td>2.8830</td><td>−9.7170</td></tr>
+              <tr><td>AI 抽检 30%</td><td>0.0120</td><td>0.4306</td><td>1.4159</td><td>1.0080</td><td>2.8664</td><td>−9.7336</td></tr>
+              <tr><td>AI 全量复核</td><td>0.0120</td><td>1.4352</td><td>0.3726</td><td>1.0080</td><td>2.8278</td><td>−9.7722</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.unitcost.p1d">注意最后一行：全量复核 2.8278 元，比抽检 30% 还便宜 0.0386 元。这不是算错——留到第三节解释，它是本文最反直觉的一处，也是「30% 抽检」这个行业习惯最站不住的地方。</p>
+        <h2 data-i18n="post.unitcost.h2">二、错误率 4.50% 的 Wilson 区间 2.39% 到 8.33%：点估计撑不起单位任务成本</h2>
+        <p data-i18n="post.unitcost.p2a">200 单抽样复核，查出 9 个实质错误，观测错误率 4.50%。直接拿 4.5% 乘 45 元算残余错误成本，是把一个宽度达到 5.94 个百分点的区间压成了一个点。</p>
+        <p data-i18n="post.unitcost.p2b">Wilson 95% 区间：[2.39%, 8.33%]。上下限对应的单位任务成本是 2.2011 元和 4.0714 元——同一套技能包、同一批数据，单位成本能在 2.20 到 4.07 之间摆动，接近两倍。</p>
+        <p class="table-cap" data-i18n="post.unitcost.t2cap">表 2：错误率区间三种情景下的单位任务成本与回收期（月单量 300 单）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.unitcost.t2c0">情景</th><th data-i18n="post.unitcost.t2c1">错误率</th><th data-i18n="post.unitcost.t2c2">单位成本（30% 抽检）</th><th data-i18n="post.unitcost.t2c3">单位成本（全量复核）</th><th data-i18n="post.unitcost.t2c4">单任务节省</th><th data-i18n="post.unitcost.t2c5">回收期</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wilson 下限</td><td>2.39%</td><td>2.2011</td><td>2.6527</td><td>10.3989</td><td>1.41 个月</td></tr>
+              <tr><td>观测值</td><td>4.50%</td><td>2.8664</td><td>2.8278</td><td>9.7336</td><td>1.53 个月</td></tr>
+              <tr><td>Wilson 上限</td><td>8.33%</td><td>4.0714</td><td>3.1449</td><td>8.5286</td><td>1.79 个月</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.unitcost.p2c">区间给出的结论是有用处的，只是不能用「准确率 95.5%」这种口径讲：最坏情况（8.33%）下单位成本 4.0714 元，仍然只有人工 12.60 元的三分之一。所以「上不上」这个决定对区间免疫；但「抽检还是全量」这个决定不免疫——看表 2 的第三列，错误率 2.39% 时全量复核 2.6527 元反而比抽检 2.2011 元贵，方向掉了个头。</p>
+        <h2 data-i18n="post.unitcost.h3">三、复核率的门槛不是 30%：每条 1.56 元换 1.62 元，临界错误处置成本 43.33 元</h2>
+        <p data-i18n="post.unitcost.p3a">多复核一条的边际账：花 1.56 元（1.2 分钟），拦住 0.8 × 4.5% = 3.6% 个错误，价值 3.6% × 45 = 1.62 元。净赚 0.06 元。赚得不多，但方向明确：只要边际净值为正，就应该一直加到 100%。</p>
+        <p data-i18n="post.unitcost.p3b">把边际等式解出来，门槛是错误处置成本：C* = 1.56 ÷ (0.8 × 错误率)。错误率 4.5% 时 C* = 43.33 元。本次的 45 元刚刚越过这条线 1.67 元，所以全量复核比抽检 30% 更便宜，省 0.0386 元一单，月 300 单是 11.58 元。</p>
+        <p class="table-cap" data-i18n="post.unitcost.t3cap">表 3：不同错误率下的复核门槛 C*（复核成本 1.56 元/条、拦截率 80%）。处置成本高于 C* 才该复核。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.unitcost.t3c0">错误率</th><th data-i18n="post.unitcost.t3c1">每条复核拦下的错误</th><th data-i18n="post.unitcost.t3c2">拦错价值</th><th data-i18n="post.unitcost.t3c3">门槛 C*（元）</th><th data-i18n="post.unitcost.t3c4">本次 45 元是否越过</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2.39%</td><td>1.91%</td><td>0.86 元</td><td>81.59 元</td><td>不越过，不该复核</td></tr>
+              <tr><td>3.42%</td><td>2.74%</td><td>1.23 元</td><td>57.02 元</td><td>不越过，不该复核</td></tr>
+              <tr><td>4.50%</td><td>3.60%</td><td>1.62 元</td><td>43.33 元</td><td>勉强越过，复核到 100%</td></tr>
+              <tr><td>8.33%</td><td>6.66%</td><td>3.00 元</td><td>23.40 元</td><td>明显越过，复核到 100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.unitcost.p3c">第 2 行的 3.42% 不是笔误，它是 30% 抽检之后、相对可用输出的残余错误率（占全部订单则 3.15%）。这个数字一放进来，门槛就抬到 57.02 元——比 45 元高得多。同一套数据，用「复核前错误率」还是「复核后残余错误率」，得出的复核结论完全相反。这就是为什么复核率必须由门槛算出来，不能由习惯定。</p>
+        <h2 data-i18n="post.unitcost.h4">四、四项成本的边界：返工按人工全成本重做，残余错误只落在可用输出上</h2>
+        <p data-i18n="post.unitcost.p4a">四项相加最大的风险是重复计价。本文的口径写死两条：8% 不可用的那部分，按人工路径全成本 12.60 元整单重做，其中已含 2% 人工错误率的 0.90 元，不再另计；残余错误只对 92% 的可用输出计算，即 0.92 × 4.5% × (1 − 0.8 × 30%) = 3.15%（占全部订单）。</p>
+        <p data-i18n="post.unitcost.p4b">两个口径错误的代价可以量化。若残余错误不乘 0.92，直接按 3.42% 计，每单高估 0.1231 元，千单高估 123 元；若再把返工里那 0.90 元人工错误叠加一次，每单重复计价 0.072 元，千单 72 元。两个错误方向相同、都会把 AI 说得更贵，加在一起把 2.87 元推到 3.06 元。</p>
+        <p data-i18n="post.unitcost.p4c">返工的计价基准更要先定义清楚。同一个 8%，按「人工重做」是 1.008 元，按「AI 重跑一次」只有 0.0354 元（0.08 × (0.012 + 0.4306)），差 0.9726 元，占 2.8664 元的 34%。这不是精度问题，是口径问题：返工到底走人还是走机器，必须在算成本之前定，不能事后挑一个更好看的。</p>
+        <h2 data-i18n="post.unitcost.h5">五、月单量拐点 48.08 单：40 单的月净现金流永远为负</h2>
+        <p data-i18n="post.unitcost.p5a">单位成本好看，不等于这门生意成立。固定成本摆在这儿：一次性构建 48 小时折 3,744 元，月维护 6 小时折 468 元。月净现金流 = 月单量 × 9.7336 − 468，令其为零得 Q* = 48.08 单。</p>
+        <p data-i18n="post.unitcost.p5b">Q* 以下不是「回本慢」，是每个月都在往里贴钱。40 单时月净现金流 −78.66 元，累计口径是 −78.66 × T − 3,744，时间越长亏得越多，没有任何一个月份会转正。这条线常被写成「用量上来就好了」，但用量不涨的时候，它不会自己好。</p>
+        <p class="table-cap" data-i18n="post.unitcost.t4cap">表 4：月单量与回本节奏（单任务节省 9.7336 元、月维护 468 元、构建 3,744 元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.unitcost.t4c0">月单量</th><th data-i18n="post.unitcost.t4c1">月净现金流</th><th data-i18n="post.unitcost.t4c2">回收期</th><th data-i18n="post.unitcost.t4c3">判读</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>40</td><td>−78.66 元</td><td>永不回本</td><td>低于拐点 48.08</td></tr>
+              <tr><td>50</td><td>18.68 元</td><td>200.45 个月</td><td>过线但无实际意义</td></tr>
+              <tr><td>60</td><td>116.01 元</td><td>32.27 个月</td><td>两年八个月</td></tr>
+              <tr><td>100</td><td>505.36 元</td><td>7.41 个月</td><td>可接受</td></tr>
+              <tr><td>200</td><td>1,478.71 元</td><td>2.53 个月</td><td>健康</td></tr>
+              <tr><td>300</td><td>2,452.07 元</td><td>1.53 个月</td><td>基准情形</td></tr>
+              <tr><td>500</td><td>4,398.78 元</td><td>0.85 个月</td><td>不到一个月</td></tr>
+              <tr><td>1,000</td><td>9,265.56 元</td><td>0.40 个月</td><td>约 12 天</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.unitcost.p5c">50 单这一行值得单独看：月净 18.68 元是正的，回收期 200.45 个月，十六年八个月。数字上「过线了」，经营上没有任何意义。只看「是否越过拐点」会把这一行判成可做，看回收期不会。</p>
+        <h2 data-i18n="post.unitcost.h6">六、回收期的前提：48.08 单是月流速，不是累计总量</h2>
+        <p data-i18n="post.unitcost.p6a">两个口径必须分开。月流速 48.08 单回答「这个月赚不赚钱」；累计总量回答「总共能不能追回 3,744 元」。前者是后者的必要条件，不是充分条件。</p>
+        <p data-i18n="post.unitcost.p6b">回收期公式 T = 3,744 ÷ (Q × 9.7336 − 468) 含一个强假设：单量恒定。表 4 里 50 单的 200.45 个月，前提是这十六年里每月都恰好 50 单。单量掉到 48 单以下，前面的投入不是「还没回本」，是「已经沉没」。</p>
+        <p data-i18n="post.unitcost.p6c">所以报数字的顺序应该是：先报单位成本，再报拐点，再报「在假定单量 S 稳定」下的回收期。反过来先报「节省 77.3%」，是把最漂亮的一项放在最前面，然后等业务方自己去踩第五节的坑。</p>
+        <h2 data-i18n="post.unitcost.h7">七、敏感性：token 单价砍半只省 0.006 元，返工率才是真杠杆</h2>
+        <p data-i18n="post.unitcost.p7a">把七项参数各动一次，看单位任务成本怎么变。结论很集中：token 单价砍半只省 0.006 元（−0.2%），复核率从 30% 拉到 100% 省 0.0386 元（−1.3%），而返工率从 8% 翻到 16% 要多花 0.8474 元（+29.6%）。</p>
+        <p class="table-cap" data-i18n="post.unitcost.t5cap">表 5：单项参数敏感性（基准 2.8664 元/单）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.unitcost.t5c0">参数变化</th><th data-i18n="post.unitcost.t5c1">单位成本</th><th data-i18n="post.unitcost.t5c2">差额</th><th data-i18n="post.unitcost.t5c3">相对基准</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>token 单价减半</td><td>2.8604</td><td>−0.0060</td><td>−0.2%</td></tr>
+              <tr><td>复核率 30% → 15%</td><td>2.8747</td><td>+0.0083</td><td>+0.3%</td></tr>
+              <tr><td>复核率 30% → 50%</td><td>2.8554</td><td>−0.0110</td><td>−0.4%</td></tr>
+              <tr><td>复核率 30% → 100%</td><td>2.8278</td><td>−0.0386</td><td>−1.3%</td></tr>
+              <tr><td>返工率 8% → 4%</td><td>2.4427</td><td>−0.4237</td><td>−14.8%</td></tr>
+              <tr><td>返工率 8% → 16%</td><td>3.7139</td><td>+0.8474</td><td>+29.6%</td></tr>
+              <tr><td>错误率 4.5% → 2.39%</td><td>2.2011</td><td>−0.6654</td><td>−23.2%</td></tr>
+              <tr><td>错误率 4.5% → 8.33%</td><td>4.0714</td><td>+1.2050</td><td>+42.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.unitcost.p7b">这条敏感性排序直接改资源的去处：优化提示词省 token 是最后一件该做的事，先做的是把返工率压下来——把「输出不可用」从 8% 降到 4%，省 0.4237 元，相当于 token 成本全部抹掉 35 次以上。降返工的抓手通常是结构约束、字段校验、超时重试，不是模型换代。</p>
+        <h2 data-i18n="post.unitcost.h8">八、抽多少单才能判复核门槛：3,000 单也跨在门槛两侧</h2>
+        <p data-i18n="post.unitcost.p8a">复核门槛是 4.33%（C* = 45 元、拦截率 80%、单条 1.56 元）。观测 4.50%，离门槛只有 0.17 个百分点。想靠扩大抽样把结论定下来，先看 Wilson 区间随样本量怎么收窄。</p>
+        <p class="table-cap" data-i18n="post.unitcost.t6cap">表 6：观测错误率约 4.5% 时，Wilson 95% 区间随样本量的收窄情况。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.unitcost.t6c0">抽样单量</th><th data-i18n="post.unitcost.t6c1">Wilson 95% 区间</th><th data-i18n="post.unitcost.t6c2">半宽</th><th data-i18n="post.unitcost.t6c3">区间是否跨 4.33%</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>200</td><td>2.39% – 8.33%</td><td>2.97 pp</td><td>是</td></tr>
+              <tr><td>500</td><td>2.92% – 6.57%</td><td>1.82 pp</td><td>是</td></tr>
+              <tr><td>1,000</td><td>3.38% – 5.97%</td><td>1.29 pp</td><td>是</td></tr>
+              <tr><td>1,652</td><td>3.58% – 5.59%</td><td>1.00 pp</td><td>是</td></tr>
+              <tr><td>3,000</td><td>3.81% – 5.30%</td><td>0.74 pp</td><td>是</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.unitcost.p8b">3,000 单（半宽压到 0.74 个百分点）仍然跨在门槛两侧。原因不是样本不够大，是观测值本身离门槛太近：点估计 4.50% 与门槛 4.33% 差 0.17 个百分点，任何有限样本的区间都会把门槛包进去。要判这个方向，需要的不是更多单子，是更便宜的单条复核成本，或者更低的错误处置成本——也就是别的杠杆。</p>
+        <p data-i18n="post.unitcost.p8c">所以决策口径要从「判是否越过门槛」改成「按区间做情景带」：表 2 已经给了 2.20 / 2.87 / 4.07 三个成本点，对应回收期 1.41 / 1.53 / 1.79 个月，最坏与最好差 0.38 个月。这个带宽窄到不影响「上不上」，但宽到足以说清「复核率怎么定要再看」——这才是 200 单抽样该给出的结论强度。</p>
+        <h2 data-i18n="post.unitcost.h9">九、落地口径：审批表只认四个数</h2>
+        <ol>
+          <li data-i18n="post.unitcost.li1">审批表只填四个数：单位任务成本、月单量拐点 Q*、假定单量下的回收期、错误率区间（不是点估计）。「准确率多少」放到附录，它不参与决策。</li>
+          <li data-i18n="post.unitcost.li2">报单位成本必须附四项拆解。只报合计的方案，无法区分是返工贵还是残余错误贵，也就无法判断该优化哪里。</li>
+          <li data-i18n="post.unitcost.li3">复核率由门槛算，不由习惯定。门槛 C* = 单条复核成本 ÷ (拦截率 × 错误率)，处置成本高于 C* 就全量复核，低于就不要复核——抽检 30% 只在门槛附近才有意义。</li>
+          <li data-i18n="post.unitcost.li4">算成本之前先定义返工口径：人工重做还是 AI 重跑。这一项能造成 0.9726 元、34% 的差异，事后改口径等于改结论。</li>
+          <li data-i18n="post.unitcost.li5">拐点与回收期必须标注「月流速恒定」假设。50 单的 200.45 个月在单量波动下不成立，写清假设比给一个精确到小数点后两位的月数更重要。</li>
+          <li data-i18n="post.unitcost.li6">资源排序按敏感性的绝对值，不按直觉。把返工率从 8% 压到 4% 省 0.4237 元，比 token 单价砍半的 0.006 元值 70 倍。</li>
+        </ol>
+        <p class="table-cap" data-i18n="post.unitcost.codecap">附：零依赖复现脚本（只用标准库，直接 python3 运行，输出即表 1 至表 6）。</p>
+        <pre><code>from math import sqrt
+
+# ---- parameters: one order-document verification task ----
+MIN_MANUAL = 9.0     # minutes per task, manual path
+RATE_H = 78.0        # yuan per hour
+ERR_MANUAL = 0.020   # manual error rate
+COST_ERR = 45.0      # cost to handle one error
+MIN_REVIEW = 1.2     # minutes per reviewed output
+TOK = 0.012          # token cost per task
+RAW_ERR = 0.045      # AI error rate before review (over usable outputs)
+CATCH = 0.80         # share of errors caught in review
+UNUSABLE = 0.08      # outputs unusable, order redone manually
+SETUP = 3744.0       # one-off build: 48 h x 78
+MONTH_FIX = 468.0    # monthly upkeep: 6 h x 78
+
+labor = MIN_MANUAL / 60 * RATE_H
+manual_total = labor + ERR_MANUAL * COST_ERR
+review_unit = MIN_REVIEW / 60 * RATE_H
+
+
+def ai_cost(review_rate, raw_err=RAW_ERR, unusable=UNUSABLE, tok=TOK):
+    """Four mutually exclusive terms: tokens, review, residual errors, rework."""
+    usable = 1 - unusable
+    err_after = usable * raw_err * (1 - review_rate) + usable * raw_err * review_rate * (1 - CATCH)
+    c_tok = tok
+    c_rev = usable * review_rate * review_unit
+    c_err = err_after * COST_ERR            # only on usable outputs
+    c_rework = unusable * manual_total      # full manual cost, its 2% error included
+    return c_tok + c_rev + c_err + c_rework, err_after
+
+
+print("manual unit cost      :", round(manual_total, 4))
+print("review cost per output:", round(review_unit, 4))
+for r in (0.0, 0.30, 1.0):
+    c, e = ai_cost(r)
+    print(f"review {r:.0%}            : {c:.4f}  save {manual_total - c:.4f}")
+
+base, _ = ai_cost(0.30)
+save = manual_total - base
+
+# marginal value of one more reviewed output
+gain = RAW_ERR * CATCH * COST_ERR - review_unit
+print("marginal net per review:", round(gain, 4))
+print("threshold error cost C*:", round(review_unit / (RAW_ERR * CATCH), 4))
+
+# ---- volume breakeven and payback ----
+q_star = MONTH_FIX / save
+print("Q*                    :", round(q_star, 2))
+for q in (40, 50, 60, 100, 200, 300, 500, 1000):
+    net = q * save - MONTH_FIX
+    pay = f"{SETUP / net:.2f} months" if net &gt; 0 else "never"
+    print(f"Q={q:>4}  net {net:>9.2f}  payback {pay}")
+
+
+# ---- Wilson interval and scenario band ----
+def wilson(k, n, z=1.959963985):
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return c - h, c + h
+
+
+lo, hi = wilson(9, 200)
+print("wilson 200 orders     :", f"{lo:.2%} - {hi:.2%}")
+for label, e in (("low", lo), ("mid", 0.045), ("high", hi)):
+    c30, _ = ai_cost(0.30, raw_err=e)
+    c100, _ = ai_cost(1.0, raw_err=e)
+    net = 300 * (manual_total - c30) - MONTH_FIX
+    print(f"{label:>4} err {e:.2%}  cost30 {c30:.4f}  cost100 {c100:.4f}  payback {SETUP / net:.2f}")
+
+# ---- sensitivity of the unit cost ----
+print("-- sensitivity --")
+for label, kw in (
+    ("token half", dict(review_rate=0.30, tok=TOK / 2)),
+    ("review 15%", dict(review_rate=0.15)),
+    ("review 100%", dict(review_rate=1.0)),
+    ("rework 4%", dict(review_rate=0.30, unusable=0.04)),
+    ("rework 16%", dict(review_rate=0.30, unusable=0.16)),
+    ("err 2.39%", dict(review_rate=0.30, raw_err=lo)),
+    ("err 8.33%", dict(review_rate=0.30, raw_err=hi)),
+):
+    c, _ = ai_cost(**kw)
+    print(f"{label:>12} {c:.4f}  delta {c - base:+.4f}")
+</code></pre>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>
