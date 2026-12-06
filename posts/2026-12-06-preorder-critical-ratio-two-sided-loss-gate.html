@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账 - 扶摇</title>
+  <meta name="description" content="大促备货别在均值上加安全系数。到仓 43 元、残值 28 元，超订一件亏 15 元；缺货一件亏 46.4 元。临界比 0.7557 给 9108 件，期望利润 257164 元，比均值 8000 件多 8356 元，比 95% 分位 10632 件多 10693 元还少占现金 65519 元。附零依赖脚本。">
+  <meta property="og:title" content="大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账 - 扶摇">
+  <meta property="og:description" content="大促备货别在均值上加安全系数。到仓 43 元、残值 28 元，超订一件亏 15 元；缺货一件亏 46.4 元。临界比 0.7557 给 9108 件，期望利润 257164 元，比均值 8000 件多 8356 元，比 95% 分位 10632 件多 10693 元还少占现金 65519 元。附零依赖脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账 - 扶摇">
+  <meta name="twitter:description" content="大促备货别在均值上加安全系数。到仓 43 元、残值 28 元，超订一件亏 15 元；缺货一件亏 46.4 元。临界比 0.7557 给 9108 件，期望利润 257164 元，比均值 8000 件多 8356 元，比 95% 分位 10632 件多 10693 元还少占现金 65519 元。附零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html"},"headline":"大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账","description":"大促备货别在均值上加安全系数。到仓 43 元、残值 28 元，超订一件亏 15 元；缺货一件亏 46.4 元。临界比 0.7557 给 9108 件，期望利润 257164 元，比均值 8000 件多 8356 元，比 95% 分位 10632 件多 10693 元还少占现金 65519 元。附零依赖脚本。","inLanguage":"zh-CN","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"备货,临界比,缺货成本,滞销,服务水平,空运,敏感性,商业操盘"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账","item":"https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html"},"headline":"Do Not Pad the Mean Forecast with a Safety Factor: The 0.7557 Critical Ratio Behind 9,108 Units","description":"Do not pad a mean forecast with a safety factor. With a 43-yuan landed cost and 28-yuan salvage, one over-ordered unit loses 15 yuan, while one stockout loses 46.4. A 0.7557 critical ratio yields 9,108 units and 257,164 yuan of expected profit: 8,356 more than ordering the 8,000-unit mean, and 10,693 more than the 10,632 units of a 95% service level, which also ties up 65,519 yuan more cash. Zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-06","dateModified":"2026-12-06","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"备货,临界比,缺货成本,滞销,服务水平,空运,敏感性,商业操盘"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Pad the Mean Forecast with a Safety Factor: The 0.7557 Critical Ratio Behind 9,108 Units","item":"https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.preorder.title">大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账</h1>
+        <p class="post-meta"><time datetime="2026-12-06">2026-12-06</time> · <span data-i18n="post.preorder.tag">商业操盘</span></p>
+        <p data-i18n="post.preorder.lead">备货会上最常见的两个数字是「预测均值 8000 件」和「加 20% 安全系数」。这两个数都不是决策依据。到仓 43 元、滞销净回收 28 元，超订一件亏 15 元；缺货一件亏 46.4 元——两端不对称，最优点就不在均值。临界比 0.7557 给出 9108 件，期望利润 257164 元。按均值 8000 件备，少赚 8356 元；按 95% 分位的 10632 件备，少赚 10693 元还多占 65519 元现金。附零依赖脚本，表格逐行可复算。</p>
+
+        <h2 data-i18n="post.preorder.h1">一、临界比 0.7557：备货该落在需求分布的第 75.57 分位</h2>
+        <p data-i18n="post.preorder.p1a">先把参数钉死。一笔跨境大促订单的主推款：到仓成本 43 元（采购 35 元加头程 8 元），售价 79 元，滞销净回收 28 元。缺货一侧除毛利 36 元，还有客户流失 6 元和补偿与运费差 4.4 元。需求均值 8000 件、标准差 1600 件。</p>
+        <p class="table-cap" data-i18n="post.preorder.t1cap">表 1：五项成本参数（元/件）与需求分布假设。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.preorder.t1c0">参数</th><th data-i18n="post.preorder.t1c1">数值</th><th data-i18n="post.preorder.t1c2">来源口径</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="post.preorder.t1r1a">到仓成本</td><td>43.00</td><td data-i18n="post.preorder.t1r1b">采购 35 加头程 8</td></tr>
+              <tr><td data-i18n="post.preorder.t1r2a">售价</td><td>79.00</td><td data-i18n="post.preorder.t1r2b">大促成交价，已扣平台佣金</td></tr>
+              <tr><td data-i18n="post.preorder.t1r3a">滞销净回收</td><td>28.00</td><td data-i18n="post.preorder.t1r3b">尾货清仓均价，已扣清仓费用</td></tr>
+              <tr><td data-i18n="post.preorder.t1r4a">超订损失 CO</td><td>15.00</td><td data-i18n="post.preorder.t1r4b">到仓 43 减回收 28</td></tr>
+              <tr><td data-i18n="post.preorder.t1r5a">缺货损失 CU</td><td>46.40</td><td data-i18n="post.preorder.t1r5b">毛利 36 加流失 6 加补偿 4.4</td></tr>
+              <tr><td data-i18n="post.preorder.t1r6a">需求均值 / 标准差</td><td>8000 / 1600</td><td data-i18n="post.preorder.t1r6b">近三年同期同款实际出货</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.preorder.p1b">临界比就是两端损失的对冲点：订货量每加一件，多卖出去的概率带来 CU，卖不掉的概率带来 CO，两者相等时停手。</p>
+        <pre class="formula"><code>CR = CU / (CU + CO) = 46.4 / (46.4 + 15) = 0.7557
+Z*  = 0.692538
+Q*  = 8000 + 0.692538 × 1600 = 9108.06 件</code></pre>
+        <p data-i18n="post.preorder.p1c">0.7557 的含义只有一句：备货量要压在需求分布的第 75.57 百分位，也就是有 75.57% 的概率不出现缺货。这个数不是「服务水平目标」，是从两端损失里解出来的结果，换参数就换，没有讨论空间。</p>
+
+        <h2 data-i18n="post.preorder.h2">二、超订 15 元与缺货 46.4 元：两端损失必须拆到同一口径</h2>
+        <p data-i18n="post.preorder.p2a">超订一件的损失是 15 元，不是 43 元。货没卖掉不等于全亏，28 元的净回收还能回来，真正沉掉的是 43 − 28 = 15 元。把 43 元当损失，临界比会被压到 46.4 ÷ 89.4 = 0.519，备货量掉到 8075 件，与最优点差 1033 件。</p>
+        <p data-i18n="post.preorder.p2b">缺货一件的损失是 46.4 元，不是 36 元毛利。缺货当天少赚 36 元只是第一层；客户转身去别家、下次不再回来，这一项按历史回购率折算 6 元；再加上补偿券与加急运费差 4.4 元。只算 36 元，临界比是 0.7059，备货量 8866 件，少备 242 件，直接放弃 1.5 个百分点的服务水平。</p>
+        <p data-i18n="post.preorder.p2c">反过来，把缺货算成 46.4 元的同时又按毛利率扣一次毛利，就是重复计价。本文口径写死：期望利润 = 36 × 期望销量 − 15 × 期望滞销 − 10.4 × 期望缺货。毛利只在第一项出现一次，缺货项只计流失与补偿那 10.4 元。口径错一次，9108 件这个结论就会漂几十到上百件。</p>
+
+        <h2 data-i18n="post.preorder.h3">三、均值 8000 件不是安全起点：比最优少赚 8356 元</h2>
+        <p data-i18n="post.preorder.p3a">按均值备货，有一半的概率缺货、一半的概率滞销，两个 50% 看着对称，损失不对称。8000 件时期望缺货 638.31 件、期望滞销 638.31 件，两边数量一样，但每件缺货贵 3.09 倍，所以钱是净亏的。</p>
+        <p class="table-cap" data-i18n="post.preorder.t2cap">表 2：三种备货量的期望结果对比（元、件）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.preorder.t2c0">备货口径</th><th data-i18n="post.preorder.t2c1">订货量</th><th data-i18n="post.preorder.t2c2">期望利润</th><th data-i18n="post.preorder.t2c3">期望缺货</th><th data-i18n="post.preorder.t2c4">期望滞销</th><th data-i18n="post.preorder.t2c5">现金占用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="post.preorder.t2r1">临界比最优</td><td>9,108</td><td>257,164.39</td><td>231.51</td><td>1,339.57</td><td>391,646.63</td></tr>
+              <tr><td data-i18n="post.preorder.t2r2">按均值</td><td>8,000</td><td>248,807.91</td><td>638.31</td><td>638.31</td><td>344,000.00</td></tr>
+              <tr><td data-i18n="post.preorder.t2r3">按 95% 分位</td><td>10,632</td><td>246,470.99</td><td>33.43</td><td>2,665.19</td><td>457,165.93</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.preorder.p3b">均值备货的代价是 8356.48 元，占最优期望利润的 3.25%。这个数在一款货上不大，但备货是按款做的：一年三十个主推款、每款一轮大促，口径不改就是 25 万元的系统误差，且它不会在任何一张报表上显形——账面只有「卖完了」和「剩下了」两种结果，看不到「本该多备多少」。</p>
+
+        <h2 data-i18n="post.preorder.h4">四、边际账：从 8000 加到 9108 每件都在赚，过线立刻翻负</h2>
+        <p data-i18n="post.preorder.p4a">临界比的另一种读法是边际账：在 Q 处多订一件，期望收益 = CU − (CU + CO) × F(Q)。F(Q) 是需求不超过 Q 的概率。这一项在 8000 件处是 +15.70 元，即每加一件仍净赚 15.70 元；在 9108 件处归零；到 10632 件处变成 −11.93 元。</p>
+        <p class="table-cap" data-i18n="post.preorder.t3cap">表 3：边际账（每多订 1 件的期望净收益，元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.preorder.t3c0">订货量</th><th data-i18n="post.preorder.t3c1">不缺货概率 F(Q)</th><th data-i18n="post.preorder.t3c2">边际净收益</th><th data-i18n="post.preorder.t3c3">判读</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8,000</td><td>0.5000</td><td>+15.70</td><td data-i18n="post.preorder.t3r1d">仍应加订</td></tr>
+              <tr><td>9,108</td><td>0.7557</td><td>0.00</td><td data-i18n="post.preorder.t3r2d">停手点</td></tr>
+              <tr><td>10,632</td><td>0.9500</td><td>−11.93</td><td data-i18n="post.preorder.t3r3d">每件都在亏</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.preorder.p4b">这张表纠正一个常见误读：均值备货「看起来只差 1108 件」，实际上 8000 件处的边际仍是正 15.70，说明那 1108 件不是可选的加厚，是被漏掉的利润。反过来看 10632 件，从 9108 往上加的第一件就已经亏 11.93，一直亏到 95% 分位，累计亏掉 10693.40 元。</p>
+        <p data-i18n="post.preorder.p4c">边际账还有个实用处：它是决策现场唯一能背下来的算式。报一个数就够——「现在我们处在第几百分位」。低于 75.57 就是欠备，高于就是过备，不需要重跑整个模型。</p>
+
+        <h2 data-i18n="post.preorder.h5">五、95% 服务水平不是保守：少赚 10693 元，还多占 65519 元现金</h2>
+        <p data-i18n="post.preorder.p5a">很多团队把 95% 当成「稳妥口径」，因为缺货会挨骂，滞销只是自己扛。但从利润看，95% 分位对应 10632 件，期望利润 246470.99 元，比最优点少 10693.40 元，比均值备货还低 2336.92 元。它的代价不是零，是三档里最贵的一档。</p>
+        <p data-i18n="post.preorder.p5b">更要算的另一笔是现金。多备 1523.71 件，按到仓 43 元算多占 65519.30 元。大促备货占款按 4 个月、年化资金 8% 计，这部分钱的时间价值是 1747.18 元。加上利润差 10693.40，95% 口径相对最优的真实代价是 12440.58 元，接近该款最优利润的 4.8%。</p>
+        <p data-i18n="post.preorder.p5c">服务水平是运营 KPI，临界比是财务最优，两者不是同一件事。服务水平回答「要承受多少缺货概率」，临界比回答「这个概率该是多少才不亏钱」。先定 95% 再倒推备货，等于把财务结论当成输入项，把模型当成计算器。</p>
+
+        <h2 data-i18n="post.preorder.h6">六、空运通道：缺货损失压到 35.78，最优备货随之下调 248 件</h2>
+        <p data-i18n="post.preorder.p6a">缺货成本 46.4 元不是天定的，它取决于断货之后还能不能救。设 60% 的缺口可以用空运在 3 天内补到：每件多付 25 元运费，客户流失从 6 元降到 1.5 元，补偿从 4.4 元降到 2.2 元。空运件的单位损失 = 25 + 1.5 + 2.2 = 28.70 元，比死等 46.4 元省 17.70 元。</p>
+        <p data-i18n="post.preorder.p6b">折到全部缺口上：0.6 × 28.70 + 0.4 × 46.4 = 35.78 元。缺货成本从 46.4 降到 35.78，临界比从 0.7557 跌到 0.7046，最优备货从 9108.06 件降到 8860.32 件——少备 247.74 件，少占 10652.83 元现金。</p>
+        <p class="table-cap" data-i18n="post.preorder.t4cap">表 4：有无空运通道的两套参数与结论。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.preorder.t4c0">情形</th><th data-i18n="post.preorder.t4c1">缺货损失 CU</th><th data-i18n="post.preorder.t4c2">临界比</th><th data-i18n="post.preorder.t4c3">最优备货</th><th data-i18n="post.preorder.t4c4">现金占用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="post.preorder.t4r1">无空运</td><td>46.40</td><td>0.7557</td><td>9,108.06</td><td>391,646.63</td></tr>
+              <tr><td data-i18n="post.preorder.t4r2">空运覆盖 60%</td><td>35.78</td><td>0.7046</td><td>8,860.32</td><td>380,993.80</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.preorder.p6c">判断空运是否值得，看的不是运费单价，而是它买回了多少隐性损失。25 元运费换回 17.70 元，单看是亏的；但它把整个备货水位拉低 248 件，等于用一条应急通道换掉 10653 元常备库存。真正的判据是：空运溢价低于可避免的流失与补偿之和时，降备货才划算。溢价一旦高过 17.70 元，这条通道就只剩救急价值，不该拿来算备货。</p>
+
+        <h2 data-i18n="post.preorder.h7">七、资金占用并入超订损失：9108 件变 9005 件</h2>
+        <p data-i18n="post.preorder.p7a">上一节的现金流只算了「多占多少」，没算占用本身要付利息。把资金成本并进超订损失才对：一件货压 6 个月、年化 8%，单件资金成本 43 × 8% × 0.5 = 1.72 元，CO 从 15 变 16.72。</p>
+        <pre class="formula"><code>CR_H = 46.4 / (46.4 + 16.72) = 0.7351
+Z_H  = 0.628335
+Q_H  = 8000 + 0.628335 × 1600 = 9005.34 件</code></pre>
+        <p data-i18n="post.preorder.p7b">结果是最优备货从 9108.06 降到 9005.34，少备 102.73 件，省 4417.19 元现金，半年资金成本省 176.69 元。金额不大，方向明确：资金越贵、压货越久，超订的真实代价越高，越该往低处备。</p>
+        <p data-i18n="post.preorder.p7c">这一项常被漏掉，原因是资金成本记在财务费用里，不进商品成本。但决策时它必须进模型，否则同一个临界比在「现款现货」和「账期六个月」两种现金流下会给出同一个答案，这显然不对。</p>
+
+        <h2 data-i18n="post.preorder.h8">八、敏感性：残值动 4 元改 467 件，分布误设只值 253 元补救</h2>
+        <p data-i18n="post.preorder.p8a">残值是最容易被拍脑袋的一项，它的影响是线性的。净回收从 28 元掉到 20 元，CO 变 23 元，临界比 0.6686，最优备货掉到 8697.63 件；涨到 34 元，临界比 0.8375，最优备货抬到 9575.07 件。一来一去 877 件，比空运通道的影响大 3.5 倍。</p>
+        <p class="table-cap" data-i18n="post.preorder.t5cap">表 5：滞销净回收对临界比与最优备货的影响（元、件）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th data-i18n="post.preorder.t5c0">滞销净回收</th><th data-i18n="post.preorder.t5c1">超订损失 CO</th><th data-i18n="post.preorder.t5c2">临界比</th><th data-i18n="post.preorder.t5c3">最优备货</th><th data-i18n="post.preorder.t5c4">相对基准</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>20.00</td><td>23.00</td><td>0.6686</td><td>8,697.63</td><td>−410.43</td></tr>
+              <tr><td>24.00</td><td>19.00</td><td>0.7095</td><td>8,882.99</td><td>−225.07</td></tr>
+              <tr><td>28.00</td><td>15.00</td><td>0.7557</td><td>9,108.06</td><td>0.00</td></tr>
+              <tr><td>32.00</td><td>11.00</td><td>0.8084</td><td>9,395.00</td><td>+286.94</td></tr>
+              <tr><td>34.00</td><td>9.00</td><td>0.8375</td><td>9,575.07</td><td>+467.01</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.preorder.p8b">分布参数误设的影响反而没这么直观。假设真实标准差是 1920 件（我们低估了两成），仍按 9108 件备货：期望缺货从 231.51 涨到 336.07 件，多了 45.16%，看着很吓人；但期望利润只从 257164.39 降到 250744.37，降 6420.02 元，即 2.50%。若按真实标准差重算到 9329.67 件，利润 250997.26 元，只补回 252.90 元。</p>
+        <p data-i18n="post.preorder.p8c">这两组数字不矛盾，是报童模型的固有性质：在最优点附近，利润曲线是平的（二阶敏感），而缺货量是一阶的。所以「缺货多四成半」不能直接读成「利润少四成半」。真正被标准差打穿的不是利润，是服务承诺——对外承诺 97% 满足率，实际只有 95.80%。</p>
+        <p data-i18n="post.preorder.p8d">均值误设方向不同：均值下修 5%（7600 件）而仍按 9108 件备货，利润 241858.56 元，比正确备货 8708.06 件的 242764.39 元少 905.83 元——同样只有 0.37%。但它多占 17200 元现金，且这部分现金在最坏情况下是砸在滞销上的。所以参数误设的账要分两本记：利润是二阶的，现金是一阶的。</p>
+
+        <h2 data-i18n="post.preorder.h9">九、落地口径：备货审批表只填四个数</h2>
+        <ol>
+          <li data-i18n="post.preorder.li1">审批表只填四个数：临界比对应分位、最优备货量、期望利润、现金占用。预测均值写在附注，它不是决策量。</li>
+          <li data-i18n="post.preorder.li2">两端损失必须拆到单件且同口径。超订用「到仓减净回收」，缺货用「毛利加流失加补偿」，且毛利只计一次。口径不一致时，先对齐口径再算模型。</li>
+          <li data-i18n="post.preorder.li3">禁止在均值上加百分比安全系数。要加就加在缺货成本的估计上，因为那是唯一有真实不确定性的输入；安全系数加在订货量上，等于绕过模型拍一个数。</li>
+          <li data-i18n="post.preorder.li4">服务水平不当输入项。95% 只是参考上限，一旦业务方要求，必须同步报出利润差与现金差（本例 10693.40 元与 1747.18 元）。</li>
+          <li data-i18n="post.preorder.li5">残值必须季度实测，不许沿用上季数字。残值 4 元的偏差就换 225 到 287 件备货，这是模型里最灵敏的输入。</li>
+          <li data-i18n="post.preorder.li6">应急通道要单独评估，不与常备库存混算。空运把备货压 248 件的前提是溢价低于可避免损失 17.70 元，超出即失效。</li>
+        </ol>
+        <p class="table-cap" data-i18n="post.preorder.codecap">附：零依赖复现脚本（只用标准库，直接 python3 运行，输出即表 1 至表 5）。</p>
+        <pre><code>from math import erf, exp, pi, sqrt
+
+PRICE, BUY, FREIGHT = 79.0, 35.0, 8.0
+SALVAGE = 28.0
+CHURN, COMP = 6.0, 4.4
+MU, SIGMA = 8000.0, 1600.0
+CAP_RATE, HOLD_MONTHS = 0.08, 6.0
+
+LANDED = BUY + FREIGHT          # 43
+CO = LANDED - SALVAGE           # 15  over-order loss
+MARGIN = PRICE - LANDED         # 36
+CU = MARGIN + CHURN + COMP      # 46.4 stockout loss
+
+
+def cdf(z):
+    return 0.5 * (1 + erf(z / sqrt(2)))
+
+
+def pdf(z):
+    return exp(-z * z / 2) / sqrt(2 * pi)
+
+
+def ppf(p, lo=-6.0, hi=6.0):
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if cdf(mid) < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def run(Q, mu=MU, sigma=SIGMA, cu=CU, co=CO):
+    z = (Q - mu) / sigma
+    short = sigma * (pdf(z) - z * (1 - cdf(z)))
+    left = Q - mu + short
+    sold = mu - short
+    profit = MARGIN * sold - co * left - (cu - MARGIN) * short
+    return profit, short, left, Q * LANDED
+
+
+cr = CU / (CU + CO)
+z_star = ppf(cr)
+q_star = MU + z_star * SIGMA
+print("CR", round(cr, 6), "Z*", round(z_star, 6), "Q*", round(q_star, 4))
+base = run(q_star)
+print("profit %.2f short %.2f left %.2f cash %.2f" % base)
+
+for Q in (MU, q_star, MU + ppf(0.95) * SIGMA):
+    p, s, l, cash = run(Q)
+    print("Q %.2f profit %.2f gap %.2f cash %.2f left %.2f short %.2f"
+          % (Q, p, base[0] - p, cash, l, s))
+    print("  marginal %+.4f" % (CU - (CU + CO) * cdf((Q - MU) / SIGMA)))
+
+# air channel: 60% of shortage air-freighted at +25, churn 1.5, comp 2.2
+loss_air = 25.0 + CHURN * 0.25 + COMP * 0.5
+cu_air = 0.6 * loss_air + 0.4 * CU
+q_air = MU + ppf(cu_air / (cu_air + CO)) * SIGMA
+print("air: loss %.2f cu %.2f q %.2f saved cash %.2f"
+      % (loss_air, cu_air, q_air, (q_star - q_air) * LANDED))
+
+# capital cost folded into CO
+co_h = CO + LANDED * CAP_RATE * HOLD_MONTHS / 12
+q_h = MU + ppf(CU / (CU + co_h)) * SIGMA
+print("cap: CO_h %.2f q %.2f saved cash %.2f"
+      % (co_h, q_h, (q_star - q_h) * LANDED))
+
+# salvage sensitivity
+for s in (20.0, 24.0, 28.0, 32.0, 34.0):
+    co_s = LANDED - s
+    q_s = MU + ppf(CU / (CU + co_s)) * SIGMA
+    print("salvage %.2f q %.2f delta %+.2f" % (s, q_s, q_s - q_star))
+
+# sigma understated by 20%
+print("sigma 1920 at Q*: profit %.2f short %.2f" % run(q_star, sigma=1920.0)[:2])
+print("sigma 1920 right Q: %.2f profit %.2f"
+      % (MU + z_star * 1920.0, run(MU + z_star * 1920.0, sigma=1920.0)[0]))
+</code></pre>
+        <p data-i18n="post.preorder.p9">《孙子·计篇》说「多算胜，少算不胜」。备货这件事的「算」不在预测得多准，而在两端损失算得多细——均值是别人给的，两端损失是自己该算的。算不出 15 元和 46.4 元，就只能靠加百分比安全系数，而那个百分比既不来自数据，也不承担后果。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

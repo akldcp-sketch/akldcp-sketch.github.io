@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Pad the Mean Forecast with a Safety Factor: The 0.7557 Critical Ratio Behind 9,108 Units</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>Do not pad a mean forecast with a safety factor: 15 yuan lost per over-ordered unit, 46.4 per stockout. A 0.7557 critical ratio gives 9,108 units and 257,164 yuan of expected profit - 8,356 more than the 8,000-unit mean, and 10,693 more than the 10,632 units of a 95% service level, which also ties up 65,519 yuan more cash. Zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Report Only Accuracy for an AI Skill Pack: A Unit Task Cost of 2.87 Yuan and a Monthly Break-Even of 48.08 Orders</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html</link>

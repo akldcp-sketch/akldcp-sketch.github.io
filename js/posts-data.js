@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-06-preorder-critical-ratio-two-sided-loss-gate",
+    en: { title: "Do Not Pad the Mean Forecast with a Safety Factor: The 0.7557 Critical Ratio Behind 9,108 Units", summary: "Do not pad a mean forecast with a safety factor: 15 yuan lost per over-ordered unit, 46.4 per stockout. A 0.7557 critical ratio gives 9,108 units and 257,164 yuan of expected profit - 8,356 more than the 8,000-unit mean, and 10,693 more than the 10,632 units of a 95% service level, which also ties up 65,519 yuan more cash. Zero-dependency script included." },
+    title: "大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账",
+    date: "2026-12-06",
+    tag: "商业操盘",
+    summary: "大促备货别在均值上加安全系数。到仓 43 元、残值 28 元，超订一件亏 15 元；缺货一件亏 46.4 元。临界比 0.7557 给 9108 件，期望利润 257164 元，比均值 8000 件多 8356 元，比 95% 分位的 10632 件多 10693 元还少占 65519 元现金。附零依赖脚本。"
+  },
+  {
     file: "2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven",
     en: { title: "Do Not Report Only Accuracy for an AI Skill Pack: A Unit Task Cost of 2.87 Yuan and a Monthly Break-Even of 48.08 Orders", summary: "Do not report only accuracy for an AI skill pack, report unit task cost: 12.60 yuan a task by hand against 2.8664 on the AI path, with 3.15% residual errors at 30% spot checks. Nine errors in 200 orders give a Wilson interval of 2.39% to 8.33%, or 2.20 to 4.07 yuan a task. 468 yuan of monthly upkeep pins the breakeven at 48.08 orders; 40 orders loses 78.66 yuan a month and never turns positive, while doubling rework costs 0.8474 yuan, 70 times the 0.006 yuan saved by halving the token price. The review threshold is a 43.33-yuan cost per error, not a guessed 30%. Zero-dependency script included." },
     title: "AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单",

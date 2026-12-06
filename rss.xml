@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>大促备货别在均值上加安全系数。到仓 43 元、残值 28 元，超订一件亏 15 元；缺货一件亏 46.4 元。临界比 0.7557 给 9108 件，期望利润 257164 元，比均值 8000 件多 8356 元，比 95% 分位的 10632 件多 10693 元还少占 65519 元现金。附零依赖脚本。</description>
+    </item>
     <item>
       <title>AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html</link>
