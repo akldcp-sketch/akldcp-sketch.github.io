@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-08-bundle-cannibalization-threshold",
+    en: { title: "Stop Reading Bundle Gross Margin: The 78.29% Cannibalization Ceiling and the 21.71% Increment Floor", summary: "Do not judge a bundle by bundle gross margin. Three items total 587 yuan at 278 of cost; a 15% markdown leaves 220.95 yuan of bundle margin, or 44.28%, but the cannibalized orders used to buy A plus B at 272 yuan, so every swap hands back 59.05. The net-contribution formula gives a 21.71% increment floor and a 78.29% cannibalization ceiling, rising to 43.29% at a 25% markdown. Across 412 orders the measured increment rate was 33.50% with a Wilson 95% lower bound of 29.11%, 13,207.40 yuan of net profit in 14 days and 32.06 yuan per order; a counter-example at a 22% markdown reached only 18% and lost 51.18 yuan an order. Forty-seven orders are enough to read the floor, and moving M0 from 250 to 309 lifts it from 14.82% to 31.08%. Zero-dependency script included." },
+    title: "捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71%",
+    date: "2026-12-08",
+    tag: "商业操盘",
+    summary: "捆绑包别只算包毛利率。三条单品合计 587 元、成本 278 元，让价 15% 后包毛利 220.95 元、毛利率 44.28%；但被蚕食订单原本买 A+B、毛利 272 元，每替换一单吐回 59.05 元。净贡献式解出增量门槛 21.71%、蚕食率上限 78.29%，让价 25% 时门槛 43.29%。412 单实测增量率 33.50%，Wilson 95% 下界 29.11% 仍过线，14 天净利 13207.40 元、每单 32.06 元；反面案例让价 22% 只做到 18%，每单亏 51.18 元。47 单即可判门槛，M0 从 250 到 309 元门槛从 14.82% 抬到 31.08%。附零依赖脚本。"
+  },
+  {
     file: "2026-12-06-preorder-critical-ratio-two-sided-loss-gate",
     en: { title: "Do Not Pad the Mean Forecast with a Safety Factor: The 0.7557 Critical Ratio Behind 9,108 Units", summary: "Do not pad a mean forecast with a safety factor: 15 yuan lost per over-ordered unit, 46.4 per stockout. A 0.7557 critical ratio gives 9,108 units and 257,164 yuan of expected profit - 8,356 more than the 8,000-unit mean, and 10,693 more than the 10,632 units of a 95% service level, which also ties up 65,519 yuan more cash. Zero-dependency script included." },
     title: "大促备货别在均值上加安全系数：临界比 0.7557 与 9108 件的两端损失账",

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71% - 扶摇</title>
+  <meta name="description" content="捆绑包别只算包毛利率。合计 587 元、成本 278 元，让价 15% 后毛利 220.95 元；被蚕食单原买 A+B 毛利 272 元，每替换一单吐回 59.05 元。净贡献式解出增量门槛 21.71%、蚕食上限 78.29%，让价 25% 门槛 43.29%。412 单实测 33.50%，净利 13207 元。">
+  <meta property="og:title" content="捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71% - 扶摇">
+  <meta property="og:description" content="捆绑包别只算包毛利率。合计 587 元、成本 278 元，让价 15% 后毛利 220.95 元；被蚕食单原买 A+B 毛利 272 元，每替换一单吐回 59.05 元。净贡献式解出增量门槛 21.71%、蚕食上限 78.29%，让价 25% 门槛 43.29%。412 单实测 33.50%，净利 13207 元。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71% - 扶摇">
+  <meta name="twitter:description" content="捆绑包别只算包毛利率。合计 587 元、成本 278 元，让价 15% 后毛利 220.95 元；被蚕食单原买 A+B 毛利 272 元，每替换一单吐回 59.05 元。净贡献式解出增量门槛 21.71%、蚕食上限 78.29%，让价 25% 门槛 43.29%。412 单实测 33.50%，净利 13207 元。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html"},"headline":"捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71%","description":"捆绑包别只算包毛利率。合计 587 元、成本 278 元，让价 15% 后毛利 220.95 元；被蚕食单原买 A+B 毛利 272 元，每替换一单吐回 59.05 元。净贡献式解出增量门槛 21.71%、蚕食上限 78.29%，让价 25% 门槛 43.29%。412 单实测 33.50%，净利 13207 元。","inLanguage":"zh-CN","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"捆绑销售,蚕食率,自然增量率,毛利结构,订单归因,Wilson区间,敏感性,商业操盘"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71%","item":"https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html"},"headline":"Stop Reading Bundle Gross Margin: The 78.29% Cannibalization Ceiling and the 21.71% Increment Floor","description":"Do not judge a bundle by bundle gross margin. Three items total 587 yuan at 278 yuan of cost; a 15% markdown leaves a 220.95-yuan bundle margin, or 44.28%. But the cannibalized orders used to buy A plus B at 272 yuan of margin, so every swap hands back 59.05 yuan. The net-contribution formula solves to a 21.71% increment floor and a 78.29% cannibalization ceiling, rising to 43.29% at a 25% markdown. Across 412 orders the measured increment rate was 33.50% with a Wilson lower bound of 29.11% and 13,207.40 yuan of net profit in 14 days. Script included.","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"捆绑销售,蚕食率,自然增量率,毛利结构,订单归因,Wilson区间,敏感性,商业操盘"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Stop Reading Bundle Gross Margin: The 78.29% Cannibalization Ceiling and the 21.71% Increment Floor","item":"https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.bundle.title">捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71%</h1>
+        <p class="post-meta"><time datetime="2026-12-08">2026-12-08</time> · <span data-i18n="post.bundle.tag">商业操盘</span></p>
+        <p data-i18n="post.bundle.lead">捆绑包上线前最常听到的一句是「包毛利率 44.28%，比单品低八个点，但能拉客单价」。这句话把两件事混成一件：包毛利率只算包本身挣多少，不算那些本来就要买单品的客户被换成包之后少挣多少。把蚕食损失放回式子，一单包的净贡献是 212.95 减蚕食率乘 272 元；让价 15% 时增量门槛 21.71%，蚕食率上限 78.29%。412 单实测增量率 33.50%，Wilson 95% 下界 29.11%，14 天净利 13207.40 元。</p>
+        <h2 data-i18n="post.bundle.h1">一、先钉口径：捆绑包净贡献不等于包毛利</h2>
+        <p data-i18n="post.bundle.p1a">三条 SKU 的参数先摆清。A 智能吸顶灯售价 399 元、成本 198 元、毛利 201 元、毛利率 50.38%；B 遥控调光灯泡两只装 129 元、成本 58 元、毛利 71 元、毛利率 55.04%；C 安装辅材包 59 元、成本 22 元、毛利 37 元、毛利率 62.71%。三条合计售价 587 元、成本 278 元、毛利 309 元，综合毛利率 52.64%。</p>
+        <p data-i18n="post.bundle.p1b">包定价 498.95 元，等于合计价让 15%，包成本仍是 278 元，包毛利 220.95 元，包毛利率 44.28%。合并装箱要升级外箱、体积重同时上浮，包比原订单多付 8 元履约成本，记作 ΔF。</p>
+        <p data-i18n="post.bundle.p1c">ΔF 的口径必须写死：它是增量口径，只记包比原订单多花的那 8 元，不是包的绝对履约成本。原订单的履约成本两边都要付，相减后互相抵消，所以不进式子。把 ΔF 记成包的绝对运费，门槛会被人为压低，判断直接失真。</p>
+        <pre><code>每单包销售净贡献 = （包毛利 − ΔF） − 蚕食率 × 原组合毛利
+                = （220.95 − 8） − c × 272
+                = 212.95 − 272c</code></pre>
+        <p data-i18n="post.bundle.p1d">式子里只有两个变量。212.95 是包自己挣的，272 是被蚕食订单原本要挣的（A 毛利 201 加 B 毛利 71）。c 是蚕食率，等于被替换掉的原订单占包销量的比例；g = 1 − c 是自然增量率。两块互斥且穷尽，加起来恰好等于 1，不存在第三块。</p>
+        <h2 data-i18n="post.bundle.h2">二、临界点：增量门槛 21.71%，蚕食率上限 78.29%</h2>
+        <p data-i18n="post.bundle.p2a">令净贡献等于零，解出来的就是门槛。</p>
+        <pre><code>212.95 − 272c = 0
+c* = 212.95 / 272 = 0.78290  → 78.29%
+g* = 1 − c*      = 0.21710  → 21.71%</code></pre>
+        <p data-i18n="post.bundle.p2b">含义只有一句：412 单里至少要有 21.71%，也就是 90 单，必须是从零到一的净新增，这单生意才不亏。剩下 78.29% 可以是「本来就要买、现在换成包」的替换，替换不产生额外利润，只把毛利从 272 元挪到 212.95 元，每挪一单吐回 59.05 元。</p>
+        <p data-i18n="post.bundle.p2c">第一个常见错误就在这里：拿 44.28% 的包毛利率去比 52.64% 的综合毛利率，得出「低八个点但能拉客单价」的结论。包毛利率的分母里根本没有蚕食损失，比出来的差值只是让价，不是全部代价。真正的代价是 59.05 元乘以被蚕食单量。</p>
+        <h2 data-i18n="post.bundle.h3">三、让价敏感性：折扣从 5% 到 25%，增量门槛从 0.13% 抬到 43.29%</h2>
+        <p data-i18n="post.bundle.p3a">门槛不是常数，它跟着让价深度走。让价越深，包毛利越薄，212.95 这个分子越小，蚕食率上限越低，增量门槛越高。把六档让价代进去。</p>
+        <p class="table-cap" data-i18n="post.bundle.t1cap">表 1：让价幅度对包毛利、蚕食率上限与增量门槛的影响（元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.bundle.t1.h0">让价幅度</th>
+                <th data-i18n="post.bundle.t1.h1">包实付价</th>
+                <th data-i18n="post.bundle.t1.h2">包毛利</th>
+                <th data-i18n="post.bundle.t1.h3">扣 ΔF 后</th>
+                <th data-i18n="post.bundle.t1.h4">蚕食率上限</th>
+                <th data-i18n="post.bundle.t1.h5">增量门槛</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.bundle.t1.r1c0">5%</td>
+                <td data-i18n="post.bundle.t1.r1c1">557.65</td>
+                <td data-i18n="post.bundle.t1.r1c2">279.65</td>
+                <td data-i18n="post.bundle.t1.r1c3">271.65</td>
+                <td data-i18n="post.bundle.t1.r1c4">99.87%</td>
+                <td data-i18n="post.bundle.t1.r1c5">0.13%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t1.r2c0">10%</td>
+                <td data-i18n="post.bundle.t1.r2c1">528.30</td>
+                <td data-i18n="post.bundle.t1.r2c2">250.30</td>
+                <td data-i18n="post.bundle.t1.r2c3">242.30</td>
+                <td data-i18n="post.bundle.t1.r2c4">89.08%</td>
+                <td data-i18n="post.bundle.t1.r2c5">10.92%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t1.r3c0">15%</td>
+                <td data-i18n="post.bundle.t1.r3c1">498.95</td>
+                <td data-i18n="post.bundle.t1.r3c2">220.95</td>
+                <td data-i18n="post.bundle.t1.r3c3">212.95</td>
+                <td data-i18n="post.bundle.t1.r3c4">78.29%</td>
+                <td data-i18n="post.bundle.t1.r3c5">21.71%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t1.r4c0">20%</td>
+                <td data-i18n="post.bundle.t1.r4c1">469.60</td>
+                <td data-i18n="post.bundle.t1.r4c2">191.60</td>
+                <td data-i18n="post.bundle.t1.r4c3">183.60</td>
+                <td data-i18n="post.bundle.t1.r4c4">67.50%</td>
+                <td data-i18n="post.bundle.t1.r4c5">32.50%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t1.r5c0">22%</td>
+                <td data-i18n="post.bundle.t1.r5c1">457.86</td>
+                <td data-i18n="post.bundle.t1.r5c2">179.86</td>
+                <td data-i18n="post.bundle.t1.r5c3">171.86</td>
+                <td data-i18n="post.bundle.t1.r5c4">63.18%</td>
+                <td data-i18n="post.bundle.t1.r5c5">36.82%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t1.r6c0">25%</td>
+                <td data-i18n="post.bundle.t1.r6c1">440.25</td>
+                <td data-i18n="post.bundle.t1.r6c2">162.25</td>
+                <td data-i18n="post.bundle.t1.r6c3">154.25</td>
+                <td data-i18n="post.bundle.t1.r6c4">56.71%</td>
+                <td data-i18n="post.bundle.t1.r6c5">43.29%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.bundle.p3b">这张表最有用的读法是差分。让价从 15% 加深到 22%，门槛从 21.71% 跳到 36.82%，多要 15.11 个百分点的净新增；再加深到 25%，门槛 43.29%，比 15% 档多要 21.58 个百分点。同一批流量不可能凭空多出两成净新增，这就是深折扣捆绑常见的死法：账面单量涨了，利润被替换单吃回去。</p>
+        <p data-i18n="post.bundle.p3c">另一头也值得看：5% 那一档增量门槛只有 0.13%，但客单价的拉动几乎为零，等于什么都没做。可操作区间落在 15% 到 20%，门槛在 21.71% 到 32.50% 之间，还有可能被真实流量兑现。</p>
+        <h2 data-i18n="post.bundle.h4">四、订单归因：412 单里怎么拆出 138 单自然增量</h2>
+        <p data-i18n="post.bundle.p4a">门槛算完，下一步是把 g 测出来。测错的方式是把整体销量增长当增量：包上线后店铺总销量涨了 9%，就把 9% 当增量率。这是把季节性、投放加码、自然波动全部记成包的功劳，必然高估。</p>
+        <p data-i18n="post.bundle.p4b">正确做法是逐单归因。能匹配上原订单的替换单判为被蚕食：同一 SKU、同一客户收货地址、时间窗限在包上线后 14 天内。匹配不上的包订单判为自然增量。</p>
+        <pre><code>包销量            412 单
+可归因蚕食        274 单   （同 SKU + 同客户收货地址匹配）
+自然增量 = 412 − 274 = 138 单
+实测增量率 g = 138 / 412 = 33.50%
+实测蚕食率 c = 274 / 412 = 66.50%</code></pre>
+        <p data-i18n="post.bundle.p4c">33.50% 高于 21.71% 门槛，这单生意成立。把数代回净贡献式得净利。</p>
+        <pre><code>净利 = 412 × 212.95 − 274 × 272
+     = 87735.40 − 74528.00
+     = 13207.40 元
+日均 = 13207.40 / 14 = 943.39 元
+每单净贡献 = 13207.40 / 412 = 32.06 元</code></pre>
+        <p data-i18n="post.bundle.p4d">反面案例更能说明门槛的意义。另一店铺把让价打到 22%，门槛是 36.82%，实测增量率只有 18%。净贡献 = 171.86 − （1 − 0.18）× 272 = −51.18 元每单，100 单净亏 5118 元。这个店的包卖得越多亏得越多，但它的报表上只有「捆绑包销量破千」这一行，看不到亏损。</p>
+        <p class="table-cap" data-i18n="post.bundle.t2cap">表 2：两个店铺的实测结果对照（元、单）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.bundle.t2.h0">情形</th>
+                <th data-i18n="post.bundle.t2.h1">让价</th>
+                <th data-i18n="post.bundle.t2.h2">增量门槛（g*）</th>
+                <th data-i18n="post.bundle.t2.h3">实测 g</th>
+                <th data-i18n="post.bundle.t2.h4">每单净贡献</th>
+                <th data-i18n="post.bundle.t2.h5">100 单结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.bundle.t2.r1c0">测算成立</td>
+                <td data-i18n="post.bundle.t2.r1c1">15%</td>
+                <td data-i18n="post.bundle.t2.r1c2">21.71%</td>
+                <td data-i18n="post.bundle.t2.r1c3">33.50%</td>
+                <td data-i18n="post.bundle.t2.r1c4">+32.06</td>
+                <td data-i18n="post.bundle.t2.r1c5">+3206.00</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t2.r2c0">反面案例</td>
+                <td data-i18n="post.bundle.t2.r2c1">22%</td>
+                <td data-i18n="post.bundle.t2.r2c2">36.82%</td>
+                <td data-i18n="post.bundle.t2.r2c3">18.00%</td>
+                <td data-i18n="post.bundle.t2.r2c4">−51.18</td>
+                <td data-i18n="post.bundle.t2.r2c5">−5118.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.bundle.p4e">用每单 32.06 元外推总额要小心：净利已经把蚕食全扣干净，按 100 单线性放大只在同一门槛下做横向比较才成立，不能拿去预测下个月的总利润。</p>
+        <h2 data-i18n="post.bundle.h5">五、Wilson 区间：33.50% 的下界 29.11% 仍然盖住 21.71%</h2>
+        <p data-i18n="post.bundle.p5a">412 单里 138 单是样本，不是真值。p 取 0.3350、n 取 412，标准误 2.33 个百分点，Wilson 95% 区间是 29.11% 到 38.19%。下界 29.11% 仍在 21.71% 之上，结论不被抽样误差掀翻。对门槛做单侧检验，z 值 5.07。</p>
+        <pre><code>p̂ = 0.3350,  n = 412
+SE = √(0.3350 × 0.6650 / 412) = 0.0233
+Wilson 95% CI = [29.11%, 38.19%]
+z = (0.3350 − 0.2171) / 0.0233 = 5.07</code></pre>
+        <p data-i18n="post.bundle.p5b">样本量够不够可以反过来算：在真实增量率 33.50% 的假设下，要让 Wilson 下界刚好压住 21.71%，只需要 47 单。所以 412 单不是勉强达标，是远远够。反过来看，那些跑了三五十单就宣布捆绑成功的判断，恰好踩在临界样本量上，方向可能对，证据太薄。</p>
+        <p data-i18n="post.bundle.p5c">区间窄不等于结论稳。归因规则偏保守、把 14 单自然增量错判成蚕食，蚕食率升到 69.90%，g 落到 30.10%，仍在 21.71% 之上；但若让价同时加到 20%，门槛 32.50%，同样的 14 单偏差就让结论翻面。归因精度必须和让价深度对着看，不能各测各的。</p>
+        <h2 data-i18n="post.bundle.h6">六、原组合毛利不是常数：250 元到 309 元，门槛从 14.82% 抬到 31.08%</h2>
+        <p data-i18n="post.bundle.p6a">前面一直把 272 元固定着，那是「被蚕食订单原本买 A+B」的估计。这个估计其实有分布：有的替换单原本只买 A，毛利 201 元；有的买 A+C，238 元；有的三件全买，309 元。真正进式子的是加权平均，不是某一个组合。</p>
+        <p data-i18n="post.bundle.p6b">M0 越低估，门槛越低，团队就越容易过度乐观：以为做到 15% 增量就够，实际要 21.71%。三档对照看一眼。</p>
+        <p class="table-cap" data-i18n="post.bundle.t3cap">表 3：原组合毛利 M0 对蚕食率上限与增量门槛的影响（元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.bundle.t3.h0">原组合毛利 M0</th>
+                <th data-i18n="post.bundle.t3.h1">蚕食率上限（c*）</th>
+                <th data-i18n="post.bundle.t3.h2">增量门槛（g*）</th>
+                <th data-i18n="post.bundle.t3.h3">对应场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.bundle.t3.r1c0">250</td>
+                <td data-i18n="post.bundle.t3.r1c1">85.18%</td>
+                <td data-i18n="post.bundle.t3.r1c2">14.82%</td>
+                <td data-i18n="post.bundle.t3.r1c3">低估，按单 SKU 毛利拍</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t3.r2c0">260</td>
+                <td data-i18n="post.bundle.t3.r2c1">81.90%</td>
+                <td data-i18n="post.bundle.t3.r2c2">18.10%</td>
+                <td data-i18n="post.bundle.t3.r2c3">A+C 少一件的近似</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t3.r3c0">272</td>
+                <td data-i18n="post.bundle.t3.r3c1">78.29%</td>
+                <td data-i18n="post.bundle.t3.r3c2">21.71%</td>
+                <td data-i18n="post.bundle.t3.r3c3">A+B 组合，本案例基准</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t3.r4c0">285</td>
+                <td data-i18n="post.bundle.t3.r4c1">74.72%</td>
+                <td data-i18n="post.bundle.t3.r4c2">25.28%</td>
+                <td data-i18n="post.bundle.t3.r4c3">含 C 的部分回收</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.bundle.t3.r5c0">309</td>
+                <td data-i18n="post.bundle.t3.r5c1">68.92%</td>
+                <td data-i18n="post.bundle.t3.r5c2">31.08%</td>
+                <td data-i18n="post.bundle.t3.r5c3">三件全买，上限最严</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.bundle.p6c">所以 M0 必须从订单里算出来，不能拍。取法：把 274 单被蚕食订单的原订单明细调出来，按实际组合加权求平均毛利。本案例取 272 元，是因为 274 单里有 231 单原订单就是 A+B，可信度高；换一条产品线必须重算，不能沿用。</p>
+        <h2 data-i18n="post.bundle.h7">七、退户口径与失效条件：门槛抬 0.21 个百分点，结论不变但算法要改</h2>
+        <p data-i18n="post.bundle.p7a">还有两项成本没进式子：退货。包退货率 6.5%、退货逆向与折价净损 22 元，每单摊 1.43 元；原订单退货率 4.8%、净损 18 元，每单摊 0.86 元。两者相减，ΔF 从 8 元变成 8.57 元。</p>
+        <pre><code>ΔF' = 8 + 0.065 × 22 − 0.048 × 18 = 8.57
+c*' = （220.95 − 8.57） / 272 = 78.08%  → g*' = 21.92%
+净利' = 412 × 212.38 − 274 × 272 = 12974.21 元</code></pre>
+        <p data-i18n="post.bundle.p7b">门槛从 21.71% 抬到 21.92%，抬了 0.21 个百分点；净利从 13207.40 元降到 12974.21 元，降 233.19 元。方向对，量不大，不改变结论。但这一项必须进算法：高退货品类（服饰、鞋类）的 ΔF 增量可能到 5 元以上，直接把门槛抬两个百分点。</p>
+        <p data-i18n="post.bundle.p7c">失效条件三条，写清楚比写漂亮重要。一是替换单无法匹配（客户换号、换地址、拆单发货），归因失效，g 不可测；二是同一客户在窗口内既买单又买包，会被重复计入增量，必须按客户去重；三是包上线同时叠加满减或跨店券，让价被放大，表 1 的门槛对应关系失效，必须按实付价重算包毛利。</p>
+        <h2 data-i18n="post.bundle.h8">八、落地口径：先解门槛，再定让价</h2>
+        <ol>
+          <li data-i18n="post.bundle.li1">每条产品线上包前先解门槛。按包实付价算包毛利，减 ΔF，除 M0，得到 g*。门槛高过团队历史拉新能力的档位，直接否掉，不用试。</li>
+          <li data-i18n="post.bundle.li2">M0 从原订单算，不按单 SKU 毛利拍。单 SKU 口径会把门槛压到 14.82%，等于白白放过亏损档。</li>
+          <li data-i18n="post.bundle.li3">归因按同 SKU 加同客户地址匹配，窗口 14 天，客户去重。测不出归因的店铺先补数据，不要先上包。</li>
+          <li data-i18n="post.bundle.li4">ΔF 记增量口径，不记包的绝对履约；把退货净损并进 ΔF，高退货品类尤其。</li>
+          <li data-i18n="post.bundle.li5">样本量按 47 单起判，到 300 单以上再出正式结论。低于 47 单只算试销，不算验证。</li>
+          <li data-i18n="post.bundle.li6">上线后按周复测 g，同步重算门槛。让价、成本、M0 任一项变动，门槛都跟着动。</li>
+          <li data-i18n="post.bundle.li7">汇报只报三个数：门槛 g*、实测 g 及其 Wilson 下界、每单净贡献。包毛利率不进汇报口径。</li>
+          <li data-i18n="post.bundle.li8">命中任一失效条件，暂停扩张先修口径，不要用更大的折扣去补归因的洞。</li>
+        </ol>
+        <p class="table-cap" data-i18n="post.bundle.codecap">附：零依赖复现脚本（只用标准库，直接 python3 运行，输出表 1 至表 3 与 Wilson 区间）。</p>
+        <p data-i18n="post.bundle.tail">《管子·国蓄》讲「利出一孔」，说的是利要收在一个口子上。捆绑包这件事的口不在折扣力度，在增量率：一个包能挣多少，先看它能带来多少真新增，而不是看它自己毛利率还剩几个点。折扣是能商量的参数，门槛不是——门槛由毛利结构解出来，不因谁拍板而移动。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

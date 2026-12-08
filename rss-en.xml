@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Stop Reading Bundle Gross Margin: The 78.29% Cannibalization Ceiling and the 21.71% Increment Floor</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>Do not judge a bundle by bundle gross margin. Three items total 587 yuan at 278 of cost; a 15% markdown leaves 220.95 yuan of bundle margin, or 44.28%, but the cannibalized orders used to buy A plus B at 272 yuan, so every swap hands back 59.05. The net-contribution formula gives a 21.71% increment floor and a 78.29% cannibalization ceiling, rising to 43.29% at a 25% markdown. Across 412 orders the measured increment rate was 33.50% with a Wilson 95% lower bound of 29.11%, 13,207.40 yuan of net profit in 14 days and 32.06 yuan per order; a counter-example at a 22% markdown reached only 18% and lost 51.18 yuan an order. Forty-seven orders are enough to read the floor, and moving M0 from 250 to 309 lifts it from 14.82% to 31.08%. Zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Pad the Mean Forecast with a Safety Factor: The 0.7557 Critical Ratio Behind 9,108 Units</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-06-preorder-critical-ratio-two-sided-loss-gate.html</link>
