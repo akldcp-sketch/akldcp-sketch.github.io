@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻 - 扶摇</title>
+  <meta name="description" content="AI 技能包降级链别按单价排序。有效通过成本 0.006313 到 0.064151 元；成本最优三级链 0.007135 元、P95 14.7 秒，按每单 12 元兜底后总成本 0.1665 元，输给 0.0405 元的另一条链，月 12000 单差 1511.82 元。打平门槛 0.1845 元。附零依赖脚本。">
+  <meta property="og:title" content="AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻 - 扶摇">
+  <meta property="og:description" content="AI 技能包降级链别按单价排序。有效通过成本 0.006313 到 0.064151 元；成本最优三级链 0.007135 元、P95 14.7 秒，按每单 12 元兜底后总成本 0.1665 元，输给 0.0405 元的另一条链，月 12000 单差 1511.82 元。打平门槛 0.1845 元。附零依赖脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻 - 扶摇">
+  <meta name="twitter:description" content="AI 技能包降级链别按单价排序。有效通过成本 0.006313 到 0.064151 元；成本最优三级链 0.007135 元、P95 14.7 秒，按每单 12 元兜底后总成本 0.1665 元，输给 0.0405 元的另一条链，月 12000 单差 1511.82 元。打平门槛 0.1845 元。附零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html"},"headline":"AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻","description":"四条路由单价 0.004 到 0.060 元，有效通过成本 0.006313 到 0.064151 元。成本最优三级链 0.007135 元、P95 14.7 秒，计入 12 元兜底后 0.1665 元；硅基到agnes到moonshot 为 0.0405 元，月 12000 单差 1511.82 元。打平门槛 0.1845 元。","inLanguage":"zh-CN","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI 技能包","keywords":"AI技能包,降级链,有效通过成本,P95时延,兜底成本,路由决策,免费模型池,链序优化"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI技能包实战","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻","item":"https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html"},"headline":"Do Not Rank AI Skill-Pack Fallback Chains by Unit Price: A 0.0071-Yuan Chain Loses to a 0.1845-Yuan Rescue Gate","description":"Four routes cost 0.004 to 0.060 yuan per task, but their effective pass costs run 0.006313 to 0.064151. The cheapest three-hop chain reaches 0.007135 yuan at a P95 of 14.7 seconds; once a 12-yuan manual rescue is billed, its total lands at 0.1665 against 0.0405 for silicon-to-agnes-to-moonshot, a 1,511.82-yuan gap across 12,000 monthly tasks. The break-even rescue price is 0.1845 yuan.","inLanguage":"en","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI Skill Pack","keywords":"AI技能包,降级链,有效通过成本,P95时延,兜底成本,路由决策,免费模型池,链序优化"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI Skill Pack","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"Do Not Rank AI Skill-Pack Fallback Chains by Unit Price: A 0.0071-Yuan Chain Loses to a 0.1845-Yuan Rescue Gate","item":"https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../ai-skill-practice.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.chain.title">AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻</h1>
+        <p class="post-meta"><time datetime="2026-12-10">2026-12-10</time> · <span data-i18n="post.chain.tag">AI 技能包</span></p>
+        <p data-i18n="post.chain.lead">技能包挂上四条免费或低价路由之后，团队做的第一件事往往是按单价排序：谁便宜谁进链首。这个排法在降级链上必错两次。第一次错在把单价当成本，忽略了超时与返工的重复计费；第二次错得更狠，忽略了链尾失败之后要有人工兜底。本文把两条错分别算出来：有效通过成本 0.006313 到 0.064151 元，成本最优三级链 0.007135 元、P95 14.7 秒；一旦按每单 12 元计入兜底，同一条链的总成本变成 0.1665 元，输给 0.0405 元的另一条链。打平二者的兜底单价只有 0.1845 元。</p>
+        <h2 data-i18n="post.chain.h1">一、有效通过成本：0.004 元的路由实际花了 0.006313 元</h2>
+        <p data-i18n="post.chain.p1a">先钉口径。技能包做的事是批量商品文案结构化整理：一次任务平均输入 1.2k token、输出 0.6k token，四家路由按当日公开价乘平均 token 折算成每任务单价。单价之外有两个参数必须一起看，超时率与一次通过率：超时是拿不到输出，一次通过是不经重试、不改写就能过验收。</p>
+        <p data-i18n="post.chain.p1b">四条路由的参数先摆清。智谱 GLM-4-Flash 每任务 0.004 元、超时率 12%、一次通过率 0.72、平均耗时 6.5 秒；硅基流动 Qwen2.5-7B 是 0.008 元、5%、0.81、3.4 秒；agnes-3.0-flash 是 0.012 元、2%、0.86、4.8 秒；moonshot 是 0.060 元、0.5%、0.94、7.4 秒。超时等待上限统一记 8 秒，到点断开，不计费。</p>
+        <p data-i18n="post.chain.p1c">有效通过成本（EPC）的式子只有一行：单价除以「超时率之外的比例乘一次通过率」。分母是这次调用真正产出一个可用结果的概率，行话叫存活率。存活率越低，同一个单价被摊到的失败调用就越多，真实成本越高。</p>
+        <pre class="formula"><code>q_i   = 1 − (1 − θ_i) × p_i          # 单次调用不产可用结果的概率
+EPC_i = c_i / [(1 − θ_i) × p_i]      # 每产出一单可用结果的成本</code></pre>
+        <p data-i18n="post.chain.p1d">代入得四个数。智谱 0.006313 元，是标价的 1.578 倍；硅基流动 0.010396 元，1.300 倍；agnes 0.014238 元，1.187 倍；moonshot 0.064151 元，1.069 倍。标价最便宜与最贵相差 15 倍，EPC 只差 10.16 倍，中间那段差距被稳定性的差异吃掉了一部分。</p>
+        <p class="table-cap" data-i18n="post.chain.t1cap">表 1：四条路由的单价、不稳定度与有效通过成本（元、秒）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.chain.t1.h0">路由</th>
+                <th data-i18n="post.chain.t1.h1">单价</th>
+                <th data-i18n="post.chain.t1.h2">超时率</th>
+                <th data-i18n="post.chain.t1.h3">一次通过率</th>
+                <th data-i18n="post.chain.t1.h4">不产可用结果 q</th>
+                <th data-i18n="post.chain.t1.h5">有效通过成本</th>
+                <th data-i18n="post.chain.t1.h6">EPC/单价</th>
+                <th data-i18n="post.chain.t1.h7">平均耗时</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.chain.t1.r1c0">智谱 GLM-4-Flash</td>
+                <td data-i18n="post.chain.t1.r1c1">0.004</td>
+                <td data-i18n="post.chain.t1.r1c2">12.0%</td>
+                <td data-i18n="post.chain.t1.r1c3">0.72</td>
+                <td data-i18n="post.chain.t1.r1c4">0.3664</td>
+                <td data-i18n="post.chain.t1.r1c5">0.006313</td>
+                <td data-i18n="post.chain.t1.r1c6">1.578×</td>
+                <td data-i18n="post.chain.t1.r1c7">6.5</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t1.r2c0">硅基流动 Qwen2.5-7B</td>
+                <td data-i18n="post.chain.t1.r2c1">0.008</td>
+                <td data-i18n="post.chain.t1.r2c2">5.0%</td>
+                <td data-i18n="post.chain.t1.r2c3">0.81</td>
+                <td data-i18n="post.chain.t1.r2c4">0.2305</td>
+                <td data-i18n="post.chain.t1.r2c5">0.010396</td>
+                <td data-i18n="post.chain.t1.r2c6">1.300×</td>
+                <td data-i18n="post.chain.t1.r2c7">3.4</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t1.r3c0">agnes-3.0-flash</td>
+                <td data-i18n="post.chain.t1.r3c1">0.012</td>
+                <td data-i18n="post.chain.t1.r3c2">2.0%</td>
+                <td data-i18n="post.chain.t1.r3c3">0.86</td>
+                <td data-i18n="post.chain.t1.r3c4">0.1572</td>
+                <td data-i18n="post.chain.t1.r3c5">0.014238</td>
+                <td data-i18n="post.chain.t1.r3c6">1.187×</td>
+                <td data-i18n="post.chain.t1.r3c7">4.8</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t1.r4c0">moonshot</td>
+                <td data-i18n="post.chain.t1.r4c1">0.060</td>
+                <td data-i18n="post.chain.t1.r4c2">0.5%</td>
+                <td data-i18n="post.chain.t1.r4c3">0.94</td>
+                <td data-i18n="post.chain.t1.r4c4">0.0647</td>
+                <td data-i18n="post.chain.t1.r4c5">0.064151</td>
+                <td data-i18n="post.chain.t1.r4c6">1.069×</td>
+                <td data-i18n="post.chain.t1.r4c7">7.4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.chain.p1e">单价 0.060 元的 moonshot 与 0.014238 元的 agnes 相比，EPC 差 4.506 倍。这个倍数不是缺陷，是它的定价逻辑：买的是极低的失败率。真正要判断的是这笔稳定性的钱该花在链首还是链尾，以及花多少，这是后面几节的事。</p>
+        <h2 data-i18n="post.chain.h2">二、链序准则：链首该放单价除以存活率最小的那条</h2>
+        <p data-i18n="post.chain.p2a">串行降级链的成本结构是加权和：每一级的成本按「能到达这一级的概率」加权。第一级必然发生，第二级只有第一级没产出时才发生。所以链序会改变总成本，但不会改变整链最终成功率，后者只取决于每一级的 q 连乘。</p>
+        <pre class="formula"><code>E[成本] = c₁ + q₁·c₂ + q₁·q₂·c₃ + …
+P(整链失败) = q₁·q₂·q₃
+EPC_链 = E[成本] / (1 − q₁·q₂·q₃)</code></pre>
+        <p data-i18n="post.chain.p2b">对相邻两级做一次交换，成本差是 c_i·(1 − q_j) 减 c_j·(1 − q_i)。要让交换不再省钱，就得让 c_i/(1 − q_i) 单调递增。也就是说，链序的最优准则不是单价从小到大，而是单价除以存活率从小到大，这个量恰好等于单条路由的 EPC。四条路由的排序是 0.006313、0.010396、0.014238、0.064151，对应智谱、硅基流动、agnes、moonshot。</p>
+        <p data-i18n="post.chain.p2c">按这个准则排出的成本最优三级链是智谱到硅基到 agnes：EPC 0.007135 元，整链成功率 98.67%，失败率 1.33%。它比单条最便宜的 0.006313 元高 13.0%，多出来的部分是那 1.33% 尾部流量要再走一到两级换来的。</p>
+        <p data-i18n="post.chain.p2d">到这里很多团队就收工了，把这张排序当结论下发。这一步没算错，但只算了账的一半。</p>
+        <h2 data-i18n="post.chain.h3">三、反直觉一：成本最优链的 P95 时延 14.7 秒，超时份额 18.1%</h2>
+        <p data-i18n="post.chain.p3a">链的成本低不代表响应快。超时是链式累加的：一级超时先白等 8 秒，然后才轮到下一级，尾部任务的耗时会叠上去。这条链的 P50 是 6.5 秒，正好等于链首智谱的耗时；P95 拉到 14.7 秒，P99 19.3 秒。</p>
+        <p data-i18n="post.chain.p3b">原因不难看清。链首超时率 12%，意味着 12% 的任务开局就白等 8 秒；三级叠加之后，整条链至少撞上一次超时的份额是 1 减 0.88×0.95×0.98，等于 18.1%。P95 这个分位被超时路径直接支配，成本账上完全看不出来，因为超时按不计费处理，成本反而更低。</p>
+        <p data-i18n="post.chain.p3c">换成链首放硅基流动（超时率 5%），同一条链的 P95 降到 12.8 秒，EPC 从 0.007135 元升到 0.010317 元，涨 44.6%。这是第一个必须做的取舍：链首那条路由的超时率决定 P95 的下限，比它的单价重要得多。</p>
+        <h2 data-i18n="post.chain.h4">四、反直觉二：把兜底成本写进账，0.0071 元的链变成 0.1665 元</h2>
+        <p data-i18n="post.chain.p4a">三级链跑完还失败的那部分任务，不会消失。它们进人工队列，由运营逐条改。这个动作的成本必须算进模型的总账，否则 EPC 就是在算一条永远不需要善后的链。</p>
+        <p data-i18n="post.chain.p4b">兜底单价按 12 元一单记：15 分钟处理时间，按 48 元每小时的人力成本折算。技能包的失败件不是重跑一次就行，要人工读原文、判断意图、改文案，这个工时跑不掉。</p>
+        <pre class="formula"><code>总成本 = EPC + 整链失败率 × 兜底单价</code></pre>
+        <p data-i18n="post.chain.p4c">把四条关键链路代进去，排名立刻翻面。成本最优的智谱到硅基到 agnes：0.007135 加 1.33% 乘 12，等于 0.1665 元。换成硅基到 agnes 到 moonshot：EPC 略高，0.012334 元，但失败率只有 0.23%，总成本 0.0405 元。前者是后者的 4.11 倍。</p>
+        <p data-i18n="post.chain.p4d">差在哪儿一目了然：0.0052 元的 EPC 差价，对上 0.1317 元的兜底差价。省下的模型费不够付一次人工改稿的零头。按每月 12000 单算，模型侧 85.62 元对 148.01 元，兜底侧 1911.79 元对 337.59 元，月总成本 1997.41 元对 485.60 元，差 1511.82 元。</p>
+        <p class="table-cap" data-i18n="post.chain.t2cap">表 2：六条三级链与一条四级链的有效通过成本、兜底总成本与时延分位（元、秒）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.chain.t2.h0">链路</th>
+                <th data-i18n="post.chain.t2.h1">EPC</th>
+                <th data-i18n="post.chain.t2.h2">失败率</th>
+                <th data-i18n="post.chain.t2.h3">总成本</th>
+                <th data-i18n="post.chain.t2.h4">P50</th>
+                <th data-i18n="post.chain.t2.h5">P95</th>
+                <th data-i18n="post.chain.t2.h6">P99</th>
+                <th data-i18n="post.chain.t2.h7">月成本（12000 单）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.chain.t2.r1c0">智谱→硅基→agnes</td>
+                <td data-i18n="post.chain.t2.r1c1">0.007135</td>
+                <td data-i18n="post.chain.t2.r1c2">1.33%</td>
+                <td data-i18n="post.chain.t2.r1c3">0.1665</td>
+                <td data-i18n="post.chain.t2.r1c4">6.5</td>
+                <td data-i18n="post.chain.t2.r1c5">14.7</td>
+                <td data-i18n="post.chain.t2.r1c6">19.3</td>
+                <td data-i18n="post.chain.t2.r1c7">1997.41</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t2.r2c0">智谱→agnes→硅基</td>
+                <td data-i18n="post.chain.t2.r2c1">0.008116</td>
+                <td data-i18n="post.chain.t2.r2c2">1.33%</td>
+                <td data-i18n="post.chain.t2.r2c3">0.1674</td>
+                <td data-i18n="post.chain.t2.r2c4">6.5</td>
+                <td data-i18n="post.chain.t2.r2c5">12.8</td>
+                <td data-i18n="post.chain.t2.r2c6">16.2</td>
+                <td data-i18n="post.chain.t2.r2c7">2009.19</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t2.r3c0">硅基→agnes→智谱</td>
+                <td data-i18n="post.chain.t2.r3c1">0.010317</td>
+                <td data-i18n="post.chain.t2.r3c2">1.33%</td>
+                <td data-i18n="post.chain.t2.r3c3">0.1696</td>
+                <td data-i18n="post.chain.t2.r3c4">3.4</td>
+                <td data-i18n="post.chain.t2.r3c5">12.8</td>
+                <td data-i18n="post.chain.t2.r3c6">14.7</td>
+                <td data-i18n="post.chain.t2.r3c7">2035.60</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t2.r4c0">硅基→agnes→moonshot</td>
+                <td data-i18n="post.chain.t2.r4c1">0.012334</td>
+                <td data-i18n="post.chain.t2.r4c2">0.23%</td>
+                <td data-i18n="post.chain.t2.r4c3">0.0405</td>
+                <td data-i18n="post.chain.t2.r4c4">3.4</td>
+                <td data-i18n="post.chain.t2.r4c5">12.8</td>
+                <td data-i18n="post.chain.t2.r4c6">18.8</td>
+                <td data-i18n="post.chain.t2.r4c7">485.60</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t2.r5c0">agnes→硅基→moonshot</td>
+                <td data-i18n="post.chain.t2.r5c1">0.014984</td>
+                <td data-i18n="post.chain.t2.r5c2">0.23%</td>
+                <td data-i18n="post.chain.t2.r5c3">0.0431</td>
+                <td data-i18n="post.chain.t2.r5c4">4.8</td>
+                <td data-i18n="post.chain.t2.r5c5">8.2</td>
+                <td data-i18n="post.chain.t2.r5c6">18.8</td>
+                <td data-i18n="post.chain.t2.r5c7">517.40</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t2.r6c0">moonshot→硅基→agnes</td>
+                <td data-i18n="post.chain.t2.r6c1">0.060340</td>
+                <td data-i18n="post.chain.t2.r6c2">0.23%</td>
+                <td data-i18n="post.chain.t2.r6c3">0.0885</td>
+                <td data-i18n="post.chain.t2.r6c4">7.4</td>
+                <td data-i18n="post.chain.t2.r6c5">10.8</td>
+                <td data-i18n="post.chain.t2.r6c6">15.6</td>
+                <td data-i18n="post.chain.t2.r6c7">1061.66</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t2.r7c0">四级：硅基→agnes→智谱→moonshot</td>
+                <td data-i18n="post.chain.t2.r7c1">0.011176</td>
+                <td data-i18n="post.chain.t2.r7c2">0.086%</td>
+                <td data-i18n="post.chain.t2.r7c3">0.0215</td>
+                <td data-i18n="post.chain.t2.r7c4">3.4</td>
+                <td data-i18n="post.chain.t2.r7c5">12.8</td>
+                <td data-i18n="post.chain.t2.r7c6">22.1</td>
+                <td data-i18n="post.chain.t2.r7c7">257.81</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.chain.p4e">表 2 有一行值得单挑出来：moonshot 放在链首，P95 10.8 秒、P99 15.6 秒，四项时延里最好，但总成本 0.0885 元，比硅基到 agnes 到 moonshot 高 118.6%。它证明的是另一件事：把最贵的路由放在链首，时延能压到极限，钱却白花了，因为 99.5% 的任务本可以在更便宜的链首解决。</p>
+        <h2 data-i18n="post.chain.h5">五、兜底单价门槛 0.1845 元：低于它，压单价才是对的</h2>
+        <p data-i18n="post.chain.p5a">上一节的结论不能靠「12 元看起来很大」撑着，得解出门槛。把两条只差链尾的链并列：硅基到 agnes 到智谱，EPC 0.010317 元、失败率 1.33%；硅基到 agnes 到 moonshot，EPC 0.012334 元、失败率 0.23%。令总成本相等，解兜底单价 r。</p>
+        <pre class="formula"><code>0.010317 + 0.0133·r = 0.012334 + 0.0023·r
+r = 0.002017 / 0.010932 = 0.1845 元</code></pre>
+        <p data-i18n="post.chain.p5b">门槛是 0.1845 元一单。只要人工兜底一单的成本高于这个数，把链尾从智谱换成 moonshot 就划算。真实兜底 12 元，是门槛的 65 倍，这里没有任何犹豫空间。</p>
+        <p data-i18n="post.chain.p5c">反过来读这个门槛更有用：能让「压单价派」成立的唯一条件是兜底几乎免费。兜底免费意味着失败的件没人管、或者自动丢弃，那是质量问题，不是成本优势。把两张表摊在会议桌上，这个争论一分钟就结束。</p>
+        <p data-i18n="post.chain.p5d">还有一层：门槛随链路结构变。表 2 里三条失败率 1.33% 的链，彼此之间只比 EPC 就够，因为兜底项相同、相互抵消；但只要两条链的失败率不同，就必须用总成本比，不能只比 EPC。</p>
+        <h2 data-i18n="post.chain.h6">六、四级链 0.0215 元：P99 22.1 秒是它的代价</h2>
+        <p data-i18n="post.chain.p6a">既然链尾越稳越值钱，就把四级全串上：硅基到 agnes 到智谱到 moonshot。测算结果：EPC 0.011176 元，失败率 0.086%，总成本 0.0215 元，比三级链的 0.0405 元再降 46.9%，月成本 257.81 元。</p>
+        <p data-i18n="post.chain.p6b">代价在尾部分位。P95 仍是 12.8 秒，没变，因为 95% 的任务在两级之内就结束了；P99 从 18.8 秒拉到 22.1 秒，多 3.3 秒。这条链适合能容忍长尾的场景，比如夜间批量任务；不适合用户眼前点一下就等结果的场景，那里 P99 是硬指标。</p>
+        <p data-i18n="post.chain.p6c">另一个隐性代价是运维面。四级链意味着四套密钥、四套限流、四种返回格式的兜底解析，任何一家改接口都要跟着改。多一级省 0.0190 元，能不能抵掉这份维护成本，取决于月单量：12000 单一个月省 227.79 元，抵不掉；月 30 万单省 5700 元，才值得专门做一层适配。</p>
+        <h2 data-i18n="post.chain.h7">七、口径敏感性：超时计费、通过率漂移与单价翻倍</h2>
+        <p data-i18n="post.chain.p7a">三个口径会动结论，逐个查。</p>
+        <p data-i18n="post.chain.p7b">超时是否计费。按不计费算，智谱链 EPC 0.007135 元；若供应商对超时也计费，升到 0.007729 元，涨 8.3%。同一口径下硅基到 agnes 到 moonshot 只涨 3.6%，到 0.012782 元，硅基到 agnes 到智谱涨 4.0%，到 0.010735 元。超时率高的路核对计费口径更敏感，链首越便宜越吃亏这条规律，在计费口径收紧时反而被放大。</p>
+        <p data-i18n="post.chain.p7c">一次通过率整体漂移。四家同时涨 5 个百分点时，最优链仍是硅基到 agnes 到 moonshot，总成本降到 0.0145 元；同时跌 5 个百分点时升到 0.0926 元，且 P95 从 12.8 秒拉到 15.6 秒，因为更多流量滑到了耗时更长的 moonshot。同档位下智谱链会升到 0.2900 元，硅基到 agnes 到智谱升到 0.2932 元。质量波动放大的是失败率高的那类链，不是贵的那类。</p>
+        <p class="table-cap" data-i18n="post.chain.t3cap">表 3：兜底单价从 0 到 24 元时三条链的月成本（12000 单，元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.chain.t3.h0">兜底单价（元/单）</th>
+                <th data-i18n="post.chain.t3.h1">智谱→硅基→agnes</th>
+                <th data-i18n="post.chain.t3.h2">硅基→agnes→moonshot</th>
+                <th data-i18n="post.chain.t3.h3">四级链</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.chain.t3.r1c0">0（不计兜底）</td>
+                <td data-i18n="post.chain.t3.r1c1">85.62</td>
+                <td data-i18n="post.chain.t3.r1c2">148.01</td>
+                <td data-i18n="post.chain.t3.r1c3">134.11</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t3.r2c0">1</td>
+                <td data-i18n="post.chain.t3.r2c1">244.93</td>
+                <td data-i18n="post.chain.t3.r2c2">176.14</td>
+                <td data-i18n="post.chain.t3.r2c3">144.42</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t3.r3c0">3</td>
+                <td data-i18n="post.chain.t3.r3c1">563.56</td>
+                <td data-i18n="post.chain.t3.r3c2">232.40</td>
+                <td data-i18n="post.chain.t3.r3c3">165.04</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t3.r4c0">6</td>
+                <td data-i18n="post.chain.t3.r4c1">1041.51</td>
+                <td data-i18n="post.chain.t3.r4c2">316.80</td>
+                <td data-i18n="post.chain.t3.r4c3">195.96</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t3.r5c0">12</td>
+                <td data-i18n="post.chain.t3.r5c1">1997.41</td>
+                <td data-i18n="post.chain.t3.r5c2">485.60</td>
+                <td data-i18n="post.chain.t3.r5c3">257.81</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t3.r6c0">24</td>
+                <td data-i18n="post.chain.t3.r6c1">3909.21</td>
+                <td data-i18n="post.chain.t3.r6c2">823.19</td>
+                <td data-i18n="post.chain.t3.r6c3">381.50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.chain.p7d">这张表把整件事说尽了。兜底单价记 0 时，最便宜的链确实最省，85.62 元对 148.01 元；只要兜底超过 0.48 元一单，排名就翻，之后差距随兜底单价线性放大。谁的账上把兜底记成零，谁的排序就是错的。</p>
+        <p data-i18n="post.chain.p7e">单价整体翻倍时结论不动。四条路由价格同时乘 2，三条链总成本变成 0.1736 元、0.0528 元、0.0327 元，排名与乘 1 时完全一致；价格砍半也一样，变成 0.1629 元、0.0343 元、0.0159 元。这说明主导项是兜底，不是模型费。想靠换更便宜的供应商解决问题，方向从一开始就错了。</p>
+        <h2 data-i18n="post.chain.h8">八、Pareto 前沿与落地口径</h2>
+        <p data-i18n="post.chain.p8a">把 24 种三级排列全算一遍，按 EPC 与 P95 两轴取非支配解，只剩三条：智谱到硅基到 agnes（0.007135 元、P95 14.7 秒）、智谱到 agnes 到硅基（0.008116 元、12.8 秒）、agnes 到硅基到智谱（0.012997 元、8.2 秒）。其余 21 种在成本和时延上都被这三条同时压住，没有讨论价值。注意这是纯模型口径的前沿，不含兜底；兜底一旦计入，最优解就落到四级链与硅基到 agnes 到 moonshot 上，两把尺子分开用。</p>
+        <p class="table-cap" data-i18n="post.chain.t4cap">表 4：EPC 与 P95 两轴的 Pareto 前沿三条链（元、秒）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.chain.t4.h0">链路</th>
+                <th data-i18n="post.chain.t4.h1">EPC</th>
+                <th data-i18n="post.chain.t4.h2">P95</th>
+                <th data-i18n="post.chain.t4.h3">P99</th>
+                <th data-i18n="post.chain.t4.h4">整链失败率</th>
+                <th data-i18n="post.chain.t4.h5">适用判断</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.chain.t4.r1c0">智谱→硅基→agnes</td>
+                <td data-i18n="post.chain.t4.r1c1">0.007135</td>
+                <td data-i18n="post.chain.t4.r1c2">14.7</td>
+                <td data-i18n="post.chain.t4.r1c3">19.3</td>
+                <td data-i18n="post.chain.t4.r1c4">1.33%</td>
+                <td data-i18n="post.chain.t4.r1c5">成本极限，时延让位</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t4.r2c0">智谱→agnes→硅基</td>
+                <td data-i18n="post.chain.t4.r2c1">0.008116</td>
+                <td data-i18n="post.chain.t4.r2c2">12.8</td>
+                <td data-i18n="post.chain.t4.r2c3">16.2</td>
+                <td data-i18n="post.chain.t4.r2c4">1.33%</td>
+                <td data-i18n="post.chain.t4.r2c5">成本与时延折中</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.chain.t4.r3c0">agnes→硅基→智谱</td>
+                <td data-i18n="post.chain.t4.r3c1">0.012997</td>
+                <td data-i18n="post.chain.t4.r3c2">8.2</td>
+                <td data-i18n="post.chain.t4.r3c3">14.7</td>
+                <td data-i18n="post.chain.t4.r3c4">1.33%</td>
+                <td data-i18n="post.chain.t4.r3c5">时延极限，兜底免费时可用</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.chain.p8b">落地口径六条，按顺序执行。</p>
+        <ol>
+          <li data-i18n="post.chain.li1">先按「单价除以存活率」算出每条路由的 EPC，别用标价排序。生存率数据从日志里取，取最近两周的超时与返工记录。</li>
+          <li data-i18n="post.chain.li2">链首选超时率较低的那条，不是单价最低的那条。链首超时率直接决定 P95 下限：8 秒超时乘 12% 超时率，就是 12% 的任务开局白等。</li>
+          <li data-i18n="post.chain.li3">链尾必须是稳定性最好的一条。链尾承担剩余全部失败流量，它的失败率决定兜底队列的长度。</li>
+          <li data-i18n="post.chain.li4">总成本一律用 EPC 加失败率乘兜底单价，兜底单价按实际工时折算，不许记零。0.1845 元是本次参数下的打平门槛，换参数要重解。</li>
+          <li data-i18n="post.chain.li5">P95 预算先定死再选链。交互链路不要选 P95 超过 13 秒的，P99 22 秒的四级链只留给批处理。</li>
+          <li data-i18n="post.chain.li6">汇报只报三个数：总成本（含兜底）、P95 或 P99、兜底队列单量。EPC 单独出现没有决策意义，它只是中间量。</li>
+        </ol>
+        <p class="table-cap" data-i18n="post.chain.codecap">附：零依赖复现脚本（只用标准库，精确枚举路径，无随机数，直接 python3 运行输出表 1 至表 4）。</p>
+        <pre><code>from itertools import permutations
+import math
+
+R = {  # 单价, 超时率, 一次通过率, 平均耗时
+    "zhipu":    dict(c=0.004, th=0.120, p=0.72, t=6.5),
+    "silicon":  dict(c=0.008, th=0.050, p=0.81, t=3.4),
+    "agnes":    dict(c=0.012, th=0.020, p=0.86, t=4.8),
+    "moonshot": dict(c=0.060, th=0.005, p=0.94, t=7.4),
+}
+T_TO, RESCUE, VOL = 8.0, 12.0, 12000
+
+for v in R.values():                       # 单条路由的两个中间量
+    v["q"] = 1 - (1 - v["th"]) * v["p"]
+    v["epc"] = v["c"] / ((1 - v["th"]) * v["p"])
+
+
+def chain(order):
+    paths = []
+    def walk(i, prob, cost, lat):
+        if i == len(order):
+            return
+        r = R[order[i]]
+        walk(i + 1, prob * r["th"], cost, lat + T_TO)
+        walk(i + 1, prob * (1 - r["th"]) * (1 - r["p"]), cost + r["c"], lat + r["t"])
+        paths.append((prob * (1 - r["th"]) * r["p"], cost + r["c"], lat + r["t"]))
+    walk(0, 1.0, 0.0, 0.0)
+    fail = math.prod(R[n]["q"] for n in order)
+    surv = 1 - fail
+    epc = sum(p * c for p, c, _ in paths) / surv
+
+    def q(a):                              # 条件于成功交付的时延分位
+        for lat in sorted({l for _, _, l in paths}):
+            acc = sum(p for p, _, l2 in paths if l2 &lt;= lat + 1e-9) / surv
+            if acc &gt;= a - 1e-9:
+                return lat
+
+    total = epc + fail * RESCUE
+    return dict(epc=epc, fail=fail, total=total,
+                p95=q(.95), p99=q(.99), month=total * VOL)
+
+
+rows = {"-".join(o): chain(o) for o in permutations(R, 3)}
+rows["silicon-agnes-zhipu-moonshot"] = chain(("silicon", "agnes", "zhipu", "moonshot"))
+
+for k, r in sorted(rows.items(), key=lambda kv: kv[1]["epc"]):
+    print(f"{k:34s} epc={r['epc']:.6f} fail={r['fail']:.4%} total={r['total']:.4f} "
+          f"p95={r['p95']:.1f} p99={r['p99']:.1f} month={r['month']:.2f}")
+
+front = [r for r in rows.values()
+         if not any(s["epc"] &lt;= r["epc"] and s["p95"] &lt;= r["p95"]
+                    and (s["epc"] &lt; r["epc"] or s["p95"] &lt; r["p95"])
+                    for s in rows.values())]
+print("\nPareto(EPC,P95) =", len(front), "of", len(rows))
+
+a, b = rows["silicon-agnes-zhipu"], rows["silicon-agnes-moonshot"]
+print("break-even rescue =", round((b["epc"] - a["epc"]) / (a["fail"] - b["fail"]), 4))
+for r in (0, 1, 3, 6, 12, 24):
+    print(r, *[round((rows[k]["epc"] + rows[k]["fail"] * r) * VOL, 2)
+               for k in ("zhipu-silicon-agnes", "silicon-agnes-moonshot",
+                         "silicon-agnes-zhipu-moonshot")])</code></pre>
+        <p data-i18n="post.chain.tail">《孙子·虚实》讲「兵无常势，水无常形」，后面一句是「能因敌变化而取胜者，谓之神」。降级链的水形不在单价表里，在超时率与兜底队列里：谁把失败件的善后成本从账上拿掉，谁就会排出一条看起来最省、实际最贵的链。参数可以谈，门槛不能谈，门槛是从失败率解出来的。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

@@ -8,6 +8,15 @@
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 技能包</category>
+      <description>AI 技能包降级链别按单价排序。四条路由单价 0.004 到 0.060 元，算上超时与返工的有效通过成本 0.006313 到 0.064151 元，标价差 15 倍而真实只差 10.16 倍。链序准则不是单价而是单价除以存活率。成本最优三级链 0.007135 元、P95 14.7 秒、整链失败 1.33%；按每单 12 元计入兜底后总成本 0.1665 元，输给 0.0405 元的硅基→agnes→moonshot，月 12000 单差 1511.82 元。两链打平门槛 0.1845 元，兜底 12 元是它的 65 倍。四级链 0.0215 元但 P99 22.1 秒。附零依赖脚本。</description>
+    </item>
+
+    <item>
       <title>捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71%</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html</link>
       <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html</guid>

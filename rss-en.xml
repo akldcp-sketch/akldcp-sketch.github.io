@@ -8,6 +8,15 @@
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Do Not Rank AI Skill-Pack Fallback Chains by Unit Price: A 0.0071-Yuan Chain Loses to a 0.1845-Yuan Rescue Gate</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Skill Pack</category>
+      <description>Do not rank an AI skill-pack fallback chain by unit price. Four routes run 0.004 to 0.060 yuan a task, but effective pass costs land between 0.006313 and 0.064151, a 15-fold list-price gap that shrinks to 10.16 times in real terms. The ordering rule is price over survival rate, not price. The cheapest three-hop chain reaches 0.007135 yuan with a P95 of 14.7 seconds and a 1.33% chain failure rate; bill a 12-yuan manual rescue and its total becomes 0.1665 yuan, losing to SiliconFlow to agnes to moonshot at 0.0405, a 1,511.82-yuan gap across 12,000 monthly tasks. The two chains break even at 0.1845 yuan, and real rescue is 65 times that. A four-hop chain reaches 0.0215 yuan but stretches P99 to 22.1 seconds. Zero-dependency script included.</description>
+    </item>
+
+    <item>
       <title>Stop Reading Bundle Gross Margin: The 78.29% Cannibalization Ceiling and the 21.71% Increment Floor</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html</link>
       <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-08-bundle-cannibalization-threshold.html</guid>

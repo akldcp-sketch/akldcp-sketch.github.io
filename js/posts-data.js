@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-10-skill-pack-fallback-chain-epc-p95",
+    en: { title: "Do Not Rank AI Skill-Pack Fallback Chains by Unit Price: A 0.0071-Yuan Chain Loses to a 0.1845-Yuan Rescue Gate", summary: "Do not rank an AI skill-pack fallback chain by unit price. Four routes run 0.004 to 0.060 yuan a task, but effective pass costs land between 0.006313 and 0.064151, a 15-fold list-price gap that shrinks to 10.16 times in real terms. The ordering rule is price over survival rate, not price. The cheapest three-hop chain reaches 0.007135 yuan with a P95 of 14.7 seconds and a 1.33% chain failure rate; bill a 12-yuan manual rescue and its total becomes 0.1665 yuan, losing to SiliconFlow to agnes to moonshot at 0.0405, a 1,511.82-yuan gap across 12,000 monthly tasks. The two chains break even at 0.1845 yuan, and real rescue is 65 times that. A four-hop chain reaches 0.0215 yuan but stretches P99 to 22.1 seconds. Zero-dependency script included." },
+    title: "AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻",
+    date: "2026-12-10",
+    tag: "AI 技能包",
+    summary: "AI 技能包降级链别按单价排序。四条路由单价 0.004 到 0.060 元，算上超时与返工的有效通过成本 0.006313 到 0.064151 元，标价差 15 倍而真实只差 10.16 倍。链序准则不是单价而是单价除以存活率。成本最优三级链 0.007135 元、P95 14.7 秒、整链失败 1.33%；按每单 12 元计入兜底后总成本 0.1665 元，输给 0.0405 元的硅基→agnes→moonshot，月 12000 单差 1511.82 元。两链打平门槛 0.1845 元，兜底 12 元是它的 65 倍。四级链 0.0215 元但 P99 22.1 秒。附零依赖脚本。"
+  },
+  {
     file: "2026-12-08-bundle-cannibalization-threshold",
     en: { title: "Stop Reading Bundle Gross Margin: The 78.29% Cannibalization Ceiling and the 21.71% Increment Floor", summary: "Do not judge a bundle by bundle gross margin. Three items total 587 yuan at 278 of cost; a 15% markdown leaves 220.95 yuan of bundle margin, or 44.28%, but the cannibalized orders used to buy A plus B at 272 yuan, so every swap hands back 59.05. The net-contribution formula gives a 21.71% increment floor and a 78.29% cannibalization ceiling, rising to 43.29% at a 25% markdown. Across 412 orders the measured increment rate was 33.50% with a Wilson 95% lower bound of 29.11%, 13,207.40 yuan of net profit in 14 days and 32.06 yuan per order; a counter-example at a 22% markdown reached only 18% and lost 51.18 yuan an order. Forty-seven orders are enough to read the floor, and moving M0 from 250 to 309 lifts it from 14.82% to 31.08%. Zero-dependency script included." },
     title: "捆绑包别只算包毛利率：蚕食率上限 78.29% 与增量门槛 21.71%",
