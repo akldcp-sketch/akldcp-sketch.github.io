@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-12-attribution-window-maturity-correction",
+    en: { title: "Do Not Stretch the Ad Attribution Window: A 7-Day Report Turns a 2.10 Incremental ROAS into 3.18, and 14 Days Beats 28 by 1,508.8 Yuan", summary: "An attribution window is the denominator of ROAS. On 128,400 yuan of monthly spend the 1-day report reads 1.4984, the 7-day 3.1842, the 14-day 3.5213 and the 28-day 3.6712, while a geo holdout puts true incremental ROAS at 2.10, making 28 days 74.8% inflated; 42.8% of the extra long-tail GMV claimed between 7 and 28 days is not incremental at all. A short window kills slow converters, with a 0.2118 buffer at 7 days burying 4.76 of 45 monthly variants worth 1,872.1 yuan each, while a longer window pays 4,184.8 yuan of delayed cutoff every 7 days. Net of both, 14 days earns 1,508.8 yuan and 28 days loses 4,665.9. Maturity factors and a zero-dependency script included." },
+    title: "广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元",
+    date: "2026-12-12",
+    tag: "商业操盘",
+    summary: "广告归因窗口是 ROAS 的分母。同一笔 128400 元月花费，1 天口径 1.4984、7 天 3.1842、14 天 3.5213、28 天 3.6712，而 geo holdout 测出的真实增量 iROAS 只有 2.10，28 天虚高 74.8%，其中 7 到 28 天新增的长尾 GMV 有 42.8% 不是增量。短窗口反向误杀慢转化素材，7 天缓冲带 0.2118、按 45 个变体折算每月错关 4.76 个，每个值 1872.1 元；拉长窗口又要付止损滞后 4184.8 元每 7 天。净算下来 14 天窗口净赚 1508.8 元、28 天倒亏 4665.9 元。附成熟因子与零依赖脚本。"
+  },
+  {
     file: "2026-12-10-skill-pack-fallback-chain-epc-p95",
     en: { title: "Do Not Rank AI Skill-Pack Fallback Chains by Unit Price: A 0.0071-Yuan Chain Loses to a 0.1845-Yuan Rescue Gate", summary: "Do not rank an AI skill-pack fallback chain by unit price. Four routes run 0.004 to 0.060 yuan a task, but effective pass costs land between 0.006313 and 0.064151, a 15-fold list-price gap that shrinks to 10.16 times in real terms. The ordering rule is price over survival rate, not price. The cheapest three-hop chain reaches 0.007135 yuan with a P95 of 14.7 seconds and a 1.33% chain failure rate; bill a 12-yuan manual rescue and its total becomes 0.1665 yuan, losing to SiliconFlow to agnes to moonshot at 0.0405, a 1,511.82-yuan gap across 12,000 monthly tasks. The two chains break even at 0.1845 yuan, and real rescue is 65 times that. A four-hop chain reaches 0.0215 yuan but stretches P99 to 22.1 seconds. Zero-dependency script included." },
     title: "AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻",

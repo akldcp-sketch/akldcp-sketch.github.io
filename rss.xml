@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>广告归因窗口是 ROAS 的分母。同一笔 128400 元月花费，1 天口径 1.4984、7 天 3.1842、14 天 3.5213、28 天 3.6712，而 geo holdout 测出的真实增量 iROAS 只有 2.10，28 天虚高 74.8%，其中 7 到 28 天新增的长尾 GMV 有 42.8% 不是增量。短窗口反向误杀慢转化素材，7 天缓冲带 0.2118、按 45 个变体折算每月错关 4.76 个，每个值 1872.1 元；拉长窗口又要付止损滞后 4184.8 元每 7 天。净算下来 14 天窗口净赚 1508.8 元、28 天倒亏 4665.9 元。附成熟因子与零依赖脚本。</description>
+    </item>
     <item>
       <title>AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html</link>

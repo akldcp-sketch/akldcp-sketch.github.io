@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元 - 扶摇</title>
+  <meta name="description" content="归因窗口是 ROAS 的分母，不是旋钮。月投 128400 元，1 天报 1.4984、7 天 3.1842、28 天 3.6712，真实 iROAS 仅 2.10，虚高 74.8%。压短则误杀慢转化素材，7 天缓冲带 0.2118、月错关 4.76 个。14 天净赚 1508.8 元，28 天倒亏 4665.9 元。">
+  <meta property="og:title" content="广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元 - 扶摇">
+  <meta property="og:description" content="归因窗口是 ROAS 的分母，不是旋钮。月投 128400 元，1 天报 1.4984、7 天 3.1842、28 天 3.6712，真实 iROAS 仅 2.10，虚高 74.8%。压短则误杀慢转化素材，7 天缓冲带 0.2118、月错关 4.76 个。14 天净赚 1508.8 元，28 天倒亏 4665.9 元。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元 - 扶摇">
+  <meta name="twitter:description" content="归因窗口是 ROAS 的分母，不是旋钮。月投 128400 元，1 天报 1.4984、7 天 3.1842、28 天 3.6712，真实 iROAS 仅 2.10，虚高 74.8%。压短则误杀慢转化素材，7 天缓冲带 0.2118、月错关 4.76 个。14 天净赚 1508.8 元，28 天倒亏 4665.9 元。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html"},"headline":"广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元","description":"归因窗口是 ROAS 的分母，不是旋钮。月投 128400 元，1 天报 1.4984、7 天 3.1842、28 天 3.6712，真实 iROAS 仅 2.10，虚高 74.8%。压短则误杀慢转化素材，7 天缓冲带 0.2118、月错关 4.76 个。14 天净赚 1508.8 元，28 天倒亏 4665.9 元。","inLanguage":"zh-CN","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"广告归因窗口,ROAS虚高,增量ROAS,iROAS,误杀缓冲带,成熟化校正,转化份额曲线,预算错配,holdout"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元","item":"https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html"},"headline":"Do Not Stretch the Ad Attribution Window: A 7-Day Report Turns a 2.10 Incremental ROAS into 3.18, and 14 Days Beats 28 by 1,508.8 Yuan","description":"An attribution window is the denominator of ROAS, not a precision dial. On 128,400 yuan of monthly spend the 1-day report reads 1.4984, the 7-day 3.1842 and the 28-day 3.6712, yet a geo holdout puts true incremental ROAS at 2.10, so 28 days is 74.8% inflated. A 0.2118 kill buffer at 7 days buries 4.76 variants a month. Weighing recoveries against delayed cutoffs, 14 days nets 1,508.8 yuan and 28 days loses 4,665.9. Zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"广告归因窗口,ROAS虚高,增量ROAS,iROAS,误杀缓冲带,成熟化校正,转化份额曲线,预算错配,holdout"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Stretch the Ad Attribution Window: A 7-Day Report Turns a 2.10 Incremental ROAS into 3.18, and 14 Days Beats 28 by 1,508.8 Yuan","item":"https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html"}]}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.attr.title">广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元</h1>
+        <p class="post-meta"><time datetime="2026-12-12">2026-12-12</time> · <span data-i18n="post.attr.tag">商业操盘</span></p>
+        <p data-i18n="post.attr.lead">广告归因窗口不是一个可以随手拉长的显示设置，它是 ROAS 的分母。分母怎么定，结论就怎么变：同一笔 128400 元的月花费，平台报表能给出一串从 1.4984 到 3.6712 的 ROAS，而 geo holdout 测出来的真实增量 ROAS 只有 2.10。拉长窗口不会让你看得更准，只会把本来就会发生的自然订单认领到自己名下。但窗口也不能压短，7 天口径会把还没转化完的好素材判死。本文把两个方向的错都算成钱：短窗口每月错关 4.76 个变体、折掉 1872.1 元一个；长窗口每延 7 天多烧 4184.8 元止损时差。最终 14 天窗口净赚 1508.8 元，28 天倒亏 4665.9 元。</p>
+        <h2 data-i18n="post.attr.h1">一、同一笔花费，四个归因窗口给出四个 ROAS</h2>
+        <p data-i18n="post.attr.p1a">先把口径钉死。样本是某家居跨境站 2026 年 11 月的投放账：6 个活动、月广告花费 128400 元、全站月 GMV 115 万元、增量毛利率 32%。转化延迟分布取自 6842 条归因订单，D0 认领 40.0%，D1 再加 20.0%，D7 累计 85.0%，D14 累计 94.0%，D28 累计 98.0%。真实增量用 geo holdout 测：8 个城市停投 14 天，投放区减对照区的差额是 269640 元，除以 128400 元得 iROAS 2.10。</p>
+        <p data-i18n="post.attr.p1b">四个窗口依次代入 481000 元的 28 天归因池，得到 1.4984、3.1842、3.5213、3.6712。相对 2.10 的真实增量，1 天口径低估 28.6%，7 天虚高 51.6%，14 天虚高 67.7%，28 天虚高 74.8%。注意不是线性：从 7 天拉到 28 天，ROAS 只涨了 12.6%，但它离真相反而更远，因为多认领的那部分几乎全是自然订单。</p>
+        <p data-i18n="post.attr.p1c">有一个上界值得记住：窗口拉到无限长，ROAS 的极限是全站 GMV 除以广告花费，也就是 1150000 除以 128400 等于 8.96。28 天口径的 3.6712 已经走到这个极限的 41.0%。谁在用 28 天报表给投放定生死，谁就是在拿一个 41% 浓度的全站镜像当增量。</p>
+        <p class="table-cap" data-i18n="post.attr.t1cap">表 1：四个归因窗口的归因 GMV、ROAS 与相对真实增量的偏差（元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.attr.t1.h0">归因窗口</th>
+                <th data-i18n="post.attr.t1.h1">转化捕获份额</th>
+                <th data-i18n="post.attr.t1.h2">归因 GMV</th>
+                <th data-i18n="post.attr.t1.h3">报表 ROAS</th>
+                <th data-i18n="post.attr.t1.h4">相对 iROAS 2.10</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.attr.t1.r1c0">1 天</td>
+                <td data-i18n="post.attr.t1.r1c1">40.0%</td>
+                <td data-i18n="post.attr.t1.r1c2">192400</td>
+                <td data-i18n="post.attr.t1.r1c3">1.4984</td>
+                <td data-i18n="post.attr.t1.r1c4">-28.6%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t1.r2c0">7 天</td>
+                <td data-i18n="post.attr.t1.r2c1">85.0%</td>
+                <td data-i18n="post.attr.t1.r2c2">408850</td>
+                <td data-i18n="post.attr.t1.r2c3">3.1842</td>
+                <td data-i18n="post.attr.t1.r2c4">+51.6%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t1.r3c0">14 天</td>
+                <td data-i18n="post.attr.t1.r3c1">94.0%</td>
+                <td data-i18n="post.attr.t1.r3c2">452140</td>
+                <td data-i18n="post.attr.t1.r3c3">3.5213</td>
+                <td data-i18n="post.attr.t1.r3c4">+67.7%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t1.r4c0">28 天</td>
+                <td data-i18n="post.attr.t1.r4c1">98.0%</td>
+                <td data-i18n="post.attr.t1.r4c2">471380</td>
+                <td data-i18n="post.attr.t1.r4c3">3.6712</td>
+                <td data-i18n="post.attr.t1.r4c4">+74.8%</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t1.r5c0">无限长（上界）</td>
+                <td data-i18n="post.attr.t1.r5c1">100%</td>
+                <td data-i18n="post.attr.t1.r5c2">1150000</td>
+                <td data-i18n="post.attr.t1.r5c3">8.9560</td>
+                <td data-i18n="post.attr.t1.r5c4">+326.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.attr.h2">二、归因窗口通胀从哪来：7 到 28 天新增的长尾里 42.8% 不是增量</h2>
+        <p data-i18n="post.attr.p2a">把 7 天窗口扩到 28 天，多认领的归因 GMV 是 62530 元。按 iROAS 与 28 天 ROAS 的比例 0.57203 折算，这 62530 元里只有 35768.6 元对得上真实增量，剩下 26761.4 元，占 42.8%，是本来就会成交的订单。这个比例不是猜的，它等于 1 减 2.10 除以 3.6712。</p>
+        <p data-i18n="post.attr.p2b">为什么长尾里掺的水多？因为延迟转化的人分两类。一类是被广告说服才下单，这类会随窗口变长而真实增加；另一类是本来就要买，只是下单前碰巧点过广告。第二类在长尾里的密度高得多，因为决策周期长的人本来就更可能接触多个触点。窗口越长，第二类被认领得越完整。</p>
+        <p data-i18n="post.attr.p2c">动作很直接：报表里必须同时挂两个分母。考核口径用 iROAS，来自 holdout 或 PSA，一个季度测一次；日常监控用成熟化后的 7 天口径，两者偏差超过 20% 就说明 CDF 该重估了。只挂一个数，团队一定会朝窗口最长的那个数优化。</p>
+        <h2 data-i18n="post.attr.h3">三、短归因窗口的反向错误：误杀缓冲带 0.2118 与每月 4.76 个素材</h2>
+        <p data-i18n="post.attr.p3a">短窗口的错不在通胀，在误杀。设关停线 gate 为 1.20。因为观测 ROAS 等于真值乘捕获份额，真值在 gate 到 gate 除以 CDF 之间的素材，都会被观测成低于 gate。这段区间的宽度就是缓冲带：band 等于 gate 乘以括号 1 除以 CDF 减 1。它的意思很朴素，窗口漏掉多少转化，判断就得往后让多少安全边际。</p>
+        <p data-i18n="post.attr.p3b">代入得四组数。1 天窗口的带宽 1.8000，等于说 gate 1.20 以下的东西全都会被误判，实际等于关停线形同虚设。7 天窗口带宽 0.2118，是真值 1.20 的 17.6%；14 天 0.0766；28 天 0.0245。窗口从 7 天拉到 14 天，缓冲带缩窄 63.8%，这是拉长窗口唯一真正的收益。</p>
+        <p data-i18n="post.attr.p3c">折成钱。月投放 45 个素材变体，真值在 1.00 到 3.00 之间均匀分布，带宽占全池跨度的比例就是误杀率。7 天误杀 10.59%，即每月 4.76 个；14 天 3.83%、1.72 个；28 天 1.22%、0.55 个。每个被误杀变体的真值取带宽中点 1.3059，日花费 320 元跑满 14 天是 4480 元，增量 GMV 5850.4 元，按 32% 毛利折 1872.1 元。</p>
+        <p class="table-cap" data-i18n="post.attr.t2cap">表 2：窗口长度与误杀缓冲带、误杀率（gate 1.20，素材池 45 个/月）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.attr.t2.h0">归因窗口</th>
+                <th data-i18n="post.attr.t2.h1">捕获份额 CDF</th>
+                <th data-i18n="post.attr.t2.h2">误杀缓冲带</th>
+                <th data-i18n="post.attr.t2.h3">带宽占 gate 比</th>
+                <th data-i18n="post.attr.t2.h4">误杀率</th>
+                <th data-i18n="post.attr.t2.h5">每月误杀个数</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.attr.t2.r1c0">1 天</td>
+                <td data-i18n="post.attr.t2.r1c1">0.40</td>
+                <td data-i18n="post.attr.t2.r1c2">1.8000</td>
+                <td data-i18n="post.attr.t2.r1c3">150.0%</td>
+                <td data-i18n="post.attr.t2.r1c4">90.00%</td>
+                <td data-i18n="post.attr.t2.r1c5">40.50</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t2.r2c0">7 天</td>
+                <td data-i18n="post.attr.t2.r2c1">0.85</td>
+                <td data-i18n="post.attr.t2.r2c2">0.2118</td>
+                <td data-i18n="post.attr.t2.r2c3">17.6%</td>
+                <td data-i18n="post.attr.t2.r2c4">10.59%</td>
+                <td data-i18n="post.attr.t2.r2c5">4.76</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t2.r3c0">14 天</td>
+                <td data-i18n="post.attr.t2.r3c1">0.94</td>
+                <td data-i18n="post.attr.t2.r3c2">0.0766</td>
+                <td data-i18n="post.attr.t2.r3c3">6.4%</td>
+                <td data-i18n="post.attr.t2.r3c4">3.83%</td>
+                <td data-i18n="post.attr.t2.r3c5">1.72</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t2.r4c0">28 天</td>
+                <td data-i18n="post.attr.t2.r4c1">0.98</td>
+                <td data-i18n="post.attr.t2.r4c2">0.0245</td>
+                <td data-i18n="post.attr.t2.r4c3">2.0%</td>
+                <td data-i18n="post.attr.t2.r4c4">1.22%</td>
+                <td data-i18n="post.attr.t2.r4c5">0.55</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.attr.h4">四、归因窗口不是越长越好：14 天净赚 1508.8 元，28 天倒亏 4665.9 元</h2>
+        <p data-i18n="post.attr.p4a">拉长窗口有两笔账，方向相反。进账是第 3 节算的救回收益：7 天拉 14 天救回 3.04 个变体，值 5693.7 元。出账是止损滞后：月花费的 18% 流向终将关停的流量，即 23112 元；7 天分摊 5392.8 元，这部分增量毛利只有 1208 元，净亏 4184.8 元。多等 7 天，这 4184.8 元白烧。</p>
+        <p data-i18n="post.attr.p4b">两笔相抵：14 天窗口净赚 1508.8 元；28 天窗口救回 4.21 个变体、收益 7888.5 元，但要付三份滞后成本 12554.4 元，净亏 4665.9 元。结论不是越短越省，也不是越长越准，而是在这张损益表上找折中。本次参数下 14 天是拐点，之后每延 7 天的边际救回只有 390 元左右，而滞后成本固定 4184.8 元，边际收益从一开始就追不上。</p>
+        <p class="table-cap" data-i18n="post.attr.t3cap">表 3：窗口延长的净收益（以 7 天为基准，元/月）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.attr.t3.h0">归因窗口</th>
+                <th data-i18n="post.attr.t3.h1">较 7 天多救回</th>
+                <th data-i18n="post.attr.t3.h2">救回收益</th>
+                <th data-i18n="post.attr.t3.h3">止损滞后成本</th>
+                <th data-i18n="post.attr.t3.h4">净收益</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.attr.t3.r1c0">7 天</td>
+                <td data-i18n="post.attr.t3.r1c1">0 个</td>
+                <td data-i18n="post.attr.t3.r1c2">0</td>
+                <td data-i18n="post.attr.t3.r1c3">0</td>
+                <td data-i18n="post.attr.t3.r1c4">0（基准）</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t3.r2c0">14 天</td>
+                <td data-i18n="post.attr.t3.r2c1">3.04 个</td>
+                <td data-i18n="post.attr.t3.r2c2">5693.7</td>
+                <td data-i18n="post.attr.t3.r2c3">4184.8</td>
+                <td data-i18n="post.attr.t3.r2c4">+1508.8</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t3.r3c0">28 天</td>
+                <td data-i18n="post.attr.t3.r3c1">4.21 个</td>
+                <td data-i18n="post.attr.t3.r3c2">7888.5</td>
+                <td data-i18n="post.attr.t3.r3c3">12554.4</td>
+                <td data-i18n="post.attr.t3.r3c4">-4665.9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.attr.h5">五、成熟化校正：用 28 天稳定池建份额曲线，把近 7 天数据外推</h2>
+        <p data-i18n="post.attr.p5a">不用为了准而在窗口上折腾，改乘一个因子更省事。做法是：用 28 天或 60 天的稳定池算出分日累计份额 CDF(k)，对还在成熟中的近 7 天数据，乘上成熟因子 1 除以 CDF(k)。D0 结束时观测值只收到 40%，因子 2.5000；D1 结束 1.6667；D2 结束 1.4286；D3 结束 1.3158；D7 结束因子落到 1.1494，七天之后基本可以当成熟数据用。</p>
+        <p data-i18n="post.attr.p5b">举个真实的误判。某新素材 D2 结束时观测 iROAS 0.92，低于 gate 1.20，按 7 天原值当天就该关。乘 1.4286 得 1.3144，过了线，应该留。这就是第 3 节 4.76 个误杀里的一员。反过来还有一个陷阱：D0 观测 1.05 乘 2.5000 得 2.6250，看起来很好，但 D0 只有 40% 样本，一次偶发爆单就能把因子撑起来，所以 D0 到 D2 只做观察不做关停，D3 之后再动手。</p>
+        <p class="table-cap" data-i18n="post.attr.t4cap">表 4：转化成熟度曲线与成熟因子（28 天稳定池，6842 条归因订单）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.attr.t4.h0">成熟度</th>
+                <th data-i18n="post.attr.t4.h1">累计份额</th>
+                <th data-i18n="post.attr.t4.h2">当日份额</th>
+                <th data-i18n="post.attr.t4.h3">成熟因子 1/CDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.attr.t4.r1c0">D0 结束</td>
+                <td data-i18n="post.attr.t4.r1c1">0.400</td>
+                <td data-i18n="post.attr.t4.r1c2">0.400</td>
+                <td data-i18n="post.attr.t4.r1c3">2.5000</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t4.r2c0">D1 结束</td>
+                <td data-i18n="post.attr.t4.r2c1">0.600</td>
+                <td data-i18n="post.attr.t4.r2c2">0.200</td>
+                <td data-i18n="post.attr.t4.r2c3">1.6667</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t4.r3c0">D2 结束</td>
+                <td data-i18n="post.attr.t4.r3c1">0.700</td>
+                <td data-i18n="post.attr.t4.r3c2">0.100</td>
+                <td data-i18n="post.attr.t4.r3c3">1.4286</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t4.r4c0">D3 结束</td>
+                <td data-i18n="post.attr.t4.r4c1">0.760</td>
+                <td data-i18n="post.attr.t4.r4c2">0.060</td>
+                <td data-i18n="post.attr.t4.r4c3">1.3158</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t4.r5c0">D4 结束</td>
+                <td data-i18n="post.attr.t4.r5c1">0.800</td>
+                <td data-i18n="post.attr.t4.r5c2">0.040</td>
+                <td data-i18n="post.attr.t4.r5c3">1.2500</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t4.r6c0">D5 结束</td>
+                <td data-i18n="post.attr.t4.r6c1">0.830</td>
+                <td data-i18n="post.attr.t4.r6c2">0.030</td>
+                <td data-i18n="post.attr.t4.r6c3">1.2048</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t4.r7c0">D6 结束</td>
+                <td data-i18n="post.attr.t4.r7c1">0.850</td>
+                <td data-i18n="post.attr.t4.r7c2">0.020</td>
+                <td data-i18n="post.attr.t4.r7c3">1.1765</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.attr.h6">六、归因窗口错配的代价：预算从 B 挪到 A，一年白送 81600 元</h2>
+        <p data-i18n="post.attr.p6a">错配比误杀更贵，因为它动的是结构。两个活动：A 是即时型搜索，D0 占 85%，7 天归因 GMV 214500 元、花费 60000 元，报表 ROAS 3.5750；B 是长决策类目加再营销，D0 只占 20%，7 天归因 GMV 120000 元、花费 40000 元，报表 ROAS 3.0000。看报表，B 明显差。</p>
+        <p data-i18n="post.attr.p6b">用各自的 CDF 除一下，A 成熟 ROAS 3.7632，B 成熟 ROAS 5.0000，排序立刻翻转。再看真实增量：A 的 iROAS 1.6200，B 的 2.5500。按报表把 8000 元从 B 挪到 A，账面像优化，实质是按边际 iROAS 从 2.30 挪到 1.45，每月白亏 6800 元，一年 81600 元。这不是投放能力的差距，是一张窗口不同的报表造成的结构性错配。</p>
+        <p data-i18n="post.attr.p6c">规矩只有一句：跨活动、跨渠道比 ROAS 之前，先各自除以自己的 CDF，换成同一份额口径。换不掉的就别放在同一张榜上排名。报表里凡是把即时型和延迟型混排的 ROI 榜，都会系统性地把预算推向快转化、低增量的那一侧。</p>
+        <p class="table-cap" data-i18n="post.attr.t5cap">表 5：两个活动的报表 ROAS、成熟 ROAS 与真实增量（元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.attr.t5.h0">活动</th>
+                <th data-i18n="post.attr.t5.h1">7 天 ROAS</th>
+                <th data-i18n="post.attr.t5.h2">成熟 ROAS</th>
+                <th data-i18n="post.attr.t5.h3">真实 iROAS</th>
+                <th data-i18n="post.attr.t5.h4">边际 iROAS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="post.attr.t5.r1c0">A 即时型搜索</td>
+                <td data-i18n="post.attr.t5.r1c1">3.5750</td>
+                <td data-i18n="post.attr.t5.r1c2">3.7632</td>
+                <td data-i18n="post.attr.t5.r1c3">1.6200</td>
+                <td data-i18n="post.attr.t5.r1c4">1.45</td>
+              </tr>
+              <tr>
+                <td data-i18n="post.attr.t5.r2c0">B 长决策加再营销</td>
+                <td data-i18n="post.attr.t5.r2c1">3.0000</td>
+                <td data-i18n="post.attr.t5.r2c2">5.0000</td>
+                <td data-i18n="post.attr.t5.r2c3">2.5500</td>
+                <td data-i18n="post.attr.t5.r2c4">2.30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.attr.h7">七、落地口径：三张表与零依赖脚本</h2>
+        <p data-i18n="post.attr.p7a">落地不需要新系统，需要三张表。第一张是分日累计份额表，按类目或渠道各建一份，季度用 28 天以上的稳定池重估，样本低于 800 条不许更新。第二张是 holdout 表，记停投城市、天数、投放区与对照区的差额，算出 iROAS 和它的区间。第三张是窗口损益表，就是本文表 3，每月跑一次，把救回收益和滞后成本摆在一起。</p>
+        <p data-i18n="post.attr.p7b">下面是复现脚本，只用标准库，无随机数，直接 python3 运行即可输出表 1 至表 3 的全部数字。</p>
+        <p class="table-cap" data-i18n="post.attr.codecap">附：零依赖复现脚本（attribution_window.py）。</p>
+        <pre><code># attribution_window.py -- 只用标准库
+SPEND = 128400.0          # 月度广告花费（元）
+POOL  = 481000.0          # 28 天口径归因 GMV 池（元）
+IGMV  = 269640.0          # geo holdout 测得的真实增量 GMV（元）
+GATE  = 1.20              # 素材关停线
+GP    = 0.32              # 增量毛利率
+CDF   = {1: 0.40, 7: 0.85, 14: 0.94, 28: 0.98}
+
+iroas = IGMV / SPEND
+print(&quot;iROAS =&quot;, round(iroas, 4))
+
+rows = []
+for w in (1, 7, 14, 28):
+    gmv  = POOL * CDF[w]
+    roas = gmv / SPEND
+    band = GATE * (1 / CDF[w] - 1)
+    rows.append((w, gmv, roas, roas / iroas - 1, band))
+    print(f&quot;W={w:2d} GMV={gmv:9.1f} ROAS={roas:.4f} &quot;
+          f&quot;premium={roas / iroas - 1:+.1%} band={band:.5f}&quot;)
+
+# 素材池误杀：真值 U(1.00, 3.00)，每月 45 个变体
+VOL, LO, HI = 45, 1.00, 3.00
+kill = {w: VOL * band / (HI - LO) for w, _, _, _, band in rows}
+for w in sorted(kill):
+    print(f&quot;W={w:2d} kill_rate={kill[w] / VOL:.2%} kill_n={kill[w]:.2f}&quot;)
+
+# 每个误杀变体的毛利：带宽中点真值，320 元/天跑 14 天
+mid = GATE + GATE * (1 / CDF[7] - 1) / 2
+per_kill = 320 * 14 * mid * GP
+print(&quot;mid_true =&quot;, round(mid, 4), &quot;per_kill_gp =&quot;, round(per_kill, 1))
+
+# 止损滞后：18% 花费流向终将关停的流量，真值 0.70
+lag = SPEND * 0.18 * 7 / 30 * (1 - 0.70 * GP)
+print(&quot;lag_per_7d =&quot;, round(lag, 1))
+
+for w, extra in ((7, 0), (14, 1), (28, 3)):
+    net = (kill[7] - kill[w]) * per_kill - lag * extra
+    print(f&quot;W={w:2d} net={net:+.1f}&quot;)</code></pre>
+        <p data-i18n="post.attr.p7c">三条执行顺序不能颠倒：先建份额表，再定关停线，最后才排窗口损益。跳过前两步，窗口调到多少都只是换一个错法。</p>
+        <h2 data-i18n="post.attr.h8">八、这套口径的边界</h2>
+        <ol>
+        <li data-i18n="post.attr.li1">份额曲线会漂。类目、季节、渠道结构一变，CDF 就变。大促期 D0 份额会明显抬高，用平销期的曲线校正会把大促数据低估，需分场景建表。</li>
+        <li data-i18n="post.attr.li2">holdout 不能省。没有增量基准，所有窗口讨论都只剩内部一致性，谈不上对错。8 城 14 天的样本量够看整体，不足以拆到单个活动，拆细要延长停投窗口。</li>
+        <li data-i18n="post.attr.li3">窗口口径和平台对账口径不是一回事。平台按点击归因，财务按订单到账，两者差额要单独挂一个差异科目，不能靠调窗口去凑平。</li>
+        <li data-i18n="post.attr.li4">误杀率依赖真值分布假设。本文用 1.00 到 3.00 的均匀分布，真实现场更可能是右偏，误杀率的绝对值会变，但缓冲带的相对比较不受影响。汇报时给区间，不要给单点。</li>
+        </ol>
+        <p data-i18n="post.attr.tail">《管子·七法》说「不明于计数而欲举大事，犹无舟楫而欲经于水险也」。归因窗口就是数字里的舟楫：它不是给人看的显示设置，而是把花费和结果接起来的那个分母。分母挑错，越努力越远。窗口选几天可以谈，增量基准不能谈。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

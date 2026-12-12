@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Stretch the Ad Attribution Window: A 7-Day Report Turns a 2.10 Incremental ROAS into 3.18, and 14 Days Beats 28 by 1,508.8 Yuan</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>An attribution window is the denominator of ROAS. On 128,400 yuan of monthly spend the 1-day report reads 1.4984, the 7-day 3.1842, the 14-day 3.5213 and the 28-day 3.6712, while a geo holdout puts true incremental ROAS at 2.10, making 28 days 74.8% inflated; 42.8% of the extra long-tail GMV claimed between 7 and 28 days is not incremental at all. A short window kills slow converters, with a 0.2118 buffer at 7 days burying 4.76 of 45 monthly variants worth 1,872.1 yuan each, while a longer window pays 4,184.8 yuan of delayed cutoff every 7 days. Net of both, 14 days earns 1,508.8 yuan and 28 days loses 4,665.9. Maturity factors and a zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Rank AI Skill-Pack Fallback Chains by Unit Price: A 0.0071-Yuan Chain Loses to a 0.1845-Yuan Rescue Gate</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html</link>
