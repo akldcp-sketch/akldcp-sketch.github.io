@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Open the Shared Stock Pool to 100%: A 30% Sharing Ratio Wins, and Full Sharing Costs 109.1 Yuan More per Cycle</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html</guid>
+      <pubDate>Sun, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>A shared stock pool is not addition. With 581 units of weekly demand across three stores, 136 units of combined standard deviation and a 0.18 correlation, pooling compresses total sigma to only 93.57 (kappa 0.6880), saving 54.4 units worth 146.9 yuan of holding cost per week. Raising the sharing ratio inflates the storefront limit to physical stock times one plus sr: at 30%, 739.0 units of stock back 960.7 units of promise, stockouts fall to 0.235 and oversell rises to 3.004, costing 174.2 yuan against 12.2 yuan of stockout. An eleven-step scan puts the optimum at a 30% sharing ratio and 2,181.7 yuan per cycle, 226.9 cheaper than independent stocking and 11,796.5 annualized, while full sharing pays 109.1 yuan more every cycle. Correlation from 0 to 0.55 pushes the optimum from 55% down to 20%; unit oversell cost from 35 to 140 yuan pushes it from 50% down to 10%. Phasing checklist and zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Stretch the Ad Attribution Window: A 7-Day Report Turns a 2.10 Incremental ROAS into 3.18, and 14 Days Beats 28 by 1,508.8 Yuan</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-12-attribution-window-maturity-correction.html</link>

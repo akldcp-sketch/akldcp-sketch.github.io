@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-14-shared-inventory-pool-oversell-threshold",
+    en: { title: "Do Not Open the Shared Stock Pool to 100%: A 30% Sharing Ratio Wins, and Full Sharing Costs 109.1 Yuan More per Cycle", summary: "A shared stock pool is not addition. With 581 units of weekly demand across three stores, 136 units of combined standard deviation and a 0.18 correlation, pooling compresses total sigma to only 93.57 (kappa 0.6880), saving 54.4 units worth 146.9 yuan of holding cost per week. Raising the sharing ratio inflates the storefront limit to physical stock times one plus sr: at 30%, 739.0 units of stock back 960.7 units of promise, stockouts fall to 0.235 and oversell rises to 3.004, costing 174.2 yuan against 12.2 yuan of stockout. An eleven-step scan puts the optimum at a 30% sharing ratio and 2,181.7 yuan per cycle, 226.9 cheaper than independent stocking and 11,796.5 annualized, while full sharing pays 109.1 yuan more every cycle. Correlation from 0 to 0.55 pushes the optimum from 55% down to 20%; unit oversell cost from 35 to 140 yuan pushes it from 50% down to 10%. Phasing checklist and zero-dependency script included." },
+    title: "多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元",
+    date: "2026-12-14",
+    tag: "商业操盘",
+    summary: "共享库存不是把库存加起来。三店周需求均值 581 件、标准差合计 136 件、相关系数 0.18，池化后总量标准差只压到 93.57 件（kappa 0.6880），省 54.4 件仅值 146.9 元每周持有成本。共享比例一抬高，前台可售上限被放大到物理库存的 1 加 sr 倍：30% 时 739.0 件物理库存对着 960.7 件承诺，缺货降到 0.235 件，过售升到 3.004 件，过售成本 174.2 元高于缺货的 12.2 元。十一档扫描给出最优共享比例 30%、周期总成本 2181.7 元，比各店独立省 226.9 元、年化 11796.5 元，开到 100% 反多付 109.1 元。相关系数从 0 到 0.55，最优比例从 55% 压到 20%；单件过售成本从 35 到 140 元，最优比例从 50% 压到 10%。附灰度清单与零依赖脚本。"
+  },
+  {
     file: "2026-12-12-attribution-window-maturity-correction",
     en: { title: "Do Not Stretch the Ad Attribution Window: A 7-Day Report Turns a 2.10 Incremental ROAS into 3.18, and 14 Days Beats 28 by 1,508.8 Yuan", summary: "An attribution window is the denominator of ROAS. On 128,400 yuan of monthly spend the 1-day report reads 1.4984, the 7-day 3.1842, the 14-day 3.5213 and the 28-day 3.6712, while a geo holdout puts true incremental ROAS at 2.10, making 28 days 74.8% inflated; 42.8% of the extra long-tail GMV claimed between 7 and 28 days is not incremental at all. A short window kills slow converters, with a 0.2118 buffer at 7 days burying 4.76 of 45 monthly variants worth 1,872.1 yuan each, while a longer window pays 4,184.8 yuan of delayed cutoff every 7 days. Net of both, 14 days earns 1,508.8 yuan and 28 days loses 4,665.9. Maturity factors and a zero-dependency script included." },
     title: "广告归因窗口别随手拉长：7 天口径把 2.10 的增量 ROAS 报成 3.18，14 天比 28 天多赚 1508.8 元",

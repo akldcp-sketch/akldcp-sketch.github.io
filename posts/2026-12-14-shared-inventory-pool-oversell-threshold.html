@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元 - 扶摇</title>
+  <meta name="description" content="虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。">
+  <meta property="og:title" content="多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元 - 扶摇">
+  <meta property="og:description" content="虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元 - 扶摇">
+  <meta name="twitter:description" content="虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html"},"headline":"多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元","description":"虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。","inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"共享库存池,虚拟库存,共享比例,过售,超卖,安全库存,池化效应,缺货成本,灰度上线,库存周转"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元","item":"https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html"},"headline":"Do Not Open the Shared Stock Pool to 100%: A 30% Sharing Ratio Wins, and Full Sharing Costs 109.1 Yuan More per Cycle","description":"A shared virtual stock pool is not simple addition. With 581 units of weekly demand across three stores, 136 units of combined standard deviation and a 0.18 correlation, pooling only compresses total sigma to 93.57 and saves 54.4 units, worth 146.9 yuan of holding cost. A 30% sharing ratio lands at 2,181.7 yuan per cycle, 226.9 cheaper than independent stocking, while full sharing costs 109.1 yuan more every cycle. Sensitivity tables and a zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"共享库存池,虚拟库存,共享比例,过售,超卖,安全库存,池化效应,缺货成本,灰度上线,库存周转"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Open the Shared Stock Pool to 100%: A 30% Sharing Ratio Wins, and Full Sharing Costs 109.1 Yuan More per Cycle","item":"https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html"}]}</script>
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.pool.title">多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元</h1>
+        <p class="post-meta"><time datetime="2026-12-14">2026-12-14</time> · <span data-i18n="post.attr.tag">商业操盘</span></p>
+        <p data-i18n="post.pool.lead">把同仓三家店铺的库存合进一个虚拟池，看起来只是把数字加起来。真正的账要分开算：池化让总备货从 755.3 件降到 700.9 件，省下 54.4 件，按每件每周 2.7 元持有成本只值 146.9 元；而共享比例一抬高，前台可售上限就被放大到物理库存的 1.3 倍乃至 2 倍，过售成本会把这点节省全部吃掉。本文用三店 7 天需求（均值 581 件、标准差合计 136 件、店间相关系数 0.18）跑 2 万周期模拟：最优共享比例 30%，周期总成本 2181.7 元，比各自独立省 226.9 元，比开到 100% 省 109.1 元。开到 100% 的池子每周过售 6.868 件，光过售成本就 398.3 元。</p>
+        <h2 data-i18n="post.pool.h1">一、三个数先摆出来：需求均值 581 件、标准差合计 136 件、池化后 93.57 件</h2>
+        <p data-i18n="post.pool.p1a">样本是一个同仓共享场景：A 店周需求均值 294 件、标准差 61 件；B 店 182 件与 44 件；C 店 105 件与 31 件。补货周期 7 天，基准服务水平 90%，对应 z 值 1.2816。三店不是各卖各的，大促时流量会一起起来，店间需求相关系数取 0.18，来自最近 26 周的实际相关矩阵。这三组数是全篇的地基，换任何一个，后面所有结论都要重算。</p>
+        <p data-i18n="post.pool.p1b">各店独立备货时，每家按 mu 加 1.2816 乘 sigma 备货，得到 372.2、238.4、144.7 件，合计 755.3 件。共享池按总量备货，总量标准差不是 136 件简单相加，而是 sqrt(6618 + 2 乘 0.18 乘 5939)，等于 93.57 件。相关系数越低，池化后标准差压得越狠；这就是共享的全部数学来源。分散化系数 kappa 等于 93.57 除以 136，得 0.6880。</p>
+        <p data-i18n="post.pool.p1c">池化后的总量备货是 581 加 1.2816 乘 93.57，即 700.9 件，比独立备货少 54.4 件。按每件每周 2.7 元持有成本折，一周省 146.9 元。先把话说明白：这 146.9 元就是共享在库存端能给的全部收益上限，它不是利润，只是省下来的持有成本。任何共享方案如果每周付出的过售和缺货代价超过 146.9 元，就等于白干。</p>
+        <h2 data-i18n="post.pool.h2">二、独立备货 755.3 件，90% 服务水平为什么还缺 6.4 件</h2>
+        <p data-i18n="post.pool.p2a">不少人以为 90% 服务水平意味着几乎不缺货。算一遍就清楚了：正态损失函数 L 在 1.2816 处的值是 0.04722，乘各店标准差再相加，期望缺货 6.438 件每周期。这 6.438 件是概率意义上的长期均值，不是最坏情况，最坏情况远不止这个数。</p>
+        <p data-i18n="post.pool.p2b">模拟值比解析值更高：2 万周期里，独立模式平均每周缺 7.102 件，比 6.438 件高 10.3%，差额来自需求取整与日内粒度抖动。单件缺货损失按 52 元计（毛利 36 元加客户流失折价 16 元），一周 369.3 元。这是不共享的代价，也是后面所有比较的起点。</p>
+        <p data-i18n="post.pool.p2c">这一步最容易被跳过，结果就是拿一份没算缺货损失的报表去论证共享划算。缺货不是零成本，它只是被分摊进了流量下滑和复购流失里，账上看不见而已。</p>
+        <h2 data-i18n="post.pool.h3">三、共享池的真面目：前台可售上限等于物理库存乘以 1 加共享比例</h2>
+        <p data-i18n="post.pool.p3a">共享在系统里的实现方式，是把每家店的前台库存上限调高，让顾客看到的可售量超过真实物理库存。共享比例 30% 时，物理库存 739.0 件，前台可售上限合计 960.7 件。按各店销量占比分配：A 店 486.1 件、B 店 300.9 件、C 店 173.7 件。池子只有 739 件货，前台却挂着 960.7 件的承诺。</p>
+        <p data-i18n="post.pool.p3b">这个放大比例直接决定两件事。缺货从 7.102 件掉到 0.235 件，缺货成本从 369.3 元降到 12.2 元，看起来很美。代价是过售：平均每周 3.004 件订单卖超了实际可履约量，按单件 58 元（平台罚款 25 元、退款处理 11 元、店铺权重损耗折算 22 元）算，一周过售成本 174.2 元。过售不是均匀发生的，它集中在流量峰值那几天一起爆。</p>
+        <p data-i18n="post.pool.p3c">注意单价的对比：过售 58 元高于缺货 52 元。很多团队默认缺货更贵，于是拼命往高共享比例上调，方向正好反了。缺货是丢一单生意，过售是丢一单生意加一次平台处罚，还要额外赔上客服工时。</p>
+        <h2 data-i18n="post.pool.h4">四、临界方程：边际过售成本等于边际缺货成本，落点在 30%</h2>
+        <p data-i18n="post.pool.p4a">把三个成本写全：周期总成本等于 52 乘缺货件数，加 58 乘过售件数，加 2.7 乘物理库存。物理库存随共享比例变化，等于 581 加 1.2816 乘里括号 1 减 sr 乘 136 加 sr 乘 93.57 里括号。sr 每提高 0.1，物理库存降 5.44 件，持有成本省 14.7 元；同时前台敞口放大，过售件数随之上升。</p>
+        <p data-i18n="post.pool.p4b">临界条件就是边际相等：过售成本对 sr 的增量，等于缺货成本的减量加上持有成本的节省。数值上表现为总成本的差分变号。0.2 到 0.3 这一段，总成本还降 5.5 元；0.3 到 0.4 这一段，转为升 5.4 元。符号翻转处即最优共享比例 30%，此时周期总成本 2181.7 元。</p>
+        <p data-i18n="post.pool.p4c">这个方程的价值不在算出 30% 这个数，而在逼你把三个参数报出来。缺货一件到底损失多少、过售一件到底罚多少、每件每周的持有成本是多少，这三个数只要有一个是拍出来的，最优比例就是拍出来的。参数错了，模型只会把错的假设算得更精确。</p>
+        <p class="table-cap" data-i18n="post.pool.t1cap">表 1：共享比例 0 到 100% 的十一档成本扫描（三店同仓，相关系数 0.18，单位：件、元每周期）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.pool.t1.h0">共享比例</th>
+                <th data-i18n="post.pool.t1.h1">物理库存</th>
+                <th data-i18n="post.pool.t1.h2">前台可售上限</th>
+                <th data-i18n="post.pool.t1.h3">缺货件数</th>
+                <th data-i18n="post.pool.t1.h4">过售件数</th>
+                <th data-i18n="post.pool.t1.h5">持有成本</th>
+                <th data-i18n="post.pool.t1.h6">缺货加过售成本</th>
+                <th data-i18n="post.pool.t1.h7">周期总成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0%</td><td>755.3</td><td>755.3</td><td>7.102</td><td>0.000</td><td>2039.3</td><td>369.3</td><td>2408.6</td></tr>
+              <tr><td>10%</td><td>749.9</td><td>824.8</td><td>2.474</td><td>1.284</td><td>2024.6</td><td>203.1</td><td>2227.8</td></tr>
+              <tr><td>20%</td><td>744.4</td><td>893.3</td><td>0.787</td><td>2.350</td><td>2009.9</td><td>177.2</td><td>2187.2</td></tr>
+              <tr><td>30%</td><td>739.0</td><td>960.7</td><td>0.235</td><td>3.004</td><td>1995.3</td><td>186.4</td><td>2181.7</td></tr>
+              <tr><td>40%</td><td>733.5</td><td>1027.0</td><td>0.069</td><td>3.499</td><td>1980.6</td><td>206.5</td><td>2187.1</td></tr>
+              <tr><td>50%</td><td>728.1</td><td>1092.2</td><td>0.014</td><td>3.972</td><td>1965.9</td><td>231.1</td><td>2197.0</td></tr>
+              <tr><td>60%</td><td>722.7</td><td>1156.3</td><td>0.002</td><td>4.461</td><td>1951.2</td><td>258.8</td><td>2210.0</td></tr>
+              <tr><td>70%</td><td>717.2</td><td>1219.3</td><td>0.000</td><td>4.989</td><td>1936.5</td><td>289.4</td><td>2225.9</td></tr>
+              <tr><td>80%</td><td>711.8</td><td>1281.2</td><td>0.000</td><td>5.562</td><td>1921.9</td><td>322.6</td><td>2244.4</td></tr>
+              <tr><td>90%</td><td>706.4</td><td>1342.1</td><td>0.000</td><td>6.188</td><td>1907.2</td><td>358.9</td><td>2266.1</td></tr>
+              <tr><td>100%</td><td>700.9</td><td>1401.8</td><td>0.000</td><td>6.868</td><td>1892.5</td><td>398.3</td><td>2290.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.pool.h5">五、曲线是浅的：30% 与 40% 只差 5.4 元，100% 差 109.1 元</h2>
+        <p data-i18n="post.pool.p5a">看表 1 要看出两层。第一层，曲线在 20% 到 40% 之间几乎是平的，三档总成本分别是 2187.2、2181.7、2187.1，差 5.5 元以内。这说明共享比例的容错区间不窄，落在 20% 到 40% 都不会犯大错。第二层，越往右走越陡，60% 之后每档多付 13 到 25 元，100% 是 2290.8 元，比最优点多付 109.1 元每周期，年化 5673.4 元。</p>
+        <p data-i18n="post.pool.p5b">换算成钱：单 SKU 池在 30% 处比不共享省 226.9 元每周期，按 52 周年化 11796.5 元。矩阵里如果有 40 个同仓共享池，年化 471861.2 元。这个量级值得做，但前提是共享比例真的按参数算，而不是按系统默认值开到 100%。</p>
+        <p data-i18n="post.pool.p5c">还有一个反直觉点：把共享开到 100% 后，缺货件数已经归零，可总成本反而最高。这说明在过售单价高于缺货单价时，追求零缺货是错的。零缺货不是运营目标，它只是把成本挪到另一个科目上。</p>
+        <h2 data-i18n="post.pool.h6">六、相关系数越高，共享比例压得越低：从 55% 掉到 20%</h2>
+        <p data-i18n="post.pool.p6a">共享的收益来自需求的分散，相关性一旦升高，分散化系数 kappa 就逼近 1，池化省的库存越来越少，而前台敞口带来的过售风险照旧。所以两类店铺要分开定规矩：卖不同类目、节奏错开的店铺可以开高一些；同一类目、同一个大促节点共振的店铺必须压低。</p>
+        <p class="table-cap" data-i18n="post.pool.t2cap">表 2：店间相关系数与过售成本对最优共享比例的影响（敏感度分析）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.pool.t2.h0">店间相关系数</th>
+                <th data-i18n="post.pool.t2.h1">池化标准差</th>
+                <th data-i18n="post.pool.t2.h2">分散化系数 kappa</th>
+                <th data-i18n="post.pool.t2.h3">最优共享比例</th>
+                <th data-i18n="post.pool.t2.h4">最优周期总成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0.00</td><td>81.35</td><td>0.5982</td><td>55%</td><td>2035.8</td></tr>
+              <tr><td>0.18</td><td>93.57</td><td>0.6880</td><td>30%</td><td>2181.7</td></tr>
+              <tr><td>0.35</td><td>103.80</td><td>0.7633</td><td>25%</td><td>2244.4</td></tr>
+              <tr><td>0.55</td><td>114.68</td><td>0.8432</td><td>20%</td><td>2302.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="post.pool.p6b">另一条敏感度更实用。单件过售成本从 35 元降到 140 元，最优共享比例从 50% 一路压到 10%。也就是说，店铺被平台罚得越狠、权重越值钱，共享越要保守。反过来，如果店铺是新店、罚款无所谓、只求把货卖出去，模型给出的答案是开到 50%。这不是模型在讲道理，是你的成本结构在讲道理。</p>
+        <p data-i18n="post.pool.p6c">所以别问「共享比例定多少合适」这种问题。要问的是：我这三个池子，缺货一件损失多少、过售一件损失多少、相关性多高。答不出这三个数，30% 这个数字对你没有意义，它只是别人的 30%。</p>
+        <h2 data-i18n="post.pool.h7">七、灰度上共享的执行清单</h2>
+        <ol>
+        <li data-i18n="post.pool.li1">先算参数再开池。取最近 26 周的分店周需求，算均值、标准差和店间相关矩阵，再把缺货、过售、持有三项成本按财务口径钉死。这一步不许用系统默认值。</li>
+        <li data-i18n="post.pool.li2">单池单店试点。选一家低权重店把前台上限从 100% 调到 130%，其他两家不动，跑满 4 个补货周期，看过售件数与模型预测的 3.004 件差多少。偏差超过 20% 就说明需求分布估错了。</li>
+        <li data-i18n="post.pool.li3">设硬熔断。当池内实际可用库存低于单周期均值的一半，即 290 件时，自动把所有店的前台上限回收至 100%，转人工决策。熔断是防的不是算的，模型再准也挡不住一次断货。</li>
+        <li data-i18n="post.pool.li4">按周复盘三个数。实际过售件数、实际缺货件数、实际持有件数，与模型预测逐项对照。连续两周总成本高于独立模式，直接回落一档，不要硬扛。</li>
+        <li data-i18n="post.pool.li5">相关性按季度重算。大促季节相关性会抬上去，共享比例要跟着往下调一档。同一套参数用满一年的，等于把上半年算出来的结论用到下半年的现场。</li>
+        <li data-i18n="post.pool.li6">把共享比例写进系统配置而不是人的习惯。共享池最容易失控的地方不是参数算错，是运营在冲业绩时手动调高前台库存，且没人记录。没有配置留痕的共享，做不了复盘。</li>
+        </ol>
+        <h2 data-i18n="post.pool.h8">八、这套模型的边界</h2>
+        <ol>
+        <li data-i18n="post.pool.lb1">需求用正态加相关结构近似。真实需求的尾部更厚，大促期尤其如此，所以模型给出的最优比例应作为上限参考，不要当精确解。极端行情下宁可比模型低一档。</li>
+        <li data-i18n="post.pool.lb2">模拟值比解析值系统性偏高约 10%，来自需求取整与日内抖动。这个偏差不大，但说明解析公式只能用来快速估算，定参数还得跑模拟。</li>
+        <li data-i18n="post.pool.lb3">本文只算一个 SKU 池。多 SKU 共享时，订单会跨 SKU 组合，过售成本不能按件简单相加，要按订单维度重算，单件口径会低估履约失败的实际代价。</li>
+        <li data-i18n="post.pool.lb4">过售成本的 58 元里，平台权重损耗折算的 22 元是估计值。这个数最容易被质疑，也最影响结论。汇报时把它做成区间，让决策者自己选，比塞一个点估计更经得起追问。</li>
+        </ol>
+        <p data-i18n="post.pool.tail">《孙子兵法·军争》讲「军无辎重则亡，无粮食则亡，无委积则亡」。共享库存池就是现代版的委积调配：调配得当，辎重少而不断粮；调过了头，前台承诺的东西仓库里没有，那是拿信誉补库存。比例定在多少可以商量，三个成本参数不能商量。</p>
+        <p data-i18n="post.pool.p8a">以下是复现脚本，只用标准库，固定随机种子，直接 python3 运行即可输出表 1、表 2 与全部敏感度数字。</p>
+        <p class="table-cap" data-i18n="post.pool.codecap">附：零依赖复现脚本（shared_pool.py）。</p>
+        <pre><code># shared_pool.py -- 只用标准库，固定种子可复现
+import math, random
+
+MU   = (294.0, 182.0, 105.0)   # A/B/C 三店 7 天需求均值（件）
+SD   = (61.0, 44.0, 31.0)      # 三店 7 天需求标准差
+RHO  = 0.18                    # 店间需求相关系数
+Z    = 1.2816                  # 服务水平 90%
+C_S  = 52.0                    # 单件缺货损失（毛利 36 + 流失折价 16）
+C_OV = 58.0                    # 单件过售成本（罚款 25 + 退款 11 + 权重 22）
+C_H  = 2.7                     # 单件每周持有成本
+N    = 20000
+SEED = 20261214
+
+mu_t  = sum(MU)
+ssum  = sum(SD)
+cross = SD[0]*SD[1] + SD[0]*SD[2] + SD[1]*SD[2]
+
+def phi(z): return math.exp(-0.5*z*z)/math.sqrt(2*math.pi)
+def Phi(z): return 0.5*(1+math.erf(z/math.sqrt(2)))
+def L(z):   return phi(z) - z*(1-Phi(z))      # 正态损失函数
+
+def sd_total(rho):
+    return math.sqrt(sum(s*s for s in SD) + 2*rho*cross)
+
+_cache = {}
+def samples(rho):
+    if rho in _cache: return _cache[rho]
+    rng = random.Random(SEED)
+    c, s = math.sqrt(rho), math.sqrt(1-rho)
+    out = []
+    for _ in range(N):
+        e = [rng.gauss(0, 1) for _ in range(3)]
+        zs = (e[0], c*e[0]+s*e[1], c*e[0]+s*e[2])
+        row = [max(0, int(round(MU[i] + SD[i]*z + rng.gauss(0, 3.0))))
+               for i, z in enumerate(zs)]
+        out.append(row)
+    _cache[rho] = out
+    return out
+
+def total_q(sr, rho=RHO):
+    return mu_t + Z*((1-sr)*ssum + sr*sd_total(rho))
+
+def simulate(sr, rho=RHO, c_ov=None):
+    c_ov = C_OV if c_ov is None else c_ov
+    q    = total_q(sr, rho)
+    cap  = [q*(1+sr)*MU[i]/mu_t for i in range(3)]   # 前台可售上限分摊
+    short = over = 0.0
+    for row in samples(rho):
+        sold = 0.0
+        for i in range(3):
+            sold  += min(row[i], cap[i])
+            short += max(0.0, row[i]-cap[i])
+        over += max(0.0, sold-q)
+    short /= N; over /= N
+    cs, co, ch = C_S*short, c_ov*over, C_H*q
+    return q, short, over, cs, co, ch, cs+co+ch
+
+print(&quot;sigma_T =&quot;, round(sd_total(RHO), 2),
+      &quot;kappa =&quot;, round(sd_total(RHO)/ssum, 4))
+print(&quot;独立合计 Q =&quot;, round(sum(MU[i]+Z*SD[i] for i in range(3)), 1),
+      &quot;池化 Q =&quot;, round(total_q(1.0), 1))
+
+for k in range(0, 11):
+    sr = round(k*0.1, 1)
+    q, sh, ov, cs, co, ch, tc = simulate(sr)
+    print(f&quot;sr={sr:3.1f} Q={q:7.1f} front={q*(1+sr):7.1f} &quot;
+          f&quot;short={sh:6.3f} over={ov:6.3f} TC={tc:8.1f}&quot;)
+
+for c_ov in (35.0, 58.0, 96.0, 140.0):
+    b = min(((round(k*0.05,2), simulate(round(k*0.05,2), c_ov=c_ov)[-1])
+             for k in range(0, 21)), key=lambda x: x[1])
+    print(&quot;C_OV=&quot;, c_ov, &quot;sr*=&quot;, b[0])
+
+for rho in (0.0, 0.18, 0.35, 0.55):
+    b = min(((round(k*0.05,2), simulate(round(k*0.05,2), rho=rho)[-1])
+             for k in range(0, 21)), key=lambda x: x[1])
+    print(&quot;rho=&quot;, rho, &quot;kappa=&quot;, round(sd_total(rho)/ssum, 4), &quot;sr*=&quot;, b[0])</code></pre>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>
