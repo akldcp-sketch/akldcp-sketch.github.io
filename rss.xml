@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通（13.8%）、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通（3.0%）、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 96 除以 13.71 等于 7.00 通放弃才划算，16 到 17 只减 6.6 通，所以停在 16；两档年化差 154249 元。14 坐席虽过 80/20（84.3%）却比 16 坐席贵 96.2 元。服务时长 240 到 330 秒，最优坐席 16 到 21；时薪 32 到 48 元，最优 16 到 15。附十一档扫描、四组敏感度与零依赖脚本。</description>
+    </item>
     <item>
       <title>多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html</link>

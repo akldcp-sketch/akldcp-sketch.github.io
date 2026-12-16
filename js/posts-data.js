@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-16-cs-seat-erlang-c-abandon-gate",
+    en: { title: "Do Not Size a Support Rota by Calls per Seat: 16 Seats Is the Gate, and 12 Seats Burns 154,249 Yuan a Year", summary: "Rota sizing is not 540 calls divided by 45 calls a seat. With a three-hour peak of 540 calls at 240 seconds each the Erlang load is 12: twelve seats abandon 74.8 calls (13.8%), answer 70.0% within 20 seconds and cost 2,176.7 yuan a shift, while sixteen abandon 15.9 (3.0%), answer 93.0% and cost 1,754.1. The marginal gate is 96 divided by 13.71, or 7.00 abandoned calls per added seat; moving from 16 to 17 removes only 6.6, so the rota stops at 16 and the two paths differ by 154,249 yuan a year. Fourteen seats clears 80/20 at 84.3% yet costs 96.2 yuan more than sixteen. Handling time from 240 to 330 seconds pushes the optimum from 16 to 21; a wage from 32 to 48 yuan pulls it from 16 to 15. Eleven-step scan, four sensitivity runs and a zero-dependency script included." },
+    title: "客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元",
+    date: "2026-12-16",
+    tag: "商业操盘",
+    summary: "客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通（13.8%）、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通（3.0%）、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 96 除以 13.71 等于 7.00 通放弃才划算，16 到 17 只减 6.6 通，所以停在 16；两档年化差 154249 元。14 坐席虽过 80/20（84.3%）却比 16 坐席贵 96.2 元。服务时长 240 到 330 秒，最优坐席 16 到 21；时薪 32 到 48 元，最优 16 到 15。附十一档扫描、四组敏感度与零依赖脚本。"
+  },
+  {
     file: "2026-12-14-shared-inventory-pool-oversell-threshold",
     en: { title: "Do Not Open the Shared Stock Pool to 100%: A 30% Sharing Ratio Wins, and Full Sharing Costs 109.1 Yuan More per Cycle", summary: "A shared stock pool is not addition. With 581 units of weekly demand across three stores, 136 units of combined standard deviation and a 0.18 correlation, pooling compresses total sigma to only 93.57 (kappa 0.6880), saving 54.4 units worth 146.9 yuan of holding cost per week. Raising the sharing ratio inflates the storefront limit to physical stock times one plus sr: at 30%, 739.0 units of stock back 960.7 units of promise, stockouts fall to 0.235 and oversell rises to 3.004, costing 174.2 yuan against 12.2 yuan of stockout. An eleven-step scan puts the optimum at a 30% sharing ratio and 2,181.7 yuan per cycle, 226.9 cheaper than independent stocking and 11,796.5 annualized, while full sharing pays 109.1 yuan more every cycle. Correlation from 0 to 0.55 pushes the optimum from 55% down to 20%; unit oversell cost from 35 to 140 yuan pushes it from 50% down to 10%. Phasing checklist and zero-dependency script included." },
     title: "多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元",

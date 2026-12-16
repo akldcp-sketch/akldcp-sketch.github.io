@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元 - 扶摇</title>
+  <meta name="description" content="客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 7.00 通放弃，年化差 154249 元。附十一档扫描与脚本。">
+  <meta property="og:title" content="客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元 - 扶摇">
+  <meta property="og:description" content="客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 7.00 通放弃，年化差 154249 元。附十一档扫描与脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元 - 扶摇">
+  <meta name="twitter:description" content="客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 7.00 通放弃，年化差 154249 元。附十一档扫描与脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html"},"headline":"客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元","description":"客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 7.00 通放弃，年化差 154249 元。附十一档扫描与脚本。","inLanguage":"zh-CN","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"客服排班,Erlang C,坐席数,放弃率,20 秒接通率,边际成本,服务水平,排队论,人力排班,利用率"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元","item":"https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html"},"headline":"Do Not Size a Support Rota by Calls per Seat: 16 Seats Is the Gate, and 12 Seats Burns 154,249 Yuan a Year","description":"Do not divide 540 calls by 45 calls a seat and call it 12 seats. Over a three-hour peak with 240 seconds per call the Erlang load is 12: twelve seats abandon 74.8 calls, answer 70.0% within 20 seconds and cost 2,176.7 yuan a shift, while sixteen seats abandon 15.9, answer 93.0% and cost 1,754.1. The marginal gate is 7.00 abandoned calls per seat, worth 154,249 yuan a year. Eleven-step scan and zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"客服排班,Erlang C,坐席数,放弃率,20 秒接通率,边际成本,服务水平,排队论,人力排班,利用率"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Size a Support Rota by Calls per Seat: 16 Seats Is the Gate, and 12 Seats Burns 154,249 Yuan a Year","item":"https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html"}]}</script>
+  <style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.cs.title">客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元</h1>
+        <p class="post-meta"><time datetime="2026-12-16">2026-12-16</time> · <span data-i18n="post.attr.tag">商业操盘</span></p>
+        <p data-i18n="post.cs.lead">客服排班最常见的算式是吞吐量倒推：每人每 3 小时能接 45 通，540 通就要 12 个人。这个算式每一步都对，错在它默认客户会一直等。把 Erlang 负载 12、单通 240 秒、平均耐心 90 秒、坐席综合成本 32 元每小时、超时放弃者 24% 永久流失放进带放弃的模拟：12 坐席每段放弃 74.8 通（13.8%）、20 秒接通率 70.0%、每段总成本 2176.7 元；16 坐席放弃 15.9 通（3.0%）、接通率 93.0%、1754.1 元。边际门槛是一座坐席必须减少 7.00 通放弃才划算，16 到 17 只减 6.6 通，所以停在 16。两档年化差 154249 元。附十一档扫描、四组敏感度与零依赖脚本。</p>
+        <h2 data-i18n="post.cs.h1">一、先把口径摆出来：3 小时 540 通、单通 240 秒，Erlang 负载等于 12</h2>
+        <p data-i18n="post.cs.p1a">高峰段 3 小时进线 540 通，即每小时 180 通、每分钟 3 通。单通平均通话加后处理 240 秒，也就是 4 分钟。排队论把这两个数折成一个量：Erlang 负载 A 等于到达率乘平均服务时长，3 乘 4 等于 12。A 不是人数，是这 3 小时里坐席必须干完的工作量，单位是「人份」。不管你怎么排班，活就是 12 个人份的活。</p>
+        <p data-i18n="post.cs.p1b">另外四个参数必须一起报，缺一个结论就不成立：坐席综合成本 32 元每小时（底薪、社保、班次补贴摊进去之后的数）、客户平均耐心 90 秒（排队到挂断的指数均值，用 IVR 放弃时长分布拟合）、超时未接通的客户有 24% 永久流失（放弃后 90 天内不再下单，客服工单与订单库匹配得出）、客单 168 元与毛利率 34%。每放弃一通折算 168 乘 0.34 乘 0.24，等于 13.71 元。这五个数是全篇地基。</p>
+        <p data-i18n="post.cs.p1c">参数报不出来，排班就只能是拍脑袋，而且拍完之后没人能复盘为什么错。文末脚本只用标准库、固定随机种子，跑一遍能对上本文每一个数字；换参数，结论会动，动的幅度在第七节。</p>
+        <h2 data-i18n="post.cs.h2">二、12 个坐席错在哪：把利用率 1.00 当成满编，每段多烧 422.6 元</h2>
+        <p data-i18n="post.cs.p2a">吞吐量倒推是运营里最常见的排班算式：每人 3 小时能接 180 除 4 等于 45 通，540 通就要 12 个人。这个算式的每一步都对，它错在前提——假设客户排着队一直等，等到有人接为止。真实客户有耐心上限，等不到就走，走了就不再回来。</p>
+        <p data-i18n="post.cs.p2b">12 个坐席对着 A 等于 12，利用率正好 1.00，产能刚好等于需求。任何排队系统在利用率 1.00 都不存在稳定状态：需求稍微扎堆，队列就往上堆，堆到客户挂断为止。实测 540 通里有 74.8 通没等到人，放弃率 13.8%；20 秒内接通的只有 70.0%，也就是说每十个客户有三个在 20 秒这个窗口里没听到人声。</p>
+        <p data-i18n="post.cs.p2c">成本账摊开就是这样：12 乘 3 小时乘 32 元等于 1152 元人力，74.8 乘 13.71 等于 1024.7 元放弃损失，每段 2176.7 元。相比 16 坐席的 1754.1 元，省下 384 元人力，换来 806 元多的流失，净亏 422.6 元。省人头省出来的钱，是拿客户流失垫的。</p>
+        <h2 data-i18n="post.cs.h3">三、Erlang C 在满载附近失效：解析给无穷，实测靠放弃把队列截断</h2>
+        <p data-i18n="post.cs.p3a">教科书里的 Erlang C 只回答一个问题：当所有人都有无限耐心时，来电需要排队的概率有多大、排上队之后平均等多久。公式在 12 坐席、A 等于 12 时给出的等待时间是无穷大。数学上没错，业务上是废的，因为客户会走，走掉的客户不再占用坐席。</p>
+        <p data-i18n="post.cs.p3b">16 坐席时 Erlang C 给出排队概率 0.205、排上队的人平均等 12.3 秒；带放弃的模拟给出全部来电平均等 2.1 秒。差在两处：解析值算的是「已经排上队的人」的等待，模拟算的是「所有来电」的平均；更重要的是不耐烦的人在 20 秒上下就走了，长尾被砍掉。12 坐席那一档差得更绝对：解析说等无穷久，模拟给 8.8 秒，因为 13.8% 的人自己挂断，等于给系统装了一个泄压阀。</p>
+        <p data-i18n="post.cs.p3c">所以结论很硬：利用率超过 0.85 之后，不要用 Erlang C 的解析值做加不加人的决定，用带放弃的模拟（M/M/c+M）。解析值在宽松区间是很好的近似，恰恰在你最需要它的那个决策点上最不可用。这也解释了为什么很多团队用 Erlang C 算完还是排错：他们用的是公式最好用的区间的直觉，去解公式最不好用的区间的问题。</p>
+        <h2 data-i18n="post.cs.h4">四、十一档扫描：16 个坐席 1754.1 元是唯一的低点</h2>
+        <p data-i18n="post.cs.p4a">把坐席数从 12 扫到 22，每档跑 500 个高峰日（每天 3 小时，合计 1500 小时），随机种子固定为 20261216 加档位号。总成本等于坐席成本加放弃损失，结果见表 1。表里的解析列和实测列并排放，是为了让你看清哪一列能拿来开会。</p>
+        <p class="table-cap" data-i18n="post.cs.t1cap">表 1：坐席数 12 到 22 的十一档成本扫描（3 小时高峰段，500 个模拟日，单位：通、秒、元）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.cs.t1.h0">坐席数</th>
+                <th data-i18n="post.cs.t1.h1">Erlang C 排队概率</th>
+                <th data-i18n="post.cs.t1.h2">解析等待（秒）</th>
+                <th data-i18n="post.cs.t1.h3">实测放弃（通）</th>
+                <th data-i18n="post.cs.t1.h4">放弃率</th>
+                <th data-i18n="post.cs.t1.h5">20 秒接通率</th>
+                <th data-i18n="post.cs.t1.h6">坐席成本</th>
+                <th data-i18n="post.cs.t1.h7">放弃损失</th>
+                <th data-i18n="post.cs.t1.h8">每段总成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>12</td><td>1.000</td><td>∞</td><td>74.8</td><td>13.8%</td><td>70.0%</td><td>1152</td><td>1024.7</td><td>2176.7</td></tr>
+              <tr><td>13</td><td>0.704</td><td>169.1</td><td>55.3</td><td>10.2%</td><td>77.0%</td><td>1248</td><td>758.6</td><td>2006.6</td></tr>
+              <tr><td>14</td><td>0.482</td><td>57.8</td><td>36.9</td><td>6.8%</td><td>84.3%</td><td>1344</td><td>506.3</td><td>1850.3</td></tr>
+              <tr><td>15</td><td>0.319</td><td>25.5</td><td>24.4</td><td>4.5%</td><td>89.4%</td><td>1440</td><td>334.3</td><td>1774.3</td></tr>
+              <tr><td>16</td><td>0.205</td><td>12.3</td><td>15.9</td><td>3.0%</td><td>93.0%</td><td>1536</td><td>218.1</td><td>1754.1</td></tr>
+              <tr><td>17</td><td>0.127</td><td>6.1</td><td>9.3</td><td>1.7%</td><td>95.9%</td><td>1632</td><td>126.9</td><td>1758.9</td></tr>
+              <tr><td>18</td><td>0.076</td><td>3.0</td><td>5.9</td><td>1.1%</td><td>97.3%</td><td>1728</td><td>80.5</td><td>1808.5</td></tr>
+              <tr><td>19</td><td>0.044</td><td>1.5</td><td>3.6</td><td>0.7%</td><td>98.4%</td><td>1824</td><td>49.1</td><td>1873.1</td></tr>
+              <tr><td>20</td><td>0.024</td><td>0.7</td><td>1.8</td><td>0.3%</td><td>99.2%</td><td>1920</td><td>24.5</td><td>1944.5</td></tr>
+              <tr><td>21</td><td>0.013</td><td>0.3</td><td>0.9</td><td>0.2%</td><td>99.6%</td><td>2016</td><td>12.8</td><td>2028.8</td></tr>
+              <tr><td>22</td><td>0.007</td><td>0.2</td><td>0.5</td><td>0.1%</td><td>99.8%</td><td>2112</td><td>6.7</td><td>2118.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.cs.h5">五、边际门槛：多一个坐席必须减 7.00 通放弃才划算</h2>
+        <p data-i18n="post.cs.p5a">把上面的减法抽出来只有一行：新增一个坐席值不值，看它能不能把放弃量减少 96 除 13.71 等于 7.00 通。减得比 7.00 多就加，少就不加。这是门槛，不是经验。所有排班会上争的「到底加不加人」，争论的其实是这 7.00 通，而不是谁更懂业务。</p>
+        <p data-i18n="post.cs.p5b">对照实测：15 到 16 减 8.5 通，过线 1.5 通，加对；16 到 17 减 6.6 通，差 0.4 通，加错。0.4 通听上去可以忽略，换成钱就是每段多付 4.8 元，按每天一个高峰段算一年 1752 元。这就是为什么 16 和 17 在表里看着都能用，实际只有 16 站得住。</p>
+        <p data-i18n="post.cs.p5c">门槛式子的好处是可以随手重算。坐席时薪从 32 涨到 48，门槛变成 144 除 13.71 等于 10.50 通，16 座立刻守不住——第七节里时薪 48 元时最优掉到 15 座，正是这个机制在起作用。反过来，如果每放弃一通的损失从 13.71 涨到 24.48（把客户按三年 LTV 折算），门槛掉到 3.92 通，加人的容忍度明显放宽。</p>
+        <h2 data-i18n="post.cs.h6">六、20 秒接通率不能定编制：14 坐席过了 80/20，反而多花 96.2 元</h2>
+        <p data-i18n="post.cs.p6a">行业常用的服务水平口径是 80/20：八成来电在 20 秒内被接起。按这个口径，14 个坐席就达标了，实测 84.3%。很多团队到这里就收工，因为指标是绿的，报告能交。</p>
+        <p data-i18n="post.cs.p6b">但 14 坐席的总成本 1850.3 元，比 16 坐席的 1754.1 元贵 96.2 元。原因很清楚：80/20 只看 20 秒这个切口，不看 20 秒之后还有多少人在等到放弃。14 坐席放弃 36.9 通，是 16 坐席 15.9 通的 2.3 倍；多出来的 21 通乘 13.71 等于 288 元，超过多请两个人（192 元）的代价。指标线守住了，流失没守住。</p>
+        <p data-i18n="post.cs.p6c">所以编制要用总成本最小化来定，定下来之后再看这个编制给出的接通率是多少（16 座是 93.0%），再判断这个水平对不对得起品牌。方向反了，就会为了守住一条指标线，把 20 秒以后的流失整段漏掉。SLA 是体检指标，不是处方。</p>
+        <h2 data-i18n="post.cs.h7">七、参数一动结论就动：服务时长 330 秒要 21 个坐席，时薪 48 元只要 15 个</h2>
+        <p data-i18n="post.cs.p7a">服务时长最敏感。180、240、300、330 秒对应 A 等于 9、12、15、16.5，最优坐席依次 13、16、19、21。从 240 到 330 只差 90 秒，就要多 5 个人，多付 472.6 元每段。所以「坐席不够」这件事，八成先该查单通时长：话术冗余、系统卡顿、售后权限不足、二次转接，砍掉 30 秒就少一个人（240 到 210 秒，最优从 16 降到 15，每段省 162.4 元）；砍掉 60 秒是三个人的账。</p>
+        <p data-i18n="post.cs.p7b">时薪反过来走。20、32、48 元对应最优 17、16、15 座。人便宜就多配人，人贵就宁可让客户多等。跨境场景里这条尤其要紧：不同站点、不同外包报价、不同法定加班成本，编制表不能共用一张。同一套话术、同一套流程，在河内和马尼拉算出来的最优坐席数可能差三个。</p>
+        <p data-i18n="post.cs.p7c">流失率与客单决定每通放弃的损失，也决定编制：流失 10%、24%、40% 对应 14、16、17 座。再把客户按生命周期价值折算，同一套参数下损失从 13.71 元升到 24.48 元（LTV 300）、48.96 元（LTV 600），最优坐席推到 17 和 19 座，每段成本 1858.6 元与 1999.3 元。所以「到底配几个人」这个问题没有唯一答案：答案取决于你把放弃的人算成一单被弃的毛利，还是算成一个跑了三年的客户。这一点必须在会上先讲清，否则两边永远吵不到一起。</p>
+        <p class="table-cap" data-i18n="post.cs.t2cap">表 2：四组参数对最优坐席数的推移（每组只动一个参数，其余按基准值）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="post.cs.t2.h0">参数</th>
+                <th data-i18n="post.cs.t2.h1">档位</th>
+                <th data-i18n="post.cs.t2.h2">负载或每通损失</th>
+                <th data-i18n="post.cs.t2.h3">最优坐席数</th>
+                <th data-i18n="post.cs.t2.h4">最优总成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>单通时长</td><td>Handling time</td><td>180 秒</td><td>A=9.00</td><td>13</td><td>1423.5</td></tr>
+              <tr><td>单通时长</td><td>Handling time</td><td>240 秒（基准）</td><td>A=12.00</td><td>16</td><td>1754.1</td></tr>
+              <tr><td>单通时长</td><td>Handling time</td><td>300 秒</td><td>A=15.00</td><td>19</td><td>2064.0</td></tr>
+              <tr><td>单通时长</td><td>Handling time</td><td>330 秒</td><td>A=16.50</td><td>21</td><td>2226.7</td></tr>
+              <tr><td>坐席时薪</td><td>Seat wage</td><td>20 元每小时</td><td>门槛 4.38 通</td><td>17</td><td>1146.9</td></tr>
+              <tr><td>坐席时薪</td><td>Seat wage</td><td>32 元每小时（基准）</td><td>门槛 7.00 通</td><td>16</td><td>1754.1</td></tr>
+              <tr><td>坐席时薪</td><td>Seat wage</td><td>48 元每小时</td><td>门槛 10.50 通</td><td>15</td><td>2494.3</td></tr>
+              <tr><td>流失率</td><td>Churn rate</td><td>10%</td><td>5.71 元每通</td><td>14</td><td>1555.0</td></tr>
+              <tr><td>流失率</td><td>Churn rate</td><td>24%（基准）</td><td>13.71 元每通</td><td>16</td><td>1754.1</td></tr>
+              <tr><td>流失率</td><td>Churn rate</td><td>40%</td><td>22.85 元每通</td><td>17</td><td>1843.5</td></tr>
+              <tr><td>平均耐心</td><td>Average patience</td><td>60 秒</td><td>13.71 元每通</td><td>16</td><td>1772.5</td></tr>
+              <tr><td>平均耐心</td><td>Average patience</td><td>90 秒（基准）</td><td>13.71 元每通</td><td>16</td><td>1754.1</td></tr>
+              <tr><td>平均耐心</td><td>Average patience</td><td>150 秒</td><td>13.71 元每通</td><td>16</td><td>1710.1</td></tr>
+              <tr><td>客户口径</td><td>Caller basis</td><td>单次毛利（基准）</td><td>13.71 元每通</td><td>16</td><td>1754.1</td></tr>
+              <tr><td>客户口径</td><td>Caller basis</td><td>LTV 300</td><td>24.48 元每通</td><td>17</td><td>1858.6</td></tr>
+              <tr><td>客户口径</td><td>Caller basis</td><td>LTV 600</td><td>48.96 元每通</td><td>19</td><td>1999.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 data-i18n="post.cs.h8">八、落地四步：把排班从拍脑袋改成算出来</h2>
+        <p data-i18n="post.cs.p8a">第一步报数：把 A、单通时长、耐心、流失率、坐席成本五项拉出来，全部来自系统日志，不允许有估的。第二步算门槛：96 除以每通放弃损失，得到「新增一座要减几通」这条线，写在排班表头上。第三步扫编制：不是 12 扫到 22 就完，要按小时切分，平峰和高峰的最优利用率不同，混合班表通常比整段统一编制更省。第四步设复算触发条件：单通时长漂移 10%、时薪调价、流失率变化超过 5 个百分点，任一条触发就重跑，不等季度复盘。</p>
+        <p data-i18n="post.cs.p8b">行动清单，四条，按顺序做：一、把 12 个坐席的班表拿去对实测放弃率，如果已经过了 10%，先别加人，先查单通时长；二、用 96 除 13.71 算出你们自己的门槛通数，贴到排班表上；三、按小时切分重算一遍，把高峰段的编制从吞吐量倒推改成总成本最小；四、给这套模型挂一个复算日历，参数动了就重跑，别让它变成一份做完就锁进抽屉的分析。</p>
+        <p data-i18n="post.cs.tail">《孙子兵法·计篇》说「夫未战而庙算胜者，得算多也」。排班这件事的庙算就是那五个参数：A、单通时长、耐心、流失率、坐席成本。算得多的人，12 和 16 的差别在开会之前就定了；算得少的人，只能靠旺季的投诉量和离职率来补课。人算不如天算，但天算之前，人得先把能算的算完。</p>
+        <p class="table-cap" data-i18n="post.cs.codecap">附：零依赖复现脚本（sched.py），只用标准库、固定种子，直接 python3 运行即可输出表 1、表 2 与全部敏感度数字。</p>
+        <pre><code># sched.py -- 只用标准库，固定种子可复现：客服坐席 Erlang C 门槛
+import math, heapq, random
+from collections import deque
+
+LAM   = 3.0     # 通/分钟（高峰段 180 通/小时）
+AHT   = 240.0   # 平均通话+后处理 秒
+THETA = 90.0    # 客户平均耐心 秒
+SEC   = 10800.0 # 高峰段 3 小时
+C_AG  = 32.0    # 每坐席每小时成本 元
+CHURN = 0.24    # 超时放弃者永久流失比例
+AOV   = 168.0   # 客单价
+GM    = 0.34    # 毛利率
+LOSS  = AOV * GM * CHURN   # 每放弃一通折算损失
+DAYS  = 500
+
+
+def erlang_c(c, a):
+    if c &lt;= a:
+        return 1.0
+    s = sum(a**k / math.factorial(k) for k in range(c))
+    top = a**c / math.factorial(c) * (c / (c - a))
+    return top / (s + top)
+
+
+def analytic(c, a, aht=AHT):
+    C = erlang_c(c, a)
+    if c &lt;= a:
+        return C, float(&quot;inf&quot;), float(&quot;inf&quot;)
+    wq_cond = C * aht / (c - a)
+    return C, wq_cond, C * wq_cond          # P(wait&gt;0), 条件等待, 全量平均等待
+
+
+def sim_day(n, rng, lam=LAM, aht=AHT, theta=THETA, sec=SEC):
+    lam_s = lam / 60.0
+    t_next = rng.expovariate(lam_s)
+    heap, q, inq, aband = [], deque(), set(), set()
+    free, arr, ab_n, served, within20 = n, 0, 0, 0, 0
+    wait_all = 0.0
+    tk = 0
+    while True:
+        while heap and heap[0][0] &lt;= t_next:
+            et, kind, ticket = heapq.heappop(heap)
+            if kind == 0:
+                free += 1
+                while q:
+                    ar, t2 = q.popleft()
+                    inq.discard(t2)
+                    if t2 in aband:
+                        continue
+                    w = et - ar
+                    wait_all += w
+                    served += 1
+                    if w &lt;= 20:
+                        within20 += 1
+                    free -= 1
+                    heapq.heappush(heap, (et + rng.expovariate(1.0 / aht), 0, -1))
+                    break
+            else:
+                if ticket in inq:
+                    inq.discard(ticket)
+                    aband.add(ticket)
+                    ab_n += 1
+        if t_next &gt;= sec:
+            break
+        arr += 1
+        tk += 1
+        t = t_next
+        t_next = t + rng.expovariate(lam_s)
+        if free &gt; 0:
+            free -= 1
+            served += 1
+            within20 += 1
+            heapq.heappush(heap, (t + rng.expovariate(1.0 / aht), 0, -1))
+        else:
+            q.append((t, tk))
+            inq.add(tk)
+            heapq.heappush(heap, (t + rng.expovariate(1.0 / theta), 1, tk))
+    return arr, ab_n, served, wait_all, within20
+
+
+def run(n, days=DAYS, lam=LAM, aht=AHT, theta=THETA, sec=SEC):
+    rng = random.Random(20261216 + n)
+    A = B = S = W = W20 = 0
+    for _ in range(days):
+        a, b, s, w, w20 = sim_day(n, rng, lam, aht, theta, sec)
+        A += a; B += b; S += s; W += w; W20 += w20
+    return dict(arr=A/days, ab=B/days, served=S/days,
+                wait_all=W/max(A, 1), sla20=W20/max(A, 1)*100,
+                ab_rate=B/max(A, 1)*100)
+
+
+def total_cost(n, ab, c_ag=C_AG, loss=LOSS, hours=3.0):
+    return n * c_ag * hours + ab * loss
+
+
+if __name__ == &quot;__main__&quot;:
+    a = LAM * AHT / 60.0
+    print(&quot;A(Erlang) =&quot;, round(a, 2), &quot; LOSS/forsaken =&quot;, round(LOSS, 2))
+    print(&quot;naive seats =&quot;, 540 / (180 / (AHT / 60)))
+    print(&quot;n  C      Wqcond  W_avg  | aband ab%  | SLA20  wait_all | agent  aloss   total  dTotal&quot;)
+    prev = None
+    best = None
+    for n in range(12, 27):
+        C, wqc, wqa = analytic(n, a)
+        r = run(n)
+        ag = n * C_AG * 3
+        al = r[&quot;ab&quot;] * LOSS
+        tot = ag + al
+        d = &quot;&quot; if prev is None else f&quot;{tot - prev:7.1f}&quot;
+        print(f&quot;{n:2d} {C:5.3f} {wqc:7.1f} {wqa:6.1f} | {r[&#x27;ab&#x27;]:5.1f} {r[&#x27;ab_rate&#x27;]:5.1f} | &quot;
+              f&quot;{r[&#x27;sla20&#x27;]:5.1f} {r[&#x27;wait_all&#x27;]:8.1f} | {ag:6.0f} {al:6.1f} {tot:7.1f} {d}&quot;)
+        if best is None or tot &lt; best[1]:
+            best = (n, tot)
+        prev = tot
+    print(&quot;optimum n =&quot;, best)
+    print()
+    print(&quot;marginal gate: one more seat worth it if it removes &gt;&quot;,
+          round(C_AG * 3 / LOSS, 2), &quot;abandoned calls&quot;)
+    print()
+    print(&quot;=== sensitivity: AHT ===&quot;)
+    for aht in (180.0, 240.0, 300.0, 330.0):
+        aa = LAM * aht / 60.0
+        bb = min(((n, total_cost(n, run(n, aht=aht)[&quot;ab&quot;])) for n in range(12, 31)),
+                 key=lambda x: x[1])
+        print(f&quot;AHT={aht:5.0f}s A={aa:5.2f} n*={bb[0]:2d} total={bb[1]:7.1f}&quot;)
+    base_ab = {n: run(n)[&quot;ab&quot;] for n in range(12, 31)}
+    print(&quot;=== sensitivity: agent cost ===&quot;)
+    for c_ag in (20.0, 32.0, 48.0):
+        bb = min(((n, total_cost(n, base_ab[n], c_ag=c_ag)) for n in base_ab),
+                 key=lambda x: x[1])
+        print(f&quot;C_AG={c_ag:5.1f} n*={bb[0]:2d} total={bb[1]:7.1f}&quot;)
+    print(&quot;=== sensitivity: churn ===&quot;)
+    for ch in (0.10, 0.24, 0.40):
+        ls = AOV * GM * ch
+        bb = min(((n, total_cost(n, base_ab[n], loss=ls)) for n in base_ab),
+                 key=lambda x: x[1])
+        print(f&quot;CHURN={ch:.2f} loss={ls:5.2f} n*={bb[0]:2d} total={bb[1]:7.1f}&quot;)
+    print(&quot;=== sensitivity: patience ===&quot;)
+    for th in (60.0, 90.0, 150.0):
+        bb = min(((n, total_cost(n, run(n, theta=th)[&quot;ab&quot;])) for n in range(12, 31)),
+                 key=lambda x: x[1])
+        print(f&quot;THETA={th:5.0f}s n*={bb[0]:2d} total={bb[1]:7.1f}&quot;)
+    print(&quot;=== sensitivity: caller basis (LTV) ===&quot;)
+    for ltv in (168.0, 300.0, 600.0):
+        ls = ltv * GM * CHURN
+        bb = min(((n, total_cost(n, base_ab[n], loss=ls)) for n in base_ab),
+                 key=lambda x: x[1])
+        print(f&quot;LTV={ltv:6.1f} loss={ls:5.2f} n*={bb[0]:2d} total={bb[1]:7.1f}&quot;)
+    print(&quot;=== annualised: 12 seats vs 16 seats (365 peak shifts, one-decimal basis) ===&quot;)
+    ps = {n: round(total_cost(n, base_ab[n]), 1) for n in (12, 16)}
+    for n in (12, 16):
+        print(f&quot;n={n:2d} per_shift={ps[n]:7.1f} yearly={ps[n] * 365:9.1f}&quot;)
+    print(&quot;yearly gap =&quot;, round((ps[12] - ps[16]) * 365, 1))</code></pre>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

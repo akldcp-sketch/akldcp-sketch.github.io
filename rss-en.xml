@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Size a Support Rota by Calls per Seat: 16 Seats Is the Gate, and 12 Seats Burns 154,249 Yuan a Year</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>Rota sizing is not 540 calls divided by 45 calls a seat. With a three-hour peak of 540 calls at 240 seconds each the Erlang load is 12: twelve seats abandon 74.8 calls (13.8%), answer 70.0% within 20 seconds and cost 2,176.7 yuan a shift, while sixteen abandon 15.9 (3.0%), answer 93.0% and cost 1,754.1. The marginal gate is 96 divided by 13.71, or 7.00 abandoned calls per added seat; moving from 16 to 17 removes only 6.6, so the rota stops at 16 and the two paths differ by 154,249 yuan a year. Fourteen seats clears 80/20 at 84.3% yet costs 96.2 yuan more than sixteen. Handling time from 240 to 330 seconds pushes the optimum from 16 to 21; a wage from 32 to 48 yuan pulls it from 16 to 15. Eleven-step scan, four sensitivity runs and a zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Open the Shared Stock Pool to 100%: A 30% Sharing Ratio Wins, and Full Sharing Costs 109.1 Yuan More per Cycle</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html</link>
