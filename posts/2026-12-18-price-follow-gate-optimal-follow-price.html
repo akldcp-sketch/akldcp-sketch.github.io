@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元 - 扶摇</title>
+  <meta name="description" content="竞品从 199 元压到 179 元，跟到底还是只跟一半？按 122.025 元变动成本、0.40 同价份额与 1.8 的份额弹性推跟价闸门：最优跟价点 183.39 元，月贡献 36594.6 元，比跟到 179 元多 444.6 元，比不跟价多 5620 元。附三条红线、螺旋固定点与复现脚本。">
+  <meta property="og:title" content="竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元 - 扶摇">
+  <meta property="og:description" content="竞品从 199 元压到 179 元，跟到底还是只跟一半？按 122.025 元变动成本、0.40 同价份额与 1.8 的份额弹性推跟价闸门：最优跟价点 183.39 元，月贡献 36594.6 元，比跟到 179 元多 444.6 元，比不跟价多 5620 元。附三条红线、螺旋固定点与复现脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元 - 扶摇">
+  <meta name="twitter:description" content="虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html"},"headline":"竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元","description":"竞品从 199 元压到 179 元，跟到底还是只跟一半？按 122.025 元变动成本、0.40 同价份额与 1.8 的份额弹性推跟价闸门：最优跟价点 183.39 元，月贡献 36594.6 元，比跟到 179 元多 444.6 元，比不跟价多 5620 元。附三条红线、螺旋固定点与复现脚本。","inLanguage":"zh-CN","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"跟价,竞品降价,最优跟价点,价格战,份额弹性,单件贡献,边际利润,价格下限,定价策略,库存约束"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元","item":"https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html"},"headline":"Do Not Follow a Rival Price Cut All the Way: The Optimal Follow Price Is 183.39 Yuan, and Matching 179 Yuan Gives Up 444.6 Yuan a Month","description":"A rival cuts from 199 to 179 yuan. Follow all the way or only halfway? With a 122.025 yuan variable cost, a 0.40 at-parity share and a 1.8 share elasticity, the price-follow gate lands at 183.39 yuan: 36,594.6 yuan of monthly contribution, 444.6 more than matching 179 and 5,620 more than not following, while overshooting to 169 adds only 843.5. Includes three floors, the spiral fixed point, a stock veto line and a script.","inLanguage":"en","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"跟价,竞品降价,最优跟价点,价格战,份额弹性,单件贡献,边际利润,价格下限,定价策略,库存约束"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Follow a Rival Price Cut All the Way: The Optimal Follow Price Is 183.39 Yuan, and Matching 179 Yuan Gives Up 444.6 Yuan a Month","item":"https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html"}]}</script>
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.follow.title">竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元</h1>
+        <p class="post-meta"><time datetime="2026-12-18">2026-12-18</time> · <span data-i18n="post.attr.tag">商业操盘</span></p>
+        <p data-i18n="post.follow.lead">竞品把价格从 199 元压到 179 元，绝大多数团队的第一反应是跟到底。算一遍就知道这个反应是错的：单位变动成本 122.025 元、同价份额 0.40、份额弹性 1.8 的条件下，最优跟价点是 183.39 元，比竞品高 4.39 元，月贡献 36594.6 元，比跟到 179 元的 36150.0 元每月多 444.6 元，比完全不跟的 30974.6 元多 5620.0 元。再往下超跟到 169 元，月贡献只剩 31818.1 元，只比不跟多 843.5 元，等于把五千多元的收益又还回去。本文给出闸门公式、三条红线、价格战螺旋固定点 177.78 元、库存否决线 914.9 件，以及两万次模拟与零依赖复现脚本。</p>
+        <h2 data-i18n="post.follow.h1">一、先给结论：跟价闸门的最优点在 183.39 元，跟到底反而少赚 444.6 元</h2>
+        <p data-i18n="post.follow.p1a">四档价格摊在桌面上，答案很清楚。不跟价，停在 199 元，份额 21.91%，月销 657.3 件，单件贡献 47.125 元，月贡献 30974.6 元。跟到竞品价 179 元，份额升到 40.00%，月销 1200 件，单件贡献掉到 30.125 元，月贡献 36150.0 元。跟到 183.39 元，份额 36.03%，月销 1080.9 件，单件贡献 33.856 元，月贡献 36594.6 元。超跟到 169 元，份额 49.05%，月销 1471.4 件，单件贡献只剩 21.625 元，月贡献 31818.1 元。</p>
+        <p data-i18n="post.follow.p1b">关键差额在两处。跟到 183.39 元比跟到 179 元多赚 444.6 元每月，年化 5335 元，单店单 SKU 一个价位差就这么多；而超跟到 169 元，销量比 179 元档多 271.4 件，可月贡献反而少 4331.9 元。多卖的每一件都在赚钱，总量却在亏钱，这是跟价决策最容易踩空的地方。</p>
+        <p data-i18n="post.follow.p1c">为什么最优点不是竞品价？因为份额对价差是线性递减的，销量随降价线性增加，单件贡献也随降价线性减少，两条直线的乘积是一条开口向下的抛物线。抛物线顶点必然落在竞品价上方，除非成本极低或者份额弹性极大。跟价跟到底，等于主动越过顶点往下走。</p>
+        <h2 data-i18n="post.follow.h2">二、跟价闸门的地基：122.025 元单位变动成本与 1.8 份额弹性</h2>
+        <p data-i18n="post.follow.p2a">先把成本钉死，不然算出来的最优点只是算术游戏。四项构成：落地成本 88 元，含采购与头程分摊；平台佣金 15%，按售价计；履约费 32 元每件，含仓储操作与末端配送；退货率 4.5%，每件退货净损失 45 元，含来回运费、二次销售折价与处理工时。佣金是售价的函数，不进成本常数；其余三项进。于是单位变动成本等于 88 加 32 加 4.5% 乘 45，得 122.025 元。</p>
+        <p data-i18n="post.follow.p2b">单件贡献等于 0.85 乘价格减 122.025。三个价位：199 元时 47.125 元，毛利占售价 23.7%；179 元时 30.125 元，占 16.8%；169 元时 21.625 元，占 12.8%。每降 10 元，单件贡献少 8.5 元，而 169 元档的单件贡献只有 199 元档的 45.9%。所有跟价动作的空间，都被这个 122.025 元锁着。</p>
+        <p data-i18n="post.follow.p2c">份额模型同样要说清。类目月需求 3000 件，与竞品同价时我的份额 0.40，份额对相对价差有弹性 k 等于 1.8：相对价差每变动 1 个百分点，份额反向变动 1.8 个百分点。写成式子就是份额等于 0.40 加 1.8 乘括号竞品价减我方价括号除以我方原价 199。这个 k 是全篇最需要实测的参数，它的估错会把最优点整段推偏。</p>
+        <h2 data-i18n="post.follow.h3">三、跟价闸门的公式推导：对价格求导，解出 183.39 元</h2>
+        <p data-i18n="post.follow.p3a">月贡献等于月销量乘单件贡献，即 3000 乘份额乘括号 0.85 乘价格减 122.025 括号。把份额代入，月贡献成为价格的一元二次函数。对价格求导并令导数为零，一阶条件给出闭式解，不需要迭代也不需要模拟。</p>
+        <pre class="formula"><code>P* = ( k·C + g·s0·P0 + g·k·Pc ) / ( 2·g·k )
+
+  g  = 0.85     commission-net factor
+  C  = 122.025  unit variable cost
+  s0 = 0.40     share at price parity
+  P0 = 199      my regular price
+  Pc = 179      rival price
+  k  = 1.8      share elasticity
+
+  plug in: P* = ( 1.8×122.025 + 0.85×0.40×199 + 0.85×1.8×179 ) / ( 2×0.85×1.8 )
+             = ( 219.645 + 67.660 + 273.870 ) / 3.060
+             = 561.175 / 3.060 = 183.39 yuan
+
+  dP*/dPc = 1/2   →  for every 1 yuan the rival cuts, cut only 0.50
+  Q(P*) = 1080.9 units   m(P*) = 33.856 yuan   monthly contribution = 36594.6 yuan</code></pre>
+        <p data-i18n="post.follow.p3b">公式里有一个常数最值得记住：最优价对竞品价的斜率恒等于 0.5。竞品从 179 降到 174，最优跟价点只从 183.39 降到 180.89；竞品涨到 189，最优价只跟到 188.39。这个 0.5 不是拟合出来的经验值，是线性份额模型下的解析结果，它意味着跟价永远只跟一半，剩下的价差由品牌溢价、评分、库存深度和履约稳定性去承接。</p>
+        <p data-i18n="post.follow.p3c">在 183.39 元处做一次边际校验：多卖一件带来的进账是 0.85 乘 1080.9，等于 918.77 元；每降 1 元，份额按 k 除以 P0 的斜率放出 27.14 件，乘以单件贡献 33.856，等于 918.73 元。两边差 0.04 元，在四舍五入误差内相等，说明这个点确实是极大值点而不是拐点。这条校验比公式本身更适合拿去跟财务对齐，因为它是两个具体数字的对比。</p>
+        <h2 data-i18n="post.follow.h4">四、跟价的三条红线：143.56 元、167.78 元、183.39 元</h2>
+        <p data-i18n="post.follow.p4a">第一条是绝对底线。价格低到 0.85 乘价格等于 122.025，即 143.56 元时，单件贡献归零，再往下每卖一件倒亏。这条线不讨论，也不给任何人留裁量空间，因为越过它之后销量越大亏损越大，跟价的意义彻底消失。</p>
+        <p data-i18n="post.follow.p4b">第二条是相对盈亏平衡价 167.78 元。它衡量的不是亏不亏，而是跟价这件事值不值：在 167.78 元处月贡献正好回到不跟价时的 30974.6 元。低于这个价，跟价带来的增量利润为负，等于花自己的钱去替竞品压价。这条线才是真正该写进调价审批流程的闸门。</p>
+        <p data-i18n="post.follow.p4c">第三条是最优跟价点 183.39 元，比竞品价高 4.39 元。这个价差是故意留的，不是算错。留它的代价是份额从 40.00% 降到 36.03%，换来的是单件贡献从 30.125 元升到 33.856 元，净结果是每月多 444.6 元。三条线的顺序必须先说清绝对底线，再说相对底线，最后谈最优；顺序一乱，讨论就会滑向「能不能再低一点」。</p>
+        <p class="table-cap" data-i18n="post.follow.t1cap">表 1：跟价幅度与月贡献扫描（基准参数，单位：元、件）。183.39 元处为峰值，越过往下每档都在让利。</p>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="post.follow.t1_h1">跟价（元）</th><th data-i18n="post.follow.t1_h2">与竞品价差</th><th data-i18n="post.follow.t1_h3">月销（件）</th><th data-i18n="post.follow.t1_h4">单件贡献（元）</th><th data-i18n="post.follow.t1_h5">月贡献（元）</th><th data-i18n="post.follow.t1_h6">相对不跟价（元）</th></tr></thead><tbody><tr><td data-i18n="post.follow.t1_r1c1">199（不跟价）</td><td>0.00</td><td>720.0</td><td>47.125</td><td>30974.6</td><td>—</td></tr><tr><td data-i18n="post.follow.t1_r2c1">191</td><td>-12.00</td><td>849.6</td><td>43.605</td><td>34082.9</td><td>+3108.3</td></tr><tr><td data-i18n="post.follow.t1_r3c1">187</td><td>-16.00</td><td>921.6</td><td>41.325</td><td>35472.2</td><td>+4497.6</td></tr><tr><td data-i18n="post.follow.t1_r4c1">185</td><td>-18.00</td><td>957.6</td><td>40.185</td><td>36178.2</td><td>+5203.6</td></tr><tr><td data-i18n="post.follow.t1_r5c1">183.39</td><td><strong>-20.39</strong></td><td>1080.9</td><td>33.856</td><td>36594.6</td><td>+5620.0</td></tr><tr><td data-i18n="post.follow.t1_r6c1">181</td><td>-22.00</td><td>1029.6</td><td>37.905</td><td>36262.7</td><td>+5288.1</td></tr><tr><td data-i18n="post.follow.t1_r7c1">179</td><td>-24.00</td><td>1095.6</td><td>36.765</td><td>36150.0</td><td>+5175.4</td></tr><tr><td data-i18n="post.follow.t1_r8c1">175</td><td>-28.00</td><td>1227.6</td><td>34.485</td><td>35509.6</td><td>+4535.0</td></tr><tr><td data-i18n="post.follow.t1_r9c1">169</td><td>-34.00</td><td>1415.4</td><td>31.665</td><td>31818.1</td><td>+843.5</td></tr></tbody></table></div>
+        <h2 data-i18n="post.follow.h5">五、价格战螺旋：跟价规则重复执行，月贡献会掉到 27013.2 元</h2>
+        <p data-i18n="post.follow.p5a">单轮最优点有个前提：竞品价不动。现实里竞品会看你的动作。按当前 179 元跑第一轮，闸门给出 183.39 元、月贡献 36594.6 元。设一个最坏规则，竞品下一轮压到我上一轮最优价下方 10 元，我按公式重算：竞品 173.39 元时我落到 180.59 元，月贡献 31622.5 元；竞品 170.59 元时我 179.18 元，月贡献 29272.5 元；竞品 169.18 元时我 178.48 元，月贡献 28131.5 元。三轮下来月贡献已经丢了 8463.1 元。</p>
+        <p data-i18n="post.follow.p5b">一直迭代下去会收敛，不会无限崩。固定点在我 177.78 元、竞品 167.78 元，此时月贡献 27013.2 元，比单轮最优的 36594.6 元少 9581.4 元，年化少 11.5 万元。收敛的原因正是那个 0.5 的斜率：我每降 1 元，竞品按规则降 1 元，但我只跟一半，所以每轮我的降幅是竞品降幅的一半，级差越来越小，第九轮已经贴到 177.80 元。</p>
+        <p data-i18n="post.follow.p5c">这段要标清楚性质：它是最坏情景的压力测试，不是对市场常态的预测，更不是拿来吓人的模型。真实竞品有成本约束、有库存约束、有考核周期，多数不会这样出价。它的用处在于给出一个下界，让你在批跟价方案时知道最坏结果长什么样，从而事先约定「连续几轮跟价后自动退出、转打非价格维度」。</p>
+        <h2 data-i18n="post.follow.h6">六、跟价闸门的敏感度：份额弹性 1.2 到 3.0，最优点从 194.45 元滑到 174.55 元</h2>
+        <p data-i18n="post.follow.p6a">最优点不是一个固定数字，而是一个随参数移动的点。份额弹性从 1.2 升到 3.0，最优点从 194.45 元一路滑到 174.55 元，落差 19.9 元；换句话说，份额越容易被价格撬动，就越该狠跟；份额越硬，就越该守住价格。这条方向比具体数字重要得多。</p>
+        <p data-i18n="post.follow.p6b">佣金率反向作用：从 10% 升到 25%，最优点从 179.40 元升到 192.96 元，落差 13.6 元。原因直接，佣金按售价抽，佣金越高，降价让出的那部分收入里被平台抽走的比例越大，降价的相对代价越重，最优点自然往上移。履约费从 24 元涨到 52 元，最优点从 178.68 元升到 195.16 元，落差 16.5 元，方向和佣金一致：越是重货、越是高履约成本，越不能跟着降价跑量。</p>
+        <p data-i18n="post.follow.p6c">退货率的敏感度小得出人意料：从 3% 一路升到 9%，最优点只从 182.99 元动到 184.58 元，落差 1.6 元。原因是退货损失每件 45 元，落在 122.025 元成本里只占 2.025 元，退货率翻三倍也才把它推到 4.05 元。这条结论有实操价值：跟价方案评审时不必在退货率上反复争吵，真正需要盯死的是份额弹性和佣金率。</p>
+        <p class="table-cap" data-i18n="post.follow.t2cap">表 2：四组参数的敏感度（其余参数取基准值，单位：元）。</p>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="post.follow.t2_h1">参数</th><th data-i18n="post.follow.t2_h2">低档</th><th data-i18n="post.follow.t2_h3">基准</th><th data-i18n="post.follow.t2_h4">高档</th></tr></thead><tbody><tr><td data-i18n="post.follow.t2_r1c1">佣金后系数 g</td><td>0.70 → 171.26</td><td>0.85 → 183.39</td><td>1.00 → 195.52</td></tr><tr><td data-i18n="post.follow.t2_r2c1">份额弹性 k</td><td>1.2 → 190.31</td><td>1.8 → 183.39</td><td>2.4 → 179.32</td></tr><tr><td data-i18n="post.follow.t2_r3c1">同价份额 s0</td><td>0.32 → 178.60</td><td>0.40 → 183.39</td><td>0.48 → 188.18</td></tr><tr><td data-i18n="post.follow.t2_r4c1">竞品价 Pc</td><td>169 → 179.14</td><td>179 → 183.39</td><td>189 → 187.64</td></tr><tr><td data-i18n="post.follow.t2_r5c1">单位变动成本 C</td><td>112.025 → 175.55</td><td>122.025 → 183.39</td><td>132.025 → 191.23</td></tr><tr><td data-i18n="post.follow.t2_r6c1">综合悲观情景</td><td>g .70 / k 1.2 / C 132.025 → 187.12</td><td>基准 → 183.39</td><td>g 1.00 / k 2.4 / C 112.025 → 178.93</td></tr></tbody></table></div>
+        <h2 data-i18n="post.follow.h7">七、库存是跟价闸门的否决权：可售库存低于 914.9 件，跟价就是自伤</h2>
+        <p data-i18n="post.follow.p7a">前面所有计算都默认一个前提：跟价带来多少销量，仓库就能发出多少。这个前提在真实运营里经常不成立。把可售库存作为上限约束重算：跟到 183.39 元需要月销 1080.9 件，而月贡献要追平不跟价的 30974.6 元，至少需要 914.9 件可售库存。也就是说，库存压到 914.9 件以下时，跟价不是少赚，是把已经在手的利润做没了。</p>
+        <p data-i18n="post.follow.p7b">把可售库存从 600 件扫到 2000 件重新求最优，价格一路从 201.11 元回到 183.39 元。库存只有 600 件时，最优动作不是跟价而是反过来提价，停在 201.11 元，把这 600 件按 48.92 元单件贡献卖完，月贡献 29351.1 元，仍比按 199 元卖多；库存 700 件时最优价 197.43 元，800 件时 193.74 元，915 件时 189.51 元，1000 件时 186.37 元，要到 1200 件才回到 183.39 元。逻辑很直白：货不够时，能卖到的价格才是真价格；货够的时候，价格才该去换销量。</p>
+        <p data-i18n="post.follow.p7c">这条库存否决线必须在跟价之前算，而不是跟完之后发现断货。执行口径很简单：把未来 30 天的可售库存加在途，除以跟价后的预测月销，得到一个覆盖倍数，低于 0.85（即 914.9 除以 1080.9）就一档一档往回收价格，直到覆盖倍数回到 0.85 以上。现金流同向作用：账期越长、备货资金越紧，越要把最优点往高价方向推，因为跟价换来的销量需要真金白银垫出去。</p>
+        <p class="table-cap" data-i18n="post.follow.t3cap">表 3：可售库存约束下的最优跟价点（基准参数，单位：件、元）。</p>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="post.follow.t3_h1">可售库存（件）</th><th data-i18n="post.follow.t3_h2">最优跟价点（元）</th><th data-i18n="post.follow.t3_h3">月贡献（元）</th><th data-i18n="post.follow.t3_h4">相对不跟价（元）</th></tr></thead><tbody><tr><td data-i18n="post.follow.t3_r1c1">600</td><td>201.11</td><td>29351.1</td><td>-1623.5</td></tr><tr><td data-i18n="post.follow.t3_r2c1">700</td><td>197.43</td><td>32048.3</td><td>+1074.3</td></tr><tr><td data-i18n="post.follow.t3_r3c1">800</td><td>193.74</td><td>34123.2</td><td>+4149.2</td></tr><tr><td data-i18n="post.follow.t3_r4c1">915</td><td>189.51</td><td>35730.9</td><td>+5756.9</td></tr><tr><td data-i18n="post.follow.t3_r5c1">1000</td><td>186.37</td><td>36389.5</td><td>+6415.5</td></tr><tr><td data-i18n="post.follow.t3_r6c1">1200</td><td>183.39</td><td>36594.6</td><td>+6620.6</td></tr></tbody></table></div>
+        <h2 data-i18n="post.follow.h8">八、蒙特卡洛两万次：183.5 元期望 36378.3 元最高，169 元胜率掉到 62.1%</h2>
+        <p data-i18n="post.follow.p8a">单点最优依赖两个最不确定的量：份额弹性 k 和竞品价。对 k 取三角分布 1.4 到 1.8 到 2.4，竞品价取均值 179、标准差 6 的正态，跑两万次，每个固定价策略的分布就出来了。两种策略在同一市场状态下逐样本比较，胜率即跟价月贡献高于不跟价的样本占比。183.5 元均值 36378.3 元，胜率 98.6%；185 元均值 36258.4 元，胜率 99.1%；179 元均值 36092.7 元，胜率 94.4%；189 元均值 35412.5 元，胜率 99.8%；169 元均值 31991.3 元，胜率只有 62.1%。不跟价的 199 元基准，均值 29954.0 元。</p>
+        <p data-i18n="post.follow.p8b">胜率贴着 100%，这个读数要先讲清口径：两种策略在同一市场状态下逐样本比较，跟价赢在绝大多数市场里，因为 199 元原本就把份额让得太多。真正掉下来的是 169 元：单件贡献压到 21.625 元，月销涨到 1471.4 件也补不回来，胜率只剩 62.1%，输的样本集中在弹性偏低、竞品价反而回升的市场。所以 62.1% 这个数不是模型弱，而是模型诚实地承认了「有时候不动手才是对的」。更关键的读数是尾部：183.5 元最差一成 29009.9 元，175 元均值 35025.9 元、低于 183.5 元，但最差一成 29274.8 元反而更高。参数估得不准就选 175 元，估得准才敢站 183.5 元。</p>
+        <p class="table-cap" data-i18n="post.follow.t4cap">表 4：固定价策略的两万次模拟（k 取三角 1.4/1.8/2.4，竞品价取正态 179 与 6，单位：元）。</p>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="post.follow.t4_h1">定价（元）</th><th data-i18n="post.follow.t4_h2">月贡献均值</th><th data-i18n="post.follow.t4_h3">最差一成</th><th data-i18n="post.follow.t4_h4">最好一成</th><th data-i18n="post.follow.t4_h5">胜率</th></tr></thead><tbody><tr><td data-i18n="post.follow.t4_r1c1">189.0</td><td>35412.5</td><td>26846.7</td><td>43782.3</td><td>99.8%</td></tr><tr><td data-i18n="post.follow.t4_r2c1">185.0</td><td>36258.4</td><td>28585.0</td><td>43858.6</td><td>99.1%</td></tr><tr><td data-i18n="post.follow.t4_r3c1">183.5</td><td><strong>36378.3</strong></td><td>29009.9</td><td>43682.4</td><td>98.6%</td></tr><tr><td data-i18n="post.follow.t4_r4c1">179.0</td><td>36092.7</td><td>29590.3</td><td>42626.1</td><td>94.4%</td></tr><tr><td data-i18n="post.follow.t4_r5c1">175.0</td><td>35025.9</td><td>29274.8</td><td>40891.1</td><td>86.1%</td></tr><tr><td data-i18n="post.follow.t4_r6c1">169.0</td><td>31991.3</td><td>27312.8</td><td>36800.6</td><td>62.1%</td></tr><tr><td data-i18n="post.follow.t4_r7c1">199（不跟价）</td><td>29954.0</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+        <h2 data-i18n="post.follow.h9">九、跟价闸门的落地清单：先把份额弹性 k 测出来，再谈价格改几毛</h2>
+        <p data-i18n="post.follow.p9a">整篇文章只有一个参数没法从报表里直接算出来，就是份额弹性 k。做法是交叉断价：选两个可比链接，一个停跟三到七天、一个保持原价，记录份额变化量除以相对价差变化量。要注意混杂：竞品在此期间同时变价会把偏差直接算进 k 里，缓解办法是只取竞品价未变的时段做回归，或把竞品价作为控制变量进多元回归。统计功效也要先算：分辨 1 个百分点份额差（份额按 0.40 取），双侧 5%、功效 80%，单组约需 1.88 万次曝光，两组共 3.77 万次；流量不够时 k 的置信区间会很宽，此时应维持上一周期的价格，不要凭一个噪声很大的 k 去调价。</p>
+        <ol>
+          <li data-i18n="post.follow.li1">把 C 算准。落地成本、佣金率、履约费、退货率与退货净损失五项落到财务口径，得出 122.025 元这类可复算的数字，不用系统默认值。</li>
+          <li data-i18n="post.follow.li2">测 k 再定价。按 p9a 的交叉断价法做，样本不足就先不动价，宁可等两周也不要拿噪声当依据。</li>
+          <li data-i18n="post.follow.li3">算闸门。代入公式得最优点，同时算出绝对底线 143.56 元与相对底线 167.78 元，三条一起报批，不要只报最优点。</li>
+          <li data-i18n="post.follow.li4">查库存。可售加在途除以跟价后月销，覆盖倍数低于 0.85 就按表 3 的档位往上收价，库存不够时跟价是自伤。</li>
+          <li data-i18n="post.follow.li5">设退出规则。同一链接连续跟价三轮后强制复盘，月贡献若低于不跟价的基准 30974.6 元，立即退出跟价，转打非价格维度。</li>
+          <li data-i18n="post.follow.li6">留痕。每次调价记录 k、Pc、C 与执行价，四周后回填实际份额与贡献，用实际值反推下一个周期的 k，别让闸门变成一次性算账。</li>
+        </ol>
+        <p data-i18n="post.follow.p9b">清单里最容易被跳过的是第一条和第四条，也是最容易被追责的两条。参数拍出来的闸门，只会把错的假设算得更准；库存不查就调价，等于拿已经到手的利润去换一堆发不出去的订单。剩下的公式与模拟，都是在这两条站得住之后才有意义。</p>
+        <h2 data-i18n="post.follow.h10">十、跟价闸门模型的边界：什么情况下这套算法会失效</h2>
+        <ol>
+          <li data-i18n="post.follow.lb1">线性份额模型在极低价位失效。份额被夹在 0.01 到 0.95 之间，对应价格 118.19 元到 222.12 元，越出这个区间，份额会被压到边界，公式给出的最优点不可信。价差超过竞品价的 30% 时，应该改用对数或 Logit 型份额模型重算。</li>
+          <li data-i18n="post.follow.lb2">退货率被当成与价格无关的常数。如果降价后的低价本身会改变退货行为，比如低价引来质量预期更低的客群、退货率反而下降，或者低价诱发恶意退货、退货率上升，成本常数就要重算。本文的敏感度测试显示退货率从 3% 到 9% 只让最优点动 1.6 元，所以这个假设不敏感，但它仍然是假设。</li>
+          <li data-i18n="post.follow.lb3">模型只优化单链接的单期贡献，不覆盖生命周期价值、复购与平台权重。若低价能带来高复购客群，或者平台的搜索权重明显偏爱高销量链接，真实最优价会低于 183.39 元；反过来，若低价引进的是纯比价客，最优点要往上抬。这些都属于执行层的方向性修正，不改变闸门本身的算法。</li>
+          <li data-i18n="post.follow.lb4">螺旋模型给的是最坏下界，不是预测。竞品每轮压 10 元这条规则极度激进，现实中多数竞品受成本与考核约束，不会这样出价，所以固定点 177.78 元应当当作压力测试的读数，不要拿去当预算基线。</li>
+        </ol>
+        <p data-i18n="post.follow.tail">《史记·货殖列传》讲「贵上极则反贱，贱下极则反贵」。跟价的道理与这句老话同一条：价格往极处走，账就反向走。竞品把价压到极处，你未必要陪到底；把闸门算出来，停在 183.39 元这种「故意留差」的点上，比跟到底多赚 444.6 元，这才是操盘手该做的选择。</p>
+        <p data-i18n="post.follow.pcode">以下脚本只用标准库，固定随机种子，直接 python3 运行即可输出表 1 至表 4 与全部敏感度数字。</p>
+        <pre><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;Reproduction script for the price-follow gate article.
+Standard library only, fixed seed. Prints Tables 1-4 and every figure quoted.&quot;&quot;&quot;
+
+import random
+
+# --- parameters (one place, change here and every table follows) ---
+LANDED, COMM, FULFIL, RET_R, RET_LOSS = 88.0, 0.15, 32.0, 0.045, 45.0
+P0, D, S0, K, PC = 199.0, 3000.0, 0.40, 1.8, 179.0
+LO, HI = 0.01, 0.95
+SEED = 20261218
+
+
+def cost(comm=COMM, fulfil=FULFIL, ret_r=RET_R):
+    return LANDED + fulfil + ret_r * RET_LOSS
+
+
+def share(P, Pc=PC, k=K, s0=S0, p0=P0):
+    return max(LO, min(HI, s0 + k * (Pc - P) / p0))
+
+
+def prof(P, Pc=PC, k=K, s0=S0, p0=P0, comm=COMM, fulfil=FULFIL, ret_r=RET_R, cap=None):
+    c, g = cost(comm, fulfil, ret_r), 1 - comm
+    q = D * share(P, Pc, k, s0, p0)
+    if cap is not None:
+        q = min(q, float(cap))
+    return q * (g * P - c), q, g * P - c
+
+
+def closed(Pc=PC, k=K, s0=S0, p0=P0, comm=COMM, fulfil=FULFIL, ret_r=RET_R):
+    c, g = cost(comm, fulfil, ret_r), 1 - comm
+    return (k * c + g * s0 * p0 + g * k * Pc) / (2 * g * k)
+
+
+def best(**kw):
+    lo, hi = kw.pop(&quot;lo&quot;, 143.0), kw.pop(&quot;hi&quot;, 260.0)
+    top = (-1e18, None)
+    P = lo
+    while P &lt;= hi:
+        pi = prof(P, **kw)[0]
+        if pi &gt; top[0]:
+            top = (pi, round(P, 2))
+        P += 0.01
+    return top[1], top[0]
+
+
+C = cost()
+print(&quot;unit variable cost C = %.3f, floor C/g = %.4f&quot; % (C, C / (1 - COMM)))
+base = prof(199.0)[0]
+print(&quot;not following at 199: pi = %.1f&quot; % base)
+
+print(&quot;\n== Table 1: follow tiers ==&quot;)
+for P in (199.00, 191.00, 187.00, 185.00, 183.39, 181.00, 179.00, 175.00, 169.00):
+    pi, q, m = prof(P)
+    print(&quot;P=%7.2f gap=%+6.2f Q=%7.1f m=%7.3f pi=%9.1f vs_base=%+8.1f&quot;
+          % (P, P - PC, q, m, pi, pi - base))
+
+print(&quot;\nclosed form optimum = %.4f, scan optimum = %s&quot; % (closed(), best()))
+
+print(&quot;\n== share clamp boundaries ==&quot;)
+print(&quot;share hits 0.95 at P=%.4f, hits 0.01 at P=%.4f&quot;
+      % (PC - (HI - S0) * P0 / K, PC - (LO - S0) * P0 / K))
+
+lo, hi = 143.6, 199.0
+for _ in range(200):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if prof(mid)[0] &lt; base else (lo, mid)
+print(&quot;relative break-even price = %.4f&quot; % ((lo + hi) / 2))
+
+print(&quot;\n== price war spiral (rival = my optimum - 10 each round) ==&quot;)
+Pc = PC
+for i in range(1, 10):
+    Pm = closed(Pc=Pc)
+    print(&quot;round %d: rival=%.2f mine=%.2f pi=%.1f&quot; % (i, Pc, Pm, prof(Pm, Pc=Pc)[0]))
+    Pc = Pm - 10
+fix = (K * C + (1 - COMM) * S0 * P0) / ((1 - COMM) * K) - 10
+print(&quot;fixed point mine=%.4f rival=%.4f pi=%.1f, loss vs single round=%.1f&quot;
+      % (fix, fix - 10, prof(fix, Pc=fix - 10)[0], closed() and prof(closed())[0] - prof(fix, Pc=fix - 10)[0]))
+
+print(&quot;\n== Table 2: sensitivity of the optimum ==&quot;)
+for label, kw, vals in ((&quot;k&quot;, &quot;k&quot;, (1.2, 1.8, 3.0)),
+                        (&quot;commission&quot;, &quot;comm&quot;, (0.10, 0.15, 0.25)),
+                        (&quot;fulfilment&quot;, &quot;fulfil&quot;, (24.0, 32.0, 52.0)),
+                        (&quot;rival price&quot;, &quot;Pc&quot;, (169.0, 179.0, 189.0)),
+                        (&quot;parity share&quot;, &quot;s0&quot;, (0.30, 0.40, 0.50)),
+                        (&quot;return rate&quot;, &quot;ret_r&quot;, (0.03, 0.045, 0.09))):
+    print(&quot;%-12s&quot; % label, &quot;  &quot;.join(&quot;%.3g -&gt; %.2f&quot; % (v, closed(**{kw: v})) for v in vals))
+
+print(&quot;\n== Table 3: stock as a veto ==&quot;)
+for cap in (600, 700, 800, 915, 1000, 1200, 2000):
+    p, pi = best(cap=cap)
+    print(&quot;cap=%5d  P*=%.2f  pi=%9.1f  vs_base=%+8.1f&quot; % (cap, p, pi, pi - base))
+print(&quot;coverage threshold = %.1f units&quot; % (base / prof(183.39)[2]))
+
+print(&quot;\n== Table 4: 20k Monte Carlo, fixed-price strategies ==&quot;)
+# Paired draws: strategy and baseline see the SAME market state (same k, same rival
+# price), so the win rate is read as &quot;in this market, does following beat standing?&quot;.
+N = 20000
+rows = []
+for P in (189.0, 185.0, 183.5, 179.0, 175.0, 169.0):
+    rng = random.Random(SEED)
+    mine, ref = [], []
+    for _ in range(N):
+        Pc = max(140.0, rng.gauss(179.0, 6.0))
+        k = rng.triangular(1.4, 2.4, 1.8)
+        mine.append(prof(P, Pc=Pc, k=k)[0])
+        ref.append(prof(199.0, Pc=Pc, k=k)[0])
+    srt = sorted(mine)
+    win = sum(1 for a, b in zip(mine, ref) if a &gt; b) / N
+    rows.append(&quot;P=%.1f mean=%9.1f p10=%9.1f p90=%9.1f win=%.1f%%&quot;
+                % (P, sum(mine) / N, srt[int(0.1 * N)], srt[int(0.9 * N)], win * 100))
+print(&quot;\n&quot;.join(rows))
+print(&quot;baseline at 199 on the same states: mean=%.1f&quot; % (sum(ref) / N))</code></pre>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

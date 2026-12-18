@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Follow a Rival Price Cut All the Way: The Optimal Follow Price Is 183.39 Yuan, and Matching 179 Yuan Gives Up 444.6 Yuan a Month</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>A rival cuts from 199 to 179 yuan. Follow all the way or only halfway? With a 122.025 yuan variable cost, a 0.40 at-parity share and a 1.8 share elasticity, the price-follow gate lands at 183.39 yuan: 36,594.6 yuan of monthly contribution, 444.6 more than matching 179 and 5,620 more than not following, while overshooting to 169 adds only 843.5. Includes three floors, the spiral fixed point, a stock veto line and a script.</description>
+    </item>
     <item>
       <title>Do Not Size a Support Rota by Calls per Seat: 16 Seats Is the Gate, and 12 Seats Burns 154,249 Yuan a Year</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html</link>

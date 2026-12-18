@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-18-price-follow-gate-optimal-follow-price",
+    en: { title: "Do Not Follow a Rival Price Cut All the Way: The Optimal Follow Price Is 183.39 Yuan, and Matching 179 Yuan Gives Up 444.6 Yuan a Month", summary: "A rival cuts from 199 to 179 yuan. Follow all the way or only halfway? With a 122.025 yuan variable cost, a 0.40 at-parity share and a 1.8 share elasticity, the price-follow gate lands at 183.39 yuan: 36,594.6 yuan of monthly contribution, 444.6 more than matching 179 and 5,620 more than not following, while overshooting to 169 adds only 843.5. Includes three floors, the spiral fixed point, a stock veto line and a script.", tag: "Business Operations" },
+    title: "竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元",
+    date: "2026-12-18",
+    tag: "商业操盘",
+    summary: "竞品从 199 元压到 179 元，跟到底还是只跟一半？按 122.025 元变动成本、0.40 同价份额与 1.8 的份额弹性推跟价闸门：最优跟价点 183.39 元，月贡献 36594.6 元，比跟到 179 元多 444.6 元，比不跟价多 5620 元。附三条红线、螺旋固定点与复现脚本。"
+  },
+  {
     file: "2026-12-16-cs-seat-erlang-c-abandon-gate",
     en: { title: "Do Not Size a Support Rota by Calls per Seat: 16 Seats Is the Gate, and 12 Seats Burns 154,249 Yuan a Year", summary: "Rota sizing is not 540 calls divided by 45 calls a seat. With a three-hour peak of 540 calls at 240 seconds each the Erlang load is 12: twelve seats abandon 74.8 calls (13.8%), answer 70.0% within 20 seconds and cost 2,176.7 yuan a shift, while sixteen abandon 15.9 (3.0%), answer 93.0% and cost 1,754.1. The marginal gate is 96 divided by 13.71, or 7.00 abandoned calls per added seat; moving from 16 to 17 removes only 6.6, so the rota stops at 16 and the two paths differ by 154,249 yuan a year. Fourteen seats clears 80/20 at 84.3% yet costs 96.2 yuan more than sixteen. Handling time from 240 to 330 seconds pushes the optimum from 16 to 21; a wage from 32 to 48 yuan pulls it from 16 to 15. Eleven-step scan, four sensitivity runs and a zero-dependency script included." },
     title: "客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元",

@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>竞品从 199 元压到 179 元，跟到底还是只跟一半？按 122.025 元变动成本、0.40 同价份额与 1.8 的份额弹性推跟价闸门：最优跟价点 183.39 元，月贡献 36594.6 元，比跟到 179 元多 444.6 元，比不跟价多 5620 元。附三条红线、螺旋固定点与复现脚本。</description>
+    </item>
     <item>
       <title>客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html</link>
