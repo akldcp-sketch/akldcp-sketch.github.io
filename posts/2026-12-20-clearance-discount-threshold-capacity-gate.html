@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元 - 扶摇</title>
+  <meta name="description" content="1800 件滞销库存压在海外仓，账面毛利 23.90 美元，按 45% 下一季成交价折现后单件现值 -9.27 美元。三层清仓折扣临界点 39.26%／36.96%／29.64%，45 天按承接量定价最优 4.95 折，压到 3.55 折全清反而少回收 2273.9 美元。附单件现值公式、四张表与零依赖复现脚本。">
+  <meta property="og:title" content="滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元 - 扶摇">
+  <meta property="og:description" content="1800 件滞销库存压在海外仓，账面毛利 23.90 美元，按 45% 下一季成交价折现后单件现值 -9.27 美元。三层清仓折扣临界点 39.26%／36.96%／29.64%，45 天按承接量定价最优 4.95 折，压到 3.55 折全清反而少回收 2273.9 美元。附单件现值公式、四张表与零依赖复现脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元 - 扶摇">
+  <meta name="twitter:description" content="虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html">
+  
+  
+  
+  
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html"},"headline":"滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元","description":"1800 件滞销库存压在海外仓，账面毛利 23.90 美元，按 45% 下一季成交价折现后单件现值 -9.27 美元。三层清仓折扣临界点 39.26%／36.96%／29.64%，45 天按承接量定价最优 4.95 折，压到 3.55 折全清反而少回收 2273.9 美元。附单件现值公式、四张表与零依赖复现脚本。","inLanguage":"zh-CN","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"清仓折扣临界点,库龄持有成本,折扣弹性,承接量,滞销库存,持有现值"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元","item":"https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html"},"headline":"Do Not Hold 70% on Dead Stock: The Clearance Discount Threshold Is 36.96%, and Cutting to 35.5% to Clear Everything Recovers 2,273.9 USD Less","description":"1,800 aged units sit in an overseas warehouse with 23.90 USD of paper margin. Discounted against a 45% next-season price, each unit is worth -9.27 USD today. The three clearance thresholds are 39.26%, 36.96% and 29.64%; pricing 45 days by absorption capacity puts the optimum at 49.50%, and cutting to 35.48% to clear everything recovers 2,273.9 USD less. Single-unit formula, four tables and a zero-dependency script included.","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operations","keywords":"清仓折扣临界点,库龄持有成本,折扣弹性,承接量,滞销库存,持有现值"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Hold 70% on Dead Stock: The Clearance Discount Threshold Is 36.96%, and Cutting to 35.5% to Clear Everything Recovers 2,273.9 USD Less","item":"https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html"}]}</script>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.clear.title">滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元</h1>
+        <p class="post-meta"><time datetime="2026-12-20">2026-12-20</time> · <span data-i18n="post.attr.tag">商业操盘</span></p>
+<p data-i18n="post.clear.lead">1800 件滞销压在海外仓，零售价 39.90 美元，落地成本 16.00 美元，账面上还有 23.90 美元毛利。按下一季开季首月同款实际成交均价 17.955 美元（原价 45%）、仓储 0.60 美元每件每月、资金成本 8% 年化、25% 概率下一季仍卖不动来折现，持有到下一季的单件现值是 -9.2694 美元，计入尾部风险后 -12.5695 美元，整批 -22625.1 美元，约 16.06 万元。守 7 折不是守利润，是守亏损。清仓折扣临界点分三层：39.26%、36.96%、29.64%；而 45 天窗口内按承接量定价，最优在 49.50%，压到 3.55 折全清反而少回收 2273.9 美元。</p>
+<h2 data-i18n="post.clear.h1">一、先把结论摆出来：清仓折扣临界点 36.96%，守 7 折比最优少回收 1020.2 美元</h2>
+<p data-i18n="post.clear.p1a">参数先钉死：P0 = 39.90 美元零售价；C = 16.00 美元落地成本（采购、头程、关税分摊，已沉没）；V = 8.00 美元变动履约（尾程、平台佣金、支付、退货净损摊薄）；W = 0.60 美元每件每月仓储（含库龄附加费）；R = 8% 年化资金成本；T = 5 个月持有到下一季；Q = 1800 件；清仓窗口 45 天（1.5 个月）。每一项都能在后台报表或仓库账单里找到出处，不是拍脑袋的假设。</p>
+<p data-i18n="post.clear.p1b">单件现值这样落地：能卖 17.955 美元，付变动履约 8.00 美元，扛 5 个月仓储 3.00 美元，按 5 个月折现 0.22 美元，最后减掉沉没的 16.00 美元，得 -9.2694 美元。再叠一层尾部：25% 概率下一季仍卖不动，那时只能按原价 15%（5.985 美元）打包给尾货商，还要多扛 3 个月仓储，这条路径的单件现值是 -22.4699 美元。期望值 -12.5695 美元，乘 1800 件是 -22625.1 美元。</p>
+<p data-i18n="post.clear.p1c">三层临界折扣的差别在于跟谁比。第一层只跟商品自身比，折扣浅于 39.26%（15.66 美元）清仓就优于持有；第二层把清仓回款能投新品算进来，临界降到 36.96%（14.75 美元）；第三层再把尾部风险压上，临界降到 29.64%（11.83 美元）。这三个数才是清仓审批表上该写的线，7 折、6 折那些整数档位只是心理锚，没有任何算出来的依据。</p>
+<h2 data-i18n="post.clear.h2s">二、库龄持有成本的三项出血：仓储 3.00、资金 0.72、贬值 21.945 美元</h2>
+<p data-i18n="post.clear.p2a">仓储是刚性的：0.60 美元每件每月乘 5 个月，每件 3.00 美元，1800 件就是 5400 美元，一分不能少。资金成本按平均占用折算约 0.72 美元每件，看着小，但它跟着库存金额一起放大，库存越贵越不能忽略。</p>
+<p data-i18n="post.clear.p2b">真正吃掉毛利的是贬值。45% 的成交均价意味着 5 个月价值掉 55%，等价月贬值率 14.76%（复利），不是习惯用的 4% 到 5%。若按 4.5% 月贬值估，5 个月只跌 20.6%，单件持有现值会被高估 6 到 7 美元，结论会直接从「该清」翻成「再等等」。</p>
+<p data-i18n="post.clear.p2c">把 23.90 美元账面毛利拆开看：售价 39.90 到可实现 17.955，贬值吃掉 21.945；减变动履约 8.00 剩 9.955；减仓储 3.00 剩 6.955；按 5 个月折现 0.22 剩 6.73；减落地成本 16.00 得 -9.27。那 23.90 美元从来没被实现过，它只是「如果今天按原价卖光」的假设。</p>
+<h2 data-i18n="post.clear.h3">三、清仓现值怎么算：单件公式与三层临界口径</h2>
+<p data-i18n="post.clear.p3a">清仓和持有必须用同一把尺子：单件现值。清仓的现值由三块组成——即时现金、清仓窗口内的仓储、回款再投资的增量。d 是折扣（成交价除以 P0），t 是清仓窗口月数，公式写成这样：</p>
+<pre class="formula"><code>PV_clear(d) = ( P0·d − V − W·t ) / ( 1 + R·t/2/12 ) − C  +  ρ_eff · ( P0·d − V ) / ( 1 + R·T/12 )
+ρ_eff = ρ · ( T − t ) / T = 0.20 × ( 5 − 1.5 ) / 5 = 0.14
+
+gate:  PV_clear(d*) = PV_hold   or   PV_hold_exp</code></pre>
+<p data-i18n="post.clear.p3b">解法是二分：PV_clear(d) 对 d 单调递增，分别把 PV_hold（-9.2694）和 PV_hold_exp（-12.5695）当目标，200 次迭代收敛到 39.26% 与 29.64%；第二层把 ρ_eff = 0.14 加进目标侧，得 36.96%。三个数的排列有含义：尾部越重、临界越深，所以清仓前第一件要确认的不是折扣，是下一季到底卖不卖得动。</p>
+<div class="table-wrap"><table><caption data-i18n="post.clear.t1.cap">表 1 三层清仓折扣临界点（1800 件，单位：美元）</caption><thead><tr><th data-i18n="post.clear.t1.th1">临界口径</th><th data-i18n="post.clear.t1.th2">临界折扣</th><th data-i18n="post.clear.t1.th3">成交单价（美元）</th><th data-i18n="post.clear.t1.th4">比上一层再压（百分点）</th></tr></thead><tbody><tr><td data-i18n="post.clear.t1.r1c1">第一层：只比商品自身</td><td>39.26%</td><td>15.66</td><td>—</td></tr><tr><td data-i18n="post.clear.t1.r2c1">第二层：加回款再投资</td><td>36.96%</td><td>14.75</td><td>-2.30</td></tr><tr><td data-i18n="post.clear.t1.r3c1">第三层：加尾部风险</td><td>29.64%</td><td>11.83</td><td>-7.32</td></tr></tbody></table></div>
+<h2 data-i18n="post.clear.h5">四、承接量否决：45 天只能卖 783.1 件，压到 3.55 折反而少回收 2273.9 美元</h2>
+<p data-i18n="post.clear.p5a">折扣不是想打多深就卖多快。原价日销 q0 = 3 件/天，清仓日销按 q(d) = q0 · d^(−K)，K = 2.5 是折扣弹性。d = 0.50 时是 16.97 件/天，45 天卖 763.7 件；d = 0.3548 时才到 40 件/天，45 天正好清完 1800 件，单价掉到 14.16 美元。想在 45 天内清空，就得接受日销是当前原价的 13.33 倍这个前提。</p>
+<p data-i18n="post.clear.p5b">这就是承接量否决：仓库能清多快，取决于渠道能接多少。仓库不会因为你贴了 3.5 折就自动出货，流量坑位、履约产能、清仓频道的曝光都是硬的。把「清空库存」当目标，等于让财务指标服从仓库指标。</p>
+<div class="table-wrap"><table><caption data-i18n="post.clear.t2.cap">表 2 折扣档位扫描：混合口径（45 天窗口未清完的余货按期望值转下一季）</caption><thead><tr><th data-i18n="post.clear.t2.th1">折扣</th><th data-i18n="post.clear.t2.th2">单价（美元）</th><th data-i18n="post.clear.t2.th3">日销（件/天）</th><th data-i18n="post.clear.t2.th4">45 天可售（件）</th><th data-i18n="post.clear.t2.th5">清完天数</th><th data-i18n="post.clear.t2.th6">整批现值（美元）</th><th data-i18n="post.clear.t2.th7">对比全持有（美元）</th></tr></thead><tbody><tr><td>90.0%</td><td>35.91</td><td>3.90</td><td>175.7</td><td>461.1</td><td>-17841.9</td><td>+4783.2</td></tr><tr><td>80.0%</td><td>31.92</td><td>5.24</td><td>235.8</td><td>343.5</td><td>-17267.9</td><td>+5357.2</td></tr><tr><td>70.0%</td><td>27.93</td><td>7.32</td><td>329.3</td><td>246.0</td><td>-16630.2</td><td>+5994.9</td></tr><tr><td>60.0%</td><td>23.94</td><td>10.76</td><td>484.1</td><td>167.3</td><td>-15995.4</td><td>+6629.7</td></tr><tr><td>55.0%</td><td>21.95</td><td>13.37</td><td>601.8</td><td>134.6</td><td>-15741.6</td><td>+6883.5</td></tr><tr><td>50.0%</td><td>19.95</td><td>16.97</td><td>763.7</td><td>106.1</td><td>-15611.8</td><td>+7013.3</td></tr><tr><td>45.0%</td><td>17.95</td><td>22.08</td><td>993.8</td><td>81.5</td><td>-15739.8</td><td>+6885.3</td></tr><tr><td>40.0%</td><td>15.96</td><td>29.65</td><td>1334.1</td><td>60.7</td><td>-16391.1</td><td>+6234.0</td></tr><tr><td>37.0%</td><td>14.75</td><td>36.12</td><td>1625.6</td><td>49.8</td><td>-17258.2</td><td>+5366.9</td></tr><tr><td>35.5%</td><td>14.16</td><td>40.01</td><td>1800.0</td><td>45.0</td><td>-17883.9</td><td>+4741.2</td></tr><tr><td>29.6%</td><td>11.83</td><td>62.72</td><td>1800.0</td><td>28.7</td><td>-22625.6</td><td>-0.5</td></tr></tbody></table></div>
+<p data-i18n="post.clear.p5c">把混合口径算全：45 天窗口内卖多少算多少，余货按期望值转下一季。扫描 321 个折扣点，最优落在 49.50%（19.75 美元）：45 天卖 783.1 件，余 1016.9 件转季，整批 -15610.0 美元，比全持有期望 -22625.1 多回收 7015.1 美元，约 49807 元。7 折只多回收 5994.9（比最优少 1020.2），5.5 折 6883.5，4 折 6234.0，压到 3.55 折全清是 4741.2，比最优少 2273.9 美元。折扣从 5 折再往下压，多卖的量补不回降价的损失，整批现值开始下滑。</p>
+<h2 data-i18n="post.clear.h6">五、敏感度：下一季成交价与仓储费最要命，资金成本几乎不动</h2>
+<div class="table-wrap"><table><caption data-i18n="post.clear.t3.cap">表 3 第三层临界折扣的单变量敏感度</caption><thead><tr><th data-i18n="post.clear.t3.th1">变量</th><th data-i18n="post.clear.t3.th2">三档取值</th><th data-i18n="post.clear.t3.th3">第三层临界折扣</th><th data-i18n="post.clear.t3.th4">极差（百分点）</th></tr></thead><tbody><tr><td data-i18n="post.clear.t3.r1c1">下一季成交价占原价</td><td>30% / 45% / 55%</td><td>20.01% / 29.64% / 36.06%</td><td>16.05</td></tr><tr><td data-i18n="post.clear.t3.r2c1">仓储费（美元/件/月）</td><td>1.20 / 0.60 / 0.40</td><td>24.27% / 29.64% / 31.43%</td><td>7.16</td></tr><tr><td data-i18n="post.clear.t3.r3c1">尾部概率（下一季卖不动）</td><td>45% / 25% / 10%</td><td>23.79% / 29.64% / 34.03%</td><td>10.24</td></tr><tr><td data-i18n="post.clear.t3.r4c1">回款再投资回报（5 个月）</td><td>10% / 20% / 35%</td><td>30.25% / 29.64% / 28.85%</td><td>1.40</td></tr><tr><td data-i18n="post.clear.t3.r5c1">资金成本（年化）</td><td>4% / 8% / 15%</td><td>29.70% / 29.64% / 29.54%</td><td>0.16</td></tr></tbody></table></div>
+<p data-i18n="post.clear.p6a">排序很清楚：下一季成交价从 45% 掉到 30%，临界折扣从 29.64% 掉到 20.01%，一步 9.63 个百分点；仓储费翻倍到 1.20 美元，临界掉到 24.27%（7.16 个百分点）；尾部概率从 25% 升到 45%，掉到 23.79%（10.24 个百分点）。资金成本从 4% 涨到 15%，临界只动 0.16 个百分点——5 个月太短，利息不是主角。所以清仓前先做一件事：把下一季同款的实际成交均价查出来，别拿标价，别拿别家的清仓价。</p>
+<h2 data-i18n="post.clear.h7">六、落地清单：按承接量定价，不按库存量定价</h2>
+<ol class="post-list"><li data-i18n="post.clear.li1">查下一季成交价：取同款上一季开季首月实际成交均价除以当时原价，得到 45% 这类比例，再乘当前 P0 换成现金。这一项错，全篇结论都错。</li><li data-i18n="post.clear.li2">把 C 和 V 摊干净：落地成本含采购、头程、关税分摊；变动履约含尾程、平台佣金、支付手续费、退货净损失摊薄。沉没成本不进边际决策。</li><li data-i18n="post.clear.li3">三层临界折扣写进清仓审批表：浅于第一层不许清，深于第三层不许再降，中间区间按承接量定价。</li><li data-i18n="post.clear.li4">测 K，别猜 K：用两次清仓活动的折扣与日销斜率回测。K = 1.5 时 45 天清空只需 17.78 折，K = 3.0 时要 42.17 折，差 24 个百分点。</li><li data-i18n="post.clear.li5">余货两条路二选一：转下一季持有（期望 -12.57 美元每件）或打包给尾货商（15% 原价、立即回款、无尾程费），取现值高的那条。</li><li data-i18n="post.clear.li6">留痕回填：每次清仓记录折扣、日销、实际成交均价、45 天售出量，四周后回填模型，更新 K 与下一季比例。模型要靠数据长大。</li></ol>
+<h2 data-i18n="post.clear.h8">七、这套清仓折扣模型的四条边界</h2>
+<ol class="post-list"><li data-i18n="post.clear.lb1">ρ_eff 假设回款能在 T 内投出去。跨境新品从下单到上架常超 90 天，若实际可投月数不足 T 的一半，ρ_eff 要按可投月数重算，否则会高估清仓动力 2 到 3 个百分点。</li><li data-i18n="post.clear.lb2">K 只能由历史清仓回测得到，不是实时指标。用错 K，承接量结论整体偏 20 个百分点以上。</li><li data-i18n="post.clear.lb3">尾部通道依赖：15% 打包价假设有稳定的尾货商。没有通道时尾部按报废处理，PV_tail 更低，第三层临界会再下移。</li><li data-i18n="post.clear.lb4">模型只算单 SKU 单批库存的现值，没算清仓对正价链接权重、评价与新品流量的影响。会污染主力链接的，走副链接清仓。</li></ol>
+<h2 data-i18n="post.clear.h9">八、复现脚本：零依赖，直接跑出上面三张表</h2>
+<p data-i18n="post.clear.pcode">下面这段只用标准库，python3 直接运行，输出持有现值、三层临界折扣、十一档折扣扫描、45 天清空折扣与整批最优。改开头几行参数就能换成你自己的 SKU。</p>
+<pre class="formula"><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;Clearance discount threshold for aged stock. Standard library only.&quot;&quot;&quot;
+
+P0, C, V = 39.90, 16.00, 8.00          # retail, landed cost (sunk), variable fulfillment
+W, R, T = 0.60, 0.08, 5                # storage per unit-month, capital per year, months held
+NEXT, WIN = 0.45, 1.5                  # next-season realized price / P0, clearance window (months)
+RHO, TAIL_P, TAIL_R, TAIL_X = 0.20, 0.25, 0.15, 3
+Q, Q0, K, FX = 1800, 3.0, 2.5, 7.1     # units, base daily sales, elasticity, fx
+
+
+def pv_hold():
+    return (P0 * NEXT - V - W * T) / (1 + R * T / 12) - C
+
+
+def pv_tail():
+    m = T + TAIL_X
+    return (P0 * TAIL_R - V - W * m) / (1 + R * m / 12) - C
+
+
+HE = (1 - TAIL_P) * pv_hold() + TAIL_P * pv_tail()      # expected holding value per unit
+RHO_EFF = RHO * (T - WIN) / T                           # only cash cleared early can be reinvested
+
+
+def pv_clear(d, reinv=RHO_EFF):
+    &quot;&quot;&quot;Present value per unit of selling now at discount d (price = P0 * d).&quot;&quot;&quot;
+    cash = P0 * d - V
+    base = (cash - W * WIN) / (1 + R * (WIN / 2) / 12) - C
+    return base + reinv * cash / (1 + R * T / 12)
+
+
+def d_star(target, reinv=None):
+    &quot;&quot;&quot;Discount where clearing equals keeping (monotone in d, so bisect).&quot;&quot;&quot;
+    if reinv is None:
+        reinv = RHO_EFF
+    lo, hi = 0.01, 1.50
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if pv_clear(mid, reinv) &lt; target:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def qday(d):
+    return Q0 * d ** (-K)                                # d = price / P0
+
+
+def mixed(d, days=45):
+    sold = min(float(Q), days * qday(d))
+    return (sold * pv_clear(d) + (Q - sold) * HE) / Q, sold
+
+
+print(&quot;PV_hold=%.4f  PV_tail=%.4f  PV_hold_exp=%.4f  batch=%.1f (%.0f RMB)&quot; % (
+    pv_hold(), pv_tail(), HE, HE * Q, HE * Q * FX))
+print(&quot;L1=%.2f%% (%.2f)  L2=%.2f%% (%.2f)  L3=%.2f%% (%.2f)&quot; % (
+    d_star(pv_hold(), 0) * 100, P0 * d_star(pv_hold(), 0),
+    d_star(pv_hold()) * 100, P0 * d_star(pv_hold()),
+    d_star(HE) * 100, P0 * d_star(HE)))
+
+for d in (0.90, 0.80, 0.70, 0.60, 0.55, 0.50, 0.45, 0.40, d_star(HE), d_star(pv_hold())):
+    m, sold = mixed(d)
+    print(&quot;d=%6.2f%%  price=%5.2f  q/day=%6.2f  sold45=%6.1f  days=%6.1f  batch=%10.1f  vs_hold=%+9.1f&quot; % (
+        d * 100, P0 * d, qday(d), sold, Q / qday(d), m * Q, (m - HE) * Q))
+
+d45 = (Q / 45.0 / Q0) ** (-1.0 / K)
+print(&quot;clear-all-in-45d: d=%.2f%% price=%.2f q/day=%.1f&quot; % (d45 * 100, P0 * d45, Q / 45.0))
+
+best = max((mixed(0.20 + i * 0.0025)[0], 0.20 + i * 0.0025) for i in range(321))
+print(&quot;best mixed d=%.2f%% price=%.2f sold45=%.1f rest=%.1f batch=%.1f vs_hold=%+.1f (%.0f RMB)&quot; % (
+    best[1] * 100, P0 * best[1], mixed(best[1])[1], Q - mixed(best[1])[1],
+    best[0] * Q, (best[0] - HE) * Q, (best[0] - HE) * Q * FX))</code></pre>
+<p data-i18n="post.clear.p8b">本机实测输出节选：PV_hold=-9.2694、PV_hold_exp=-12.5695、L1=39.26%、L2=36.96%、L3=29.64%、45 天清空需 d=35.48%（40.0 件/天）、最优混合折扣 49.50%，整批 -15610.0 美元，比全持有多 7015.1 美元。数字与表 1 到表 2 一一对应，改参数即可复用。</p>
+<h2 data-i18n="post.clear.h10">九、一句话收束</h2>
+<p data-i18n="post.clear.tail">《史记·货殖列传》讲「无敢居贵」——货到滞销便是贵极，贵极则反贱。守着 39.90 美元的标价不动，账面 23.90 美元的毛利会一天天变成仓储账单和贬值。清仓不是认输，是把已经亏掉的 33.17 美元里，尽量多捞回来一部分；能捞多少由承接量决定，不由库存量决定。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

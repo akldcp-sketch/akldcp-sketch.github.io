@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Hold 70% on Dead Stock: The Clearance Discount Threshold Is 36.96%, and Cutting to 35.5% to Clear Everything Recovers 2,273.9 USD Less</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operations</category>
+      <description>1,800 aged units sit in an overseas warehouse with 23.90 USD of paper margin. Discounted against a 45% next-season price, each unit is worth -9.27 USD today. The three clearance thresholds are 39.26%, 36.96% and 29.64%; pricing 45 days by absorption capacity puts the optimum at 49.50%, and cutting to 35.48% to clear everything recovers 2,273.9 USD less. Single-unit formula, four tables and a zero-dependency script included.</description>
+    </item>
     <item>
       <title>Do Not Follow a Rival Price Cut All the Way: The Optimal Follow Price Is 183.39 Yuan, and Matching 179 Yuan Gives Up 444.6 Yuan a Month</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html</link>

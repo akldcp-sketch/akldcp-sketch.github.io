@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
   {
+    file: "2026-12-20-clearance-discount-threshold-capacity-gate",
+    en: { title: "Do Not Hold 70% on Dead Stock: The Clearance Discount Threshold Is 36.96%, and Cutting to 35.5% to Clear Everything Recovers 2,273.9 USD Less", summary: "1,800 aged units sit in an overseas warehouse with 23.90 USD of paper margin. Discounted against a 45% next-season price, each unit is worth -9.27 USD today. The three clearance thresholds are 39.26%, 36.96% and 29.64%; pricing 45 days by absorption capacity puts the optimum at 49.50%, and cutting to 35.48% to clear everything recovers 2,273.9 USD less. Single-unit formula, four tables and a zero-dependency script included." },
+    title: "滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元",
+    date: "2026-12-20",
+    tag: "商业操盘",
+    summary: "1800 件滞销压在海外仓，账面毛利 23.90 美元。按下一季 45% 成交价、每件每月 0.60 美元仓储、8% 年化资金成本与 25% 尾部概率折现，持有单件现值 -9.2694 美元，含尾部 -12.5695 美元，整批 -22625.1 美元。三层清仓折扣临界点 39.26%／36.96%／29.64%；45 天窗口按折扣弹性 K=2.5 的承接量定价，最优 49.50%，压到 3.55 折全清反而少回收 2273.9 美元。附四张表与零依赖脚本。"
+  },
+  {
     file: "2026-12-18-price-follow-gate-optimal-follow-price",
     en: { title: "Do Not Follow a Rival Price Cut All the Way: The Optimal Follow Price Is 183.39 Yuan, and Matching 179 Yuan Gives Up 444.6 Yuan a Month", summary: "A rival cuts from 199 to 179 yuan. Follow all the way or only halfway? With a 122.025 yuan variable cost, a 0.40 at-parity share and a 1.8 share elasticity, the price-follow gate lands at 183.39 yuan: 36,594.6 yuan of monthly contribution, 444.6 more than matching 179 and 5,620 more than not following, while overshooting to 169 adds only 843.5. Includes three floors, the spiral fixed point, a stock veto line and a script.", tag: "Business Operations" },
     title: "竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元",

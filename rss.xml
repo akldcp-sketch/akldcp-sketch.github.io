@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>1800 件滞销库存压在海外仓，账面毛利 23.90 美元，按 45% 下一季成交价折现后单件现值 -9.27 美元。三层清仓折扣临界点 39.26%／36.96%／29.64%，45 天按承接量定价最优 4.95 折，压到 3.55 折全清反而少回收 2273.9 美元。附单件现值公式、四张表与零依赖复现脚本。</description>
+    </item>
     <item>
       <title>竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html</link>
