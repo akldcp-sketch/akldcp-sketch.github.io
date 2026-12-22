@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
-  {
+    {
+    file: "2026-12-22-rag-chunk-length-recall-cost-gate",
+    en: { title: "Stop Guessing RAG Chunk Size: 300 Characters Wins Under Two Gates, and a 0.85 Recall Bar Hits a Wall", summary: "Chunk size is not a matter of feel. Fifty-two articles from this site split into 354 H2 queries, scored with single-pass BM25 across 15 sizes: 60-character chunks reach only 67.23% recall, while 2,500-character chunks carry 51.24% cross-section pollution. With two gates, recall at or above 0.80 and pollution at or below 30%, the optimum is 300 characters at 1,851.4 characters per hit; raise the bar to 0.85 and no size clears both gates. Five tables and a zero-dependency script." },
+    title: "RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙",
+    date: "2026-12-22",
+    tag: "AI 技能包",
+    summary: "分块长度别凭手感。本站 52 篇文章切成 354 个 H2 查询，BM25 单路召回扫 15 档：60 字块召回率 67.23% 但块数 3631，300 字块 81.02%、每次命中成本 1851.4 字符，2500 字块召回 87.35% 而跨节污染率 51.24%。加召回 0.80 与污染 30% 双门限后最优 300 字；召回抬到 0.85，1500 字以上才过召回线但污染超 40%，交集为空，该换机制而不是继续调块长。三档边际换手率 101.9→729.0→3983.7 字符每召回百分点，重叠滑窗 16 组里 8 组召回反降。附五张表与零依赖脚本。"
+  },
+{
     file: "2026-12-20-clearance-discount-threshold-capacity-gate",
     en: { title: "Do Not Hold 70% on Dead Stock: The Clearance Discount Threshold Is 36.96%, and Cutting to 35.5% to Clear Everything Recovers 2,273.9 USD Less", summary: "1,800 aged units sit in an overseas warehouse with 23.90 USD of paper margin. Discounted against a 45% next-season price, each unit is worth -9.27 USD today. The three clearance thresholds are 39.26%, 36.96% and 29.64%; pricing 45 days by absorption capacity puts the optimum at 49.50%, and cutting to 35.48% to clear everything recovers 2,273.9 USD less. Single-unit formula, four tables and a zero-dependency script included." },
     title: "滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元",

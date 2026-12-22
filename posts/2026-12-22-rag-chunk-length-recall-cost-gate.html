@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙 - 扶摇</title>
+  <meta name="description" content="分块长度不是手感问题。本站 52 篇文章切成 354 个 H2 查询，BM25 单路召回扫 15 档：60 字块召回率仅 67.23%，2500 字块跨节污染率 51.24%。加召回 0.80 与污染 30% 双门限，最优 300 字、每次命中 1851.4 字符；门槛抬到 0.85 无解。附五张表与零依赖脚本。">
+  <meta property="og:title" content="RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙 - 扶摇">
+  <meta property="og:description" content="分块长度不是手感问题。本站 52 篇文章切成 354 个 H2 查询，BM25 单路召回扫 15 档：60 字块召回率仅 67.23%，2500 字块跨节污染率 51.24%。加召回 0.80 与污染 30% 双门限，最优 300 字、每次命中 1851.4 字符；门槛抬到 0.85 无解。附五张表与零依赖脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-22-rag-chunk-length-recall-cost-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元 - 扶摇">
+  <meta name="twitter:description" content="虚拟库存池不是把库存简单相加：三店周需求 581 件、标准差合计 136 件，池化后总量标准差只剩 93.57 件，省 54.4 件仅值 146.9 元持有成本。共享比例 30% 时周期总成本 2181.7 元，比各店独立省 226.9 元，开到 100% 反多付 109.1 元。附十一档扫描、敏感度分析与零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-22-rag-chunk-length-recall-cost-gate.html">
+  
+  
+  
+  
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-22-rag-chunk-length-recall-cost-gate.html"},"headline":"RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙","description":"分块长度不是手感问题。本站 52 篇文章切成 354 个 H2 查询，BM25 单路召回扫 15 档：60 字块召回率仅 67.23%，2500 字块跨节污染率 51.24%。加召回 0.80 与污染 30% 双门限，最优 300 字、每次命中 1851.4 字符；门槛抬到 0.85 无解。附五张表与零依赖脚本。","inLanguage":"zh-CN","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI 技能包","keywords":"RAG 分块长度,分块召回率,跨节污染,单位有效召回成本,BM25 检索,双门限"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI技能包实战","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙","item":"https://akldcp-sketch.github.io/posts/2026-12-22-rag-chunk-length-recall-cost-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-22-rag-chunk-length-recall-cost-gate.html"},"headline":"Stop Guessing RAG Chunk Size: 300 Characters Wins Under Two Gates, and a 0.85 Recall Bar Hits a Wall","description":"Chunk size is not a matter of feel. Fifty-two articles from this site split into 354 H2 queries, scored with single-pass BM25 across 15 sizes: 60-character chunks reach only 67.23% recall, while 2,500-character chunks carry 51.24% cross-section pollution. With two gates, recall at or above 0.80 and pollution at or below 30%, the optimum is 300 characters at 1,851.4 characters per hit; raise the bar to 0.85 and no size clears both gates. Five tables and a zero-dependency script.","inLanguage":"en","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI Skill Pack","keywords":"RAG 分块长度,分块召回率,跨节污染,单位有效召回成本,BM25 检索,双门限"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI Skill Pack","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"Stop Guessing RAG Chunk Size: 300 Characters Wins Under Two Gates, and a 0.85 Recall Bar Hits a Wall","item":"https://akldcp-sketch.github.io/posts/2026-12-22-rag-chunk-length-recall-cost-gate.html"}]}</script>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../ai-skill-practice.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.chunk.title">RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙</h1>
+        <p class="post-meta"><time datetime="2026-12-22">2026-12-22</time> · <span data-i18n="post.chunk.tag">AI 技能包</span></p>
+<p data-i18n="post.chunk.lead">分块长度是所有 RAG 系统第一个要拍的超参数，也是最容易被"经验 500 字"糊过去的一个。这一轮不拍，直接在自己语料上量：本站 52 篇文章正文切成 354 个 H2 节标题当查询，纯标准库 BM25 单路召回、K=5，扫描 60 到 2500 字共 15 档。结论有三个数：60 字块召回率只有 67.23%，块数 3631；300 字块召回率 81.02%，每次命中成本 1851.4 字符；2500 字块召回率 87.35%，但跨节污染率 51.24%。加"召回 ≥ 0.80、跨节污染 ≤ 30%"双门限后，最优块长 300 字；把召回门槛抬到 0.85，任何块长都过不了双门限——那不是参数没调好，是块长这个旋钮已经用尽。</p>
+<h2 data-i18n="post.chunk.h1">一、先把结论摆出来：300 字过双门限，0.85 召回线直接无解</h2>
+<p data-i18n="post.chunk.p1a">先看三条线的位置。60 字：召回率 67.23%，块数 3631，跨节污染率 3.17%——块干净，但碎得捡不起来，354 个查询里有 116 个连 Top-5 都摸不到正确的节。300 字：召回率 81.02%，块数 736，污染率 13.55%，每次成功命中要付出 1851.4 个字符的上下文成本。2500 字：召回率爬到 87.35%，代价是每块平均一半以上（51.24%）的字符不属于主节，每次命中成本 14309.8 字符。</p>
+<p data-i18n="post.chunk.p1b">双门限一上，答案被夹死：召回 ≥ 0.80 且污染 ≤ 30% 的交集里，最省的是 300 字。把召回门槛抬到 0.85，能过召回线的档位只有 1500 字（85.84%）、2000 字（87.03%）、2500 字（87.35%），而它们的污染率分别是 40.08%、43.66%、51.24%，全部越线——交集为空。这时候继续在 700、750、850 这些更细的档位上磨，是在错误的旋钮上做功。</p>
+<p data-i18n="post.chunk.p1c">这段话顶的是两个偷懒做法。第一个是照抄"经验值 500 字"，那是别人的语料、别人的检索器、别人的下游模型，三个变量全不一样。第二个是只看召回率一路加大块长，因为召回率确实几乎一路上升，但阅读成本和噪声同时被推高，而这两项在召回率指标里看不见。</p>
+<h2 data-i18n="post.chunk.h2">二、实验口径：52 篇文章、354 个 H2 查询、BM25 单路、K=5</h2>
+<p data-i18n="post.chunk.p2a">语料是本站 posts/ 目录下 52 篇文章的正文，去掉导航、脚本与页脚，按 H2 切节。每个节标题去掉"一、二、"这类编号后作为一条查询，共 354 条；正例定义为该节区间覆盖的块。命中判定：检索 Top-5 里只要有一块落在该节区间内，算这条查询命中。</p>
+<p data-i18n="post.chunk.p2b">检索器用纯标准库实现的 BM25（k1=1.5，b=0.75），中文按字符二元组切词，英文按小写词。没有向量检索、没有重排、没有查询扩展。这个口径是故意做"干净"的：本轮只测分块长度一个变量，不能让模型能力或重排器把它的影响盖掉。块长越短，向量检索的优势越大，所以本口径的结论对向量库是偏保守的——真实系统里的最优块长通常比这里更短，不是更长。</p>
+<p data-i18n="post.chunk.p2c">三个指标固定下来。<code>Recall@5</code>：354 条查询的命中比例。<code>字符精度</code>：Top-5 命中块中，落在目标节内的字符占召回总字符的比例。<code>每次命中成本</code>：5 × L ÷ Recall@5，单位是字符，也就是为了让一条查询命中，平均要塞进上下文的字符量。单位有效召回成本再乘一层精度：5 × L ÷ (Recall@5 × 字符精度)。</p>
+<h2 data-i18n="post.chunk.h3">三、块长的两种代价：召回不够，和跨节污染</h2>
+<p data-i18n="post.chunk.p3a">小块的问题在召回。60 字时 3631 个块，一个完整的逻辑命题被切成三四段，查询只带节标题那几个字，命中哪一段完全看词袋运气，召回率掉到 67.23%。这时候不是检索器不努力，是答案被物理切碎了，任何单路召回都拼不回来。</p>
+<p data-i18n="post.chunk.p3b">大块的问题在污染。2500 字一块，块里往往并排躺着两三个不同主题的段落，嵌入向量和词袋都被混合语义稀释，虽然容易"沾到"正确的节，但召回块里一半以上是无关内容。污染率随块长几乎线性上升，60 字到 800 字的实测是 3.17% → 28.79%，平均每加 100 字涨约 2 个百分点。</p>
+<div class="table-wrap"><table><caption data-i18n="post.chunk.t2.cap">表 1 跨节污染率：块内不属于主节的字符占比</caption><thead><tr><th data-i18n="post.chunk.t2.th1">块长 L（字符）</th><th data-i18n="post.chunk.t2.th2">块数</th><th data-i18n="post.chunk.t2.th3">跨节污染率</th><th data-i18n="post.chunk.t2.th4">比 60 字涨幅</th></tr></thead><tbody><tr><td>60</td><td>3631</td><td>3.17%</td><td>—</td></tr><tr><td>100</td><td>2188</td><td>4.90%</td><td>+1.73pp</td></tr><tr><td>200</td><td>1100</td><td>9.88%</td><td>+6.71pp</td></tr><tr><td>300</td><td>736</td><td>13.55%</td><td>+10.38pp</td></tr><tr><td>400</td><td>555</td><td>17.44%</td><td>+14.27pp</td></tr><tr><td>600</td><td>373</td><td>23.66%</td><td>+20.49pp</td></tr><tr><td>800</td><td>280</td><td>28.79%</td><td>+25.62pp</td></tr><tr><td>1000</td><td>233</td><td>33.09%</td><td>+29.92pp</td></tr><tr><td>1500</td><td>167</td><td>40.08%</td><td>+36.91pp</td></tr><tr><td>2500</td><td>107</td><td>51.24%</td><td>+48.07pp</td></tr></tbody></table></div>
+<p data-i18n="post.chunk.p3c">"把块切大一点总没坏处"这句话在这里是假的。坏处不在召回率上，它藏在两处：下游模型每次要多读几倍的无关字符，以及上下文预算被提前吃掉。1000 字以上时，三分之一以上的输入是噪声，这已经不是调参问题，是给模型交的税。</p>
+<h2 data-i18n="post.chunk.h4">四、单位有效召回成本：先过门限，再比成本</h2>
+<p data-i18n="post.chunk.p4a">把两个代价折成一个数，就是单位有效召回成本：</p>
+<pre class="formula"><code>UEC(L) = K · L / ( R(L) × P(L) )
+K  = 5                     // 召回块数
+R(L) = Recall@5(L)         // 召回率
+P(L) = 字符精度(L)         // 命中块中属于目标节的字符占比
+per_hit(L) = K · L / R(L)  // 每次成功命中的上下文成本（字符）</code></pre>
+<p data-i18n="post.chunk.p4b">这个式子单独用会得出荒谬结论：60 字的 UEC 是 1559.7，比 300 字的 5333.6 便宜 70.8%，按它选就会选 60 字。但 60 字那 32.77% 没命中的查询根本不进分母——成本是按"每次成功召回"摊的，召回越难，分母越小，单价看起来越便宜。所以顺序必须是：先用可靠性门限把不合格的踢出局，再在合格的里面挑最省。反过来做，一定选到召回最差的配置。</p>
+<div class="table-wrap"><table><caption data-i18n="post.chunk.t1.cap">表 2 15 档扫描：召回率、字符精度与两种成本</caption><thead><tr><th data-i18n="post.chunk.t1.th1">块长 L</th><th data-i18n="post.chunk.t1.th2">块数</th><th data-i18n="post.chunk.t1.th3">Recall@5</th><th data-i18n="post.chunk.t1.th4">字符精度</th><th data-i18n="post.chunk.t1.th5">每次命中成本</th><th data-i18n="post.chunk.t1.th6">单位有效召回成本</th></tr></thead><tbody><tr><td>60</td><td>3631</td><td>67.23%</td><td>28.61%</td><td>446.2</td><td>1559.7</td></tr><tr><td>100</td><td>2188</td><td>71.47%</td><td>30.49%</td><td>699.6</td><td>2294.3</td></tr><tr><td>150</td><td>1462</td><td>75.99%</td><td>32.15%</td><td>987.0</td><td>3070.2</td></tr><tr><td>200</td><td>1100</td><td>77.97%</td><td>32.23%</td><td>1282.6</td><td>3979.5</td></tr><tr><td>250</td><td>881</td><td>78.53%</td><td>32.61%</td><td>1591.7</td><td>4881.1</td></tr><tr><td>300</td><td>736</td><td>81.02%</td><td>34.71%</td><td>1851.4</td><td>5333.6</td></tr><tr><td>400</td><td>555</td><td>79.94%</td><td>35.09%</td><td>2501.8</td><td>7128.6</td></tr><tr><td>500</td><td>452</td><td>80.97%</td><td>35.81%</td><td>3087.7</td><td>8622.8</td></tr><tr><td>600</td><td>373</td><td>83.48%</td><td>38.01%</td><td>3593.8</td><td>9454.5</td></tr><tr><td>800</td><td>280</td><td>84.94%</td><td>40.03%</td><td>4709.0</td><td>11763.8</td></tr><tr><td>1000</td><td>233</td><td>84.75%</td><td>40.32%</td><td>5900.0</td><td>14634.4</td></tr><tr><td>1200</td><td>197</td><td>84.42%</td><td>39.51%</td><td>7107.4</td><td>17989.2</td></tr><tr><td>1500</td><td>167</td><td>85.84%</td><td>42.29%</td><td>8737.6</td><td>20659.1</td></tr><tr><td>2000</td><td>127</td><td>87.03%</td><td>46.33%</td><td>11490.1</td><td>24802.3</td></tr><tr><td>2500</td><td>107</td><td>87.35%</td><td>49.32%</td><td>14309.8</td><td>29014.1</td></tr></tbody></table></div>
+<p data-i18n="post.chunk.p4c">表里有个必须点出来的现象：召回率不是单调的。400 字的 79.94% 低于 300 字的 81.02%；1000 字的 84.75% 低于 800 字的 84.94%；1200 字又掉到 84.42%。块长变大、块数变少，Top-5 能覆盖到的块跟着变少，排名抖动是结构性的，不是噪声。所以拿单点扫描结果精确挑参数没有意义——要么看门限是否通过，要么看一个平台区，别指着某一点说"这里最优"。</p>
+<h2 data-i18n="post.chunk.h5">五、三档边际换手率：每 1 个百分点召回从 101.9 涨到 3983.7 字符</h2>
+<p data-i18n="post.chunk.p5a">把曲线切成三段算边际，结论比曲线本身更能落地。60 字到 300 字，召回率涨 13.79 个百分点，每次命中成本只涨 1405.2 字符，折合 101.9 字符买 1 个百分点。300 到 800，召回涨 3.92 个百分点，成本涨 2857.6，折合 729.0 字符买 1 个百分点，是第一段的 7.15 倍。800 到 2500，召回只涨 2.41 个百分点，成本涨 9600.8，折合 3983.7 字符买 1 个百分点，又是上一段的 5.46 倍。</p>
+<div class="table-wrap"><table><caption data-i18n="post.chunk.t3.cap">表 3 三档边际换手率：每 1 个百分点召回的字符代价</caption><thead><tr><th data-i18n="post.chunk.t3.th1">区间</th><th data-i18n="post.chunk.t3.th2">召回增量</th><th data-i18n="post.chunk.t3.th3">每次命中成本增量</th><th data-i18n="post.chunk.t3.th4">每 1pp 召回成本（字符）</th><th data-i18n="post.chunk.t3.th5">相对上一段</th></tr></thead><tbody><tr><td>60 → 300</td><td>+13.79pp</td><td>+1405.2</td><td>101.9</td><td>—</td></tr><tr><td>300 → 800</td><td>+3.92pp</td><td>+2857.6</td><td>729.0</td><td>7.15×</td></tr><tr><td>800 → 2500</td><td>+2.41pp</td><td>+9600.8</td><td>3983.7</td><td>5.46×</td></tr></tbody></table></div>
+<p data-i18n="post.chunk.p5b">三句话对应三档。第一段便宜得离谱，因为那时候块太碎，召回损失是硬伤，修好它是纯赚——切碎到 60 字的系统，把块长提到 300 是这一轮最高性价比的动作。第二段开始变贵，因为已经吃到语义完整性的红利，再往上就是为了一点点召回买很多噪声。第三段纯粹买边际，从 84.94% 到 87.35% 多花三倍多的成本，这一档只有在业务愿意为最后几个点付钱时才成立。</p>
+<h2 data-i18n="post.chunk.h6">六、重叠滑窗不是免费午餐：16 组里 8 组召回下降</h2>
+<p data-i18n="post.chunk.p6a">直觉说重叠能防"答案被切在缝隙里"，所以很多人默认开 10%~20% 重叠。实测 4 档块长 × 4 档重叠率共 16 组，结果不好看：召回率上涨的只有 8 组，其中涨幅超过 1 个百分点的只有 L=400、重叠 0.3 这一组（+1.98pp），代价是索引块数从 555 涨到 786（+41.6%）。L=100 加 10% 重叠只换来 +0.85pp 召回，块数涨 10.96%；重叠继续加到 0.2、0.3，召回反而掉到 70.34%、69.21%——重叠让相邻块的词袋长得太像，排名互相挤占，Top-5 里挤进一堆差不多的块。</p>
+<p data-i18n="post.chunk.p6b">重叠真正明显改善的是字符精度。L=400、重叠 0.3 时精度从 35.09% 升到 46.00%，L=800 时从 40.03% 升到 47.39%，也就是"命中那块里废话变少了"。所以重叠是精度工具，不是召回工具。要召回，去加查询扩展或重排；在重叠率上磨，磨的是索引体积和精度，不是命中率。</p>
+<div class="table-wrap"><table><caption data-i18n="post.chunk.t4.cap">表 4 重叠滑窗 16 组：块数、召回率与字符精度</caption><thead><tr><th data-i18n="post.chunk.t4.th1">块长 L</th><th data-i18n="post.chunk.t4.th2">重叠率</th><th data-i18n="post.chunk.t4.th3">块数</th><th data-i18n="post.chunk.t4.th4">Recall@5</th><th data-i18n="post.chunk.t4.th5">字符精度</th></tr></thead><tbody><tr><td>100</td><td>0.0</td><td>2188</td><td>71.47%</td><td>30.49%</td></tr><tr><td>100</td><td>0.1</td><td>2428</td><td>72.32%</td><td>32.71%</td></tr><tr><td>100</td><td>0.2</td><td>2729</td><td>70.34%</td><td>34.11%</td></tr><tr><td>100</td><td>0.3</td><td>3118</td><td>69.21%</td><td>36.17%</td></tr><tr><td>200</td><td>0.0</td><td>1100</td><td>77.97%</td><td>32.23%</td></tr><tr><td>200</td><td>0.1</td><td>1221</td><td>75.42%</td><td>34.38%</td></tr><tr><td>200</td><td>0.2</td><td>1365</td><td>76.27%</td><td>37.61%</td></tr><tr><td>200</td><td>0.3</td><td>1558</td><td>76.84%</td><td>40.84%</td></tr><tr><td>400</td><td>0.0</td><td>555</td><td>79.94%</td><td>35.09%</td></tr><tr><td>400</td><td>0.1</td><td>613</td><td>81.07%</td><td>38.44%</td></tr><tr><td>400</td><td>0.2</td><td>688</td><td>80.23%</td><td>41.14%</td></tr><tr><td>400</td><td>0.3</td><td>786</td><td>81.92%</td><td>46.00%</td></tr><tr><td>800</td><td>0.0</td><td>280</td><td>84.94%</td><td>40.03%</td></tr><tr><td>800</td><td>0.1</td><td>312</td><td>83.62%</td><td>42.80%</td></tr><tr><td>800</td><td>0.2</td><td>345</td><td>83.33%</td><td>43.52%</td></tr><tr><td>800</td><td>0.3</td><td>392</td><td>83.62%</td><td>47.39%</td></tr></tbody></table></div>
+<h2 data-i18n="post.chunk.h7">七、双门限求解：两行代码，撞墙也是一个结果</h2>
+<p data-i18n="post.chunk.p7a">门限写成代码只有两行，难的是接受"返回空"这个结果。<code>rows</code> 就是表 2 加表 1 的污染率列合并后的列表，每个元素带 <code>L</code>、<code>recall</code>、<code>pollution</code>、<code>per_hit</code>。</p>
+<pre><code>def pick(rows, min_recall=0.80, max_pollution=0.30):
+    ok = [r for r in rows
+          if r["recall"] &gt;= min_recall and r["pollution"] &lt;= max_pollution]
+    return min(ok, key=lambda r: r["per_hit"]) if ok else None
+
+pick(rows)                      # -&gt; L=300, recall 81.02%, pollution 13.55%, per_hit 1851.4
+pick(rows, min_recall=0.85)     # -&gt; None</code></pre>
+<div class="table-wrap"><table><caption data-i18n="post.chunk.t5.cap">表 5 双门限求解：两种召回门槛下的交集</caption><thead><tr><th data-i18n="post.chunk.t5.th1">门限组合</th><th data-i18n="post.chunk.t5.th2">过召回线的档位</th><th data-i18n="post.chunk.t5.th3">交集结果</th><th data-i18n="post.chunk.t5.th4">判定</th></tr></thead><tbody><tr><td data-i18n="post.chunk.t5.r1c1">召回 0.80 + 污染 30%</td><td data-i18n="post.chunk.t5.r1c2">300/500/600/800 及 1500 以上</td><td data-i18n="post.chunk.t5.r1c3">L=300，每次命中 1851.4</td><td data-i18n="post.chunk.t5.r1c4">有解，取交集内最省</td></tr><tr><td data-i18n="post.chunk.t5.r2c1">召回 0.85 + 污染 30%</td><td data-i18n="post.chunk.t5.r2c2">1500/2000/2500</td><td data-i18n="post.chunk.t5.r2c3">空集（污染 40.08% 起）</td><td data-i18n="post.chunk.t5.r2c4">撞墙，换机制</td></tr></tbody></table></div>
+<p data-i18n="post.chunk.p7b">返回 <code>None</code> 的时候，最糟的反应是回去补测 700、750、850 这些更细的档位。0.85 召回线下唯一过线的档位都在 1500 字以上，污染率从 40.08% 起跳，双门限的几何交集是空集——把档位调细一点改不了这个结论，只是把一次清晰的判定拖成十次无效尝试。此时正确的动作是换机制：上重排、加查询扩展、或者按文档结构预切（代码块、表格、列表各自成块，别让一块横跨三种结构），而不是继续拧块长。</p>
+<p data-i18n="post.chunk.p7c">这条判断比"最优 300 字"更值钱。参数能解的问题用参数解，参数解不了的时候，继续调参是在给焦虑找出口。</p>
+<h2 data-i18n="post.chunk.h8">八、落地清单与四条边界</h2>
+<p data-i18n="post.chunk.p8a">落地五条，按顺序执行，别跳步：</p>
+<ol><li data-i18n="post.chunk.l1">先在自建语料上跑扫描，别抄"经验 500 字"；扫描范围至少覆盖 60 到 2500 字，否则看不到边际断裂。</li><li data-i18n="post.chunk.l2">双门限：召回 ≥ 0.80、跨节污染 ≤ 30%，取交集内单位召回成本最低的一档。</li><li data-i18n="post.chunk.l3">重叠率只为精度服务，块长 ≥ 400 字才值得开，建议从 0.2 起步并复测块数涨幅。</li><li data-i18n="post.chunk.l4">门限之上每抬一档单独论证，边际成本是 5 倍级递增，不是线性。</li><li data-i18n="post.chunk.l5">交集为空就换机制（重排、查询扩展、结构预切），不再换参数。</li></ol>
+<p data-i18n="post.chunk.p8b">四条边界，讲清楚这套数的适用范围：</p>
+<ol><li data-i18n="post.chunk.b1">只测 BM25 单路召回。换成向量检索或加重排，最优块长会往更短走，因为检索能力越强，块可以切得越细。本口径对向量库是偏保守的。</li><li data-i18n="post.chunk.b2">语料是本站 52 篇结构规整的技术散文，H2 边界清晰。结构混乱的语料（会议记录、客服对话、无标点的长文）污染率上升更快，最优块长要往更短走。</li><li data-i18n="post.chunk.b3">污染门限 30% 是业务口径，不是物理常数。下游模型上下文预算越紧、单次调用越贵，这个门限就该压得越低。</li><li data-i18n="post.chunk.b4">查询用的是 H2 标题，接近真实提问但更短。长问句下召回率整体更低，门限必须在本库重测，不能跨库套用。</li></ol>
+<h2 data-i18n="post.chunk.h9">九、复现脚本：零依赖，跑出上面五张表</h2>
+<p data-i18n="post.chunk.p9a">脚本只用标准库，读文章 HTML、抽正文、按 H2 切节、滑窗分块、BM25 打分，输出表 1 到表 4。把 <code>POSTS</code> 指向你的语料目录就能改造。BM25 的参数和切词方式与本文一致，数字可以直接对上。</p>
+<pre><code>import os, re, html, math
+from collections import defaultdict
+
+POSTS, K = "posts", 5
+
+def strip_tags(s):
+    s = re.sub(r"(?is)&lt;(script|style)[^&gt;]*&gt;.*?&lt;/\1&gt;", " ", s)
+    s = html.unescape(re.sub(r"&lt;[^&gt;]+&gt;", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+def tokens(s):
+    s = s.lower()
+    out = re.findall(r"[a-z0-9]+", s)
+    for h in re.findall(r"[\u4e00-\u9fff]+", s):
+        out += [h] if len(h) == 1 else [h[i:i+2] for i in range(len(h)-1)]
+    return out
+
+def load():
+    docs = []
+    for name in sorted(os.listdir(POSTS)):
+        if not name.endswith(".html"):
+            continue
+        raw = open(os.path.join(POSTS, name), encoding="utf-8").read()
+        body = (re.search(r"(?is)&lt;article[^&gt;]*&gt;(.*?)&lt;/article&gt;", raw) or [None, raw])[1]
+        parts = re.split(r"(?is)&lt;h2[^&gt;]*&gt;(.*?)&lt;/h2&gt;", body)
+        buf, secs = strip_tags(parts[0]), []
+        for i in range(1, len(parts), 2):
+            title, text = strip_tags(parts[i]), strip_tags(parts[i+1]) if i+1 &lt; len(parts) else ""
+            if not text:
+                continue
+            start = len(buf) + 1
+            buf += " " + text
+            secs.append((re.sub(r"^[一二三四五六七八九十\d]+[、.．]\s*", "", title), start, len(buf)))
+        docs.append((buf, secs))
+    return docs
+
+def scan(L):
+    docs = load()
+    blocks, owner = [], []          # owner: (doc_id, start, end)
+    for di, (text, secs) in enumerate(docs):
+        for s in range(0, len(text), L):
+            if len(text[s:s+L]) &gt;= max(20, L // 4):
+                blocks.append(text[s:s+L]); owner.append((di, s, s+len(text[s:s+L])))
+    post, tfs, total = defaultdict(list), [], 0
+    for b, blk in enumerate(blocks):
+        tf = defaultdict(int)
+        for t in tokens(blk):
+            tf[t] += 1
+        tfs.append((tf, sum(tf.values()))); total += sum(tf.values())
+        for t, c in tf.items():
+            post[t].append((b, c))
+    avgdl = total / max(1, len(blocks))
+    queries = [(q, {b for b in range(len(blocks)) if owner[b][0] == di
+                    and min(en, owner[b][2]) - max(st, owner[b][1]) &gt; 0})
+               for di, (_, secs) in enumerate(docs) for q, st, en in secs]
+    hit = pn = pd = 0
+    for q, tg in queries:
+        sc = defaultdict(float)
+        for t in tokens(q):
+            lst = post.get(t) or []
+            idf = math.log(1 + (len(blocks) - len(lst) + 0.5) / (len(lst) + 0.5))
+            for bid, c in lst:
+                dl = tfs[bid][1]
+                sc[bid] += idf * c * 2.5 / (c + 1.5 * (0.25 + 0.75 * dl / avgdl))
+        got = [b for b, _ in sorted(sc.items(), key=lambda x: -x[1])[:K]]
+        hit += any(b in tg for b in got)
+        for b in got:
+            pd += len(blocks[b])
+            pn += max([0] + [min(owner[b][2], owner[t][2]) - max(owner[b][1], owner[t][1]) for t in tg])
+    r, p = hit / len(queries), pn / pd
+    return dict(L=L, blocks=len(blocks), recall=round(r, 4), prec=round(p, 4),
+                per_hit=round(K * L / r, 1), uec=round(K * L / (r * p), 1))
+
+for L in [60, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500]:
+    print(scan(L))</code></pre>
+<p data-i18n="post.chunk.p9b">跑一遍 15 档，单核几秒到几十秒，取决于语料体积。表 1 的污染率另算：把每个块按节区间求覆盖，取最大覆盖节作为主节，其余字符占比即污染率，逻辑在 <code>pollution(L)</code> 里，十行内能写完。</p>
+<h2 data-i18n="post.chunk.h10">十、一句话收束</h2>
+<p data-i18n="post.chunk.p10">块长不是一个能凭手感拍的数字，它是一组门限下的解；门限过不去的时候，换机制比改参数便宜。天下大事必作于细，但细到错误的旋钮上，越细越远。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

@@ -64,7 +64,8 @@
       "name": "商业操盘 × AI 技能包实战记录",
       "inLanguage": "zh-CN",
       "blogPost": [
-                        { "@type": "BlogPosting", "headline": "滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元", "datePublished": "2026-12-20", "url": "https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html" },
+                                                { "@type": "BlogPosting", "headline": "RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙", "datePublished": "2026-12-22", "url": "https://akldcp-sketch.github.io/2026-12-22-rag-chunk-length-recall-cost-gate.html" },
+{ "@type": "BlogPosting", "headline": "滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元", "datePublished": "2026-12-20", "url": "https://akldcp-sketch.github.io/posts/2026-12-20-clearance-discount-threshold-capacity-gate.html" },
                         { "@type": "BlogPosting", "headline": "竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元", "datePublished": "2026-12-18", "url": "https://akldcp-sketch.github.io/posts/2026-12-18-price-follow-gate-optimal-follow-price.html" },
                         { "@type": "BlogPosting", "headline": "客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元", "datePublished": "2026-12-16", "url": "https://akldcp-sketch.github.io/posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html" },
                         { "@type": "BlogPosting", "headline": "多店共享库存别把池子开到 100%：最优共享比例 30%，开到 100% 每周期多付 109.1 元", "datePublished": "2026-12-14", "url": "https://akldcp-sketch.github.io/posts/2026-12-14-shared-inventory-pool-oversell-threshold.html" },
@@ -426,9 +427,10 @@
 
   <section class="archive-section" aria-labelledby="all-h">
     <div class="container">
-      <h2 id="all-h">文汇 · 全部文章 <span class="count">52 篇 · 按日期倒序</span></h2>
+      <h2 id="all-h">文汇 · 全部文章 <span class="count">53 篇 · 按日期倒序</span></h2>
       <ul class="timeline rgb-card">
         <span class="rgb-marquee" aria-hidden="true"></span>
+        <li class="entry" data-cat="ai"><time datetime="2026-12-22">2026-12-22</time><div class="entry-main"><h3><a href="posts/2026-12-22-rag-chunk-length-recall-cost-gate.html">RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙</a></h3><p class="entry-desc">分块长度别凭手感。本站 52 篇文章切成 354 个 H2 查询，BM25 单路召回扫 15 档：60 字块召回率 67.23% 但块数 3631，300 字块 81.02%、每次命中成本 1851.4 字符，2500 字块召回 87.35% 而跨节污染率 51.24%。加召回 0.80 与污染 30% 双门限后最优 300 字；召回抬到 0.85，1500 字以上才过召回线但污染超 40%，交集为空，该换机制而不是继续调块长。三档边际换手率 101.9→729.0→3983.7 字符每召回百分点，重叠滑窗 16 组里 8 组召回反降。附五张表与零依赖脚本。</p><span class="tag tag-ai" data-cat="ai">AI 技能包</span></div></li>
         <li class="entry" data-cat="ecom"><time datetime="2026-12-20">2026-12-20</time><div class="entry-main"><h3><a href="posts/2026-12-20-clearance-discount-threshold-capacity-gate.html">滞销清仓别守 7 折：折扣临界点 36.96%，压到 3.55 折全清反而少回收 2273.9 美元</a></h3><p class="entry-desc">1800 件滞销压在海外仓，账面毛利 23.90 美元。按下一季 45% 成交价、每件每月 0.60 美元仓储、8% 年化资金成本与 25% 尾部概率折现，持有单件现值 -9.2694 美元，含尾部 -12.5695 美元，整批 -22625.1 美元。三层清仓折扣临界点 39.26%／36.96%／29.64%；45 天窗口按折扣弹性 K=2.5 的承接量定价，最优 49.50%，压到 3.55 折全清反而少回收 2273.9 美元。附四张表与零依赖脚本。</p><span class="tag tag-ecom" data-cat="ecom">商业操盘</span></div></li>
         <li class="entry" data-cat="ecom"><time datetime="2026-12-18">2026-12-18</time><div class="entry-main"><h3><a href="posts/2026-12-18-price-follow-gate-optimal-follow-price.html">竞品降价别跟到底：最优跟价点 183.39 元，跟到 179 元每月少赚 444.6 元</a></h3><p class="entry-desc">竞品从 199 元压到 179 元，跟到底还是只跟一半？按 122.025 元变动成本、0.40 同价份额与 1.8 的份额弹性推跟价闸门：最优跟价点 183.39 元，月贡献 36594.6 元，比跟到 179 元多 444.6 元，比不跟价多 5620 元。附三条红线、螺旋固定点与复现脚本。</p><span class="tag tag-ecom" data-cat="ecom">商业操盘</span></div></li>
         <li class="entry" data-cat="ecom"><time datetime="2026-12-16">2026-12-16</time><div class="entry-main"><h3><a href="posts/2026-12-16-cs-seat-erlang-c-abandon-gate.html">客服排班别按人均接待量倒推：16 个坐席才过线，12 个坐席一年白烧 154249 元</a></h3><p class="entry-desc">客服排班不能拿 540 通除以人均 45 通倒推出 12 个坐席。3 小时 540 通、单通 240 秒，Erlang 负载 12：12 坐席放弃 74.8 通（13.8%）、20 秒接通率 70.0%、每段成本 2176.7 元；16 坐席放弃 15.9 通（3.0%）、接通率 93.0%、1754.1 元。边际门槛是一座坐席须减 96 除以 13.71 等于 7.00 通放弃才划算，16 到 17 只减 6.6 通，所以停在 16；两档年化差 154249 元。14 坐席虽过 80/20（84.3%）却比 16 坐席贵 96.2 元。服务时长 240 到 330 秒，最优坐席 16 到 21；时薪 32 到 48 元，最优 16 到 15。附十一档扫描、四组敏感度与零依赖脚本。</p><span class="tag tag-ecom" data-cat="ecom">商业操盘</span></div></li>
@@ -489,7 +491,8 @@
     <div class="container">
       <h2 id="cat-h">按主题分类</h2>
       <div class="cat-list">
-        <div class="cat-card rgb-card" id="cat-ai"><span class="rgb-marquee" aria-hidden="true"></span><h3>AI 技能包 <span style="color:var(--color-muted); font-size:var(--fs-xs);">13 篇</span></h3><ul>
+        <div class="cat-card rgb-card" id="cat-ai"><span class="rgb-marquee" aria-hidden="true"></span><h3>AI 技能包 <span style="color:var(--color-muted); font-size:var(--fs-xs);">14 篇</span></h3><ul>
+          <li><time>2026-12-22</time><a href="posts/2026-12-22-rag-chunk-length-recall-cost-gate.html">RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙</a></li>
           <li><time>2026-12-10</time><a href="posts/2026-12-10-skill-pack-fallback-chain-epc-p95.html">AI 技能包降级链别按单价排序：0.0071 元的链被 0.1845 元兜底门槛推翻</a></li>
           <li><time>2026-12-04</time><a href="posts/2026-12-04-skill-pack-unit-task-cost-and-volume-breakeven.html">AI 技能包别只报准确率：单位任务成本 2.87 元与月单量回本拐点 48.08 单</a></li>
           <li><time>2026-12-02</time><a href="posts/2026-12-02-skill-pack-mcnemar-paired-gate.html">AI 技能包改版别用整体通过率验收：配对不一致格与 McNemar 判真门槛</a></li>
