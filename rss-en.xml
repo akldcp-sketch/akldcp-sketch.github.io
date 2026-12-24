@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Set an AI Skill Pack Confidence Cutoff at 0.8: Cap the Review Seats and Holding 0.85 Adds 371 More Wrong Auto-Releases</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Skill Pack</category>
+      <description>Do not set the confidence cutoff at 0.8. On a 24,000-row labelled set the ten-bin ECE is 0.0431 and the 0.80-0.90 bin carries a 6.2% true error rate, right on the 6.09% line set by 2.80 CNY per review over 46.00 CNY per wrong release; unconstrained the optimum is 0.85 with 199.1 reviews a day and 1,202.7 CNY per thousand rows. Cap seats at 160 a day and the optimum drops to 0.80, while holding 0.85 overflows 39.1 rows daily, pushing wrong releases from 264 to 635 and adding 12,231 CNY, at which point the cutoff-error relation stops being monotone. Pricing errors from 18 to 110 CNY moves the cutoff from 0.74 to 0.92, and over-confidence from 1.0 to 3.0 moves it from 0.77 to 0.88. Six tables and a zero-dependency script.</description>
+    </item>
     <item>
       <title>Stop Guessing RAG Chunk Size: 300 Characters Wins Under Two Gates, and a 0.85 Recall Bar Hits a Wall</title>
       <link>https://akldcp-sketch.github.io/2026-12-22-rag-chunk-length-recall-cost-gate.html</link>

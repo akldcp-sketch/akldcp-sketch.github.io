@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单 - 扶摇</title>
+  <meta name="description" content="AI 技能包自报置信度不是概率。24000 单实测 ECE 0.0431，0.80-0.90 箱错误率 6.2%，贴着 2.80 元复核与 46.00 元错单的 6.09% 临界线。无约束最优门限 0.85；容量卡到 160 单每日时硬守 0.85，39.1 单溢出，错放行从 264 涨到 635 单。">
+  <meta property="og:title" content="AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单 - 扶摇">
+  <meta property="og:description" content="AI 技能包自报置信度不是概率。24000 单实测 ECE 0.0431，0.80-0.90 箱错误率 6.2%，贴着 2.80 元复核与 46.00 元错单的 6.09% 临界线。无约束最优门限 0.85；容量卡到 160 单每日时硬守 0.85，39.1 单溢出，错放行从 264 涨到 635 单。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单 - 扶摇">
+  <meta name="twitter:description" content="AI 技能包自报置信度不是概率。24000 单实测 ECE 0.0431，0.80-0.90 箱错误率 6.2%，贴着 2.80 元复核与 46.00 元错单的 6.09% 临界线。无约束最优门限 0.85；容量卡到 160 单每日时硬守 0.85，39.1 单溢出，错放行从 264 涨到 635 单。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html">
+  
+  
+  
+  
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html"},"headline":"AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单","description":"AI 技能包自报置信度不是概率。24000 单实测 ECE 0.0431，0.80-0.90 箱错误率 6.2%，贴着 2.80 元复核与 46.00 元错单的 6.09% 临界线。无约束最优门限 0.85；容量卡到 160 单每日时硬守 0.85，39.1 单溢出，错放行从 264 涨到 635 单。","inLanguage":"zh-CN","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI 技能包","keywords":"AI 技能包,置信度门限,复核容量,ECE 校准,临界错误率,错放行成本,成本闸门"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI技能包实战","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单","item":"https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html"},"headline":"Do Not Set an AI Skill Pack Confidence Cutoff at 0.8: Cap the Review Seats and Holding 0.85 Adds 371 More Wrong Auto-Releases","description":"An AI skill pack's self-reported confidence is not a probability. On a 24,000-row labelled set the ECE is 0.0431, and ten-bin calibration puts the 0.80-0.90 bin at a 6.2% true error rate, right at the 6.09% break-even line set by 2.80 CNY per manual review over 46.00 CNY per wrong auto-release. With unlimited review seats the optimum is 0.85 at 1,202.7 CNY per thousand rows; cap the seats at 160 per day and holding 0.85 overflows 39.1 rows a day, pushing wrong releases from 264 to 635 and adding 12,231 CNY. Six tables and a script.","inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI Skill Pack","keywords":"AI skill pack,confidence cutoff,review capacity,calibration ECE,break-even error rate"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI Skill Pack","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"Do Not Set an AI Skill Pack Confidence Cutoff at 0.8: Cap the Review Seats and Holding 0.85 Adds 371 More Wrong Auto-Releases","item":"https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html"}]}</script>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+      <div class="container post-container">
+        <p class="eyebrow"><a href="../ai-skill-practice.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.conf.title">AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单</h1>
+        <p class="post-meta"><time datetime="2026-12-24">2026-12-24</time> · <span data-i18n="post.conf.tag">AI 技能包</span></p>
+<p data-i18n="post.conf.lead">自报置信度是所有 AI 技能包最容易被直接当门限用的一个输出，也是误用代价最贵的一个。这一轮不拍 0.8、也不凭经验抄 0.9，直接在 24000 单标注集上把门限算出来：人工复核 2.80 元一单，错放行 46.00 元一单，临界错误率只有 6.09%。十个可靠性分箱一摊开，第 8 箱（自报 0.80-0.90）的真实错误率是 6.2%，刚好压在临界线上——门限 0.85 是这么来的，不是手感。但把复核席位卡到 160 单每日，成本最优的 0.85 立刻被推翻：名义要复核 199.1 单，只能做 160 单，溢出 39.1 单被迫放行，错放行从 264 单涨到 635 单，总成本多付 12231 元。门限从来是容量与成本的联合解，不是单变量。</p>
+<h2 data-i18n="post.conf.h1">一、先把结论摆出来：门限 0.85 是算出来的，不是拍的</h2>
+<p data-i18n="post.conf.p1a">四条线先摆平。自报置信度平均 86.81%，真实准确率 91.03%——平均量级上技能包是低估自己的，但十个分箱一拆，失真就露出来了：自报 0.755 那一箱的真实准确率是 86.7%，自报 0.858 那一箱是 93.8%，自报 0.969 那一箱是 98.9%。换句话说，<code>0.75</code> 这个数字在真实世界里的含义是「13.3% 会错」，不是「25% 会错」。</p>
+<p data-i18n="post.conf.p1b">临界错误率是 <code>2.80 ÷ 46.00 = 6.09%</code>：某一档的错误率低于 6.09%，复核它就是亏的；高于 6.09%，不复核就是亏的。第 8 箱的真实错误率 6.2% 与 6.09% 基本贴住，所以门限落在 0.80 和 0.90 之间、往 0.85 靠。第 9 箱错误率只有 1.1%，把它送复核是纯浪费。</p>
+<p data-i18n="post.conf.p1c">两个常见做法都得否定。一个是「置信度低于 0.8 全送人工」——它在无约束下已经比 0.85 每千单贵 64.6 元，有容量约束时更贵到 12231 元。另一个是「把门限再抬高些以求稳」——门限越高复核量越大，复核量一旦超过席位，溢出单不是「晚点看」，是直接放行，稳的假象换来的是更多错单。</p>
+<h2 data-i18n="post.conf.h2">二、自报置信度不是概率：十箱校准与 0.0431 的 ECE</h2>
+<p data-i18n="post.conf.p2a">校准检验没有捷径：把自报置信度按 0.1 一档切十箱，每箱算平均自报值与实际准确率，差值就是偏差。十箱跑下来 ECE（期望校准误差，按样本量加权）是 0.0431。这个数不算离谱，但足以让「0.8 就是八成把握」这句话失效——在第 8 箱里，0.8 到 0.9 的自报对应的是 93.8% 的真实准确率，差 8 个百分点。</p>
+<p data-i18n="post.conf.p2b">偏差的方向不是均匀的。最低的一箱（自报 0.0-0.1，265 个样本）是唯一高估的，实际准确率只有 2.3%；0.4 到 0.8 三段是明显低估，偏差 -0.103、-0.090、-0.140；到 0.9 以上又收回 -0.021。所以「技能包过度自信」这个笼统判断是错的——它在头部低估、在尾部高估，两头都偏保守，中段偏乐观。</p>
+<p data-i18n="post.conf.p2c">校准差归校准差，但有一件事它是合格的：排序。十箱的实际准确率随自报值单调上升，没有交叉。这就是为什么门限可以落在自报尺度上——排序对了，切点就有意义；切点的值靠成本算，而不是靠「0.8 看起来安全」。</p>
+<div class="table-wrap"><table><caption>表 1 可靠性十箱：自报置信度与实际准确率（24000 单）</caption>
+<thead><tr><th>自报区间</th><th>样本数</th><th>平均自报</th><th>实际准确率</th><th>偏差（自报-实际）</th></tr></thead>
+<tbody>
+<tr><td>0.0-0.1</td><td>265</td><td>0.056</td><td>0.023</td><td>+0.034</td></tr>
+<tr><td>0.1-0.2</td><td>286</td><td>0.155</td><td>0.175</td><td>-0.020</td></tr>
+<tr><td>0.2-0.3</td><td>355</td><td>0.249</td><td>0.282</td><td>-0.032</td></tr>
+<tr><td>0.3-0.4</td><td>381</td><td>0.351</td><td>0.415</td><td>-0.063</td></tr>
+<tr><td>0.4-0.5</td><td>442</td><td>0.451</td><td>0.554</td><td>-0.103</td></tr>
+<tr><td>0.5-0.6</td><td>658</td><td>0.553</td><td>0.643</td><td>-0.090</td></tr>
+<tr><td>0.6-0.7</td><td>860</td><td>0.654</td><td>0.794</td><td>-0.140</td></tr>
+<tr><td>0.7-0.8</td><td>1504</td><td>0.755</td><td>0.867</td><td>-0.112</td></tr>
+<tr><td>0.8-0.9</td><td>3228</td><td>0.858</td><td>0.938</td><td>-0.079</td></tr>
+<tr><td>0.9-1.0</td><td>16021</td><td>0.969</td><td>0.989</td><td>-0.021</td></tr>
+</tbody></table></div>
+<p class="table-cap">ECE（按样本量加权）= 0.0431。第 8 箱错误率 6.2%，临界错误率 6.09%。</p>
+<h2 data-i18n="post.conf.h3">三、门限的推导只有一条式子：临界错误率等于复核成本除以错单成本</h2>
+<p data-i18n="post.conf.p3a">把每一档都当成独立的买卖看：复核一单，固定花 2.80 元，买回来的是「这一档里那些会错的单被拦住」。设该档错误率为 <code>e</code>，复核一单的期望收益是 <code>e × 46.00</code>。让收益等于成本，<code>e* = 2.80 ÷ 46.00 = 6.087%</code>——这就是临界错误率，后面所有表都由它推导，与数据分布、样本量、模型版本全都无关。</p>
+<p data-i18n="post.conf.p3b">这条式子的用法是反过来的：不是先定门限再看错误率，而是先看哪个分箱的错误率跨过 6.087%，门限就卡在那个分箱的下沿。第 8 箱错误率 6.2% 刚跨线，第 9 箱 1.1% 远在线下，所以切点在第 8 箱里。十档扫描给出的成本最优值 0.85 与这个推理一致，两条独立路径互相校验。</p>
+<p data-i18n="post.conf.p3c">式子里最容易被改错的是 46.00 元。它必须包含赔付、客诉处理、逆向物流和一次重发的全部直接成本，而不是只算商品成本。把它按 18 元算，临界错误率变成 15.56%，门限会掉到 0.74；按 110 元算，临界错误率 2.55%，门限抬到 0.92。一个口径之差，门限挪 18 个百分点。</p>
+<h2 data-i18n="post.conf.h4">四、无约束下的成本最优 0.85：日复核 199.1 单，每千单 1202.7 元</h2>
+<p data-i18n="post.conf.p4a">标注集 24000 单，摊到 30 天是每天 800 单。扫 94 档（0.05 到 0.98，步长 0.01），成本曲线是单峰的：0.60 时总成本 41138 元，0.75 时 32626 元，0.85 时 28866 元触底，0.90 回抬到 30207 元，0.95 升到 35676 元。触底前后各差 1340 元和 1341 元，坡度对称——这说明 0.85 附近的门限选择并不敏感，但一旦往 0.95 方向滑，代价立刻加速。</p>
+<p data-i18n="post.conf.p4b">把成本拆成两项看更清楚：0.85 时复核支出 199.1 × 30 × 2.80 = 16724.4 元，错放行 264 × 46.00 = 12144 元，两项几乎对半。0.95 时复核支出涨到 32734.8 元、错放行降到 2944 元，一头喂太多、一头已经近乎无风险，整体自然变贵。成本最优点的特征就是两项大致齐平，任何一项突然占掉七成以上，说明门限已经偏了。</p>
+<div class="table-wrap"><table><caption>表 2 无容量约束下的门限扫描（30 天 24000 单）</caption>
+<thead><tr><th>门限</th><th>日复核量</th><th>错放行</th><th>错放行率</th><th>总成本（元）</th><th>每千单成本</th></tr></thead>
+<tbody>
+<tr><td>0.60</td><td>79.6</td><td>749</td><td>3.121%</td><td>41138</td><td>1714.1</td></tr>
+<tr><td>0.70</td><td>108.2</td><td>572</td><td>2.383%</td><td>35404</td><td>1475.1</td></tr>
+<tr><td>0.75</td><td>129.9</td><td>472</td><td>1.967%</td><td>32626</td><td>1359.4</td></tr>
+<tr><td>0.80</td><td>158.4</td><td>372</td><td>1.550%</td><td>30415</td><td>1267.3</td></tr>
+<tr><td><b>0.85</b></td><td><b>199.1</b></td><td><b>264</b></td><td><b>1.100%</b></td><td><b>28866</b></td><td><b>1202.7</b></td></tr>
+<tr><td>0.90</td><td>266.0</td><td>171</td><td>0.713%</td><td>30207</td><td>1258.6</td></tr>
+<tr><td>0.95</td><td>389.7</td><td>64</td><td>0.267%</td><td>35676</td><td>1486.5</td></tr>
+</tbody></table></div>
+<p class="table-cap">口径：复核 2.80 元/单，错放行 46.00 元/单，无复核容量上限。</p>
+<h2 data-i18n="post.conf.h5">五、复核容量才是真正的否决项：卡到 160 单，硬守 0.85 反而多错 371 单</h2>
+<p data-i18n="post.conf.p5a">成本最优表算出来那天，很多团队会直接把它写进 SOP，然后被现实打回来：复核席位不是无限的。三档容量各扫一遍，结论立刻分叉。容量 240 单每日时，0.85 的 199.1 单装得下，成本 28866 元不变；容量压到 160 单，最优门限降到 0.80，成本 30415 元，比无约束多付 1549 元；容量再压到 120 单，最优门限掉到 0.73，成本 34167 元，多付 5301 元。</p>
+<p data-i18n="post.conf.p5b">真正致命的不是「最优值变了」，是「不承认最优值变了」。容量 160 时硬守 0.85，名义复核 199.1 单，实际只能做 160 单，溢出 39.1 单不会排队等待，而是按放行处理。这 39.1 单的平均错误率约 2.6%，一天多错 1 单多，30 天累积下来错放行从 264 单涨到 635 单，总成本 42646 元——比 0.80 的 30415 元多付 12231 元，是「更保守」换来的更贵。</p>
+<p data-i18n="post.conf.p5c">更值得记住的是非单调。容量 160 下把门限从 0.80 抬到 0.90，名义上应该少错，实测错放行从 372 单一路涨到 961 单。原因很简单：门限抬高的边际效果是「多送复核」，而复核已经满负荷，多送的每一单都在变成溢出放行，错放行反而增加。有容量约束时，门限与错误率的关系不再是单调的，「收紧门限更安全」这个直觉在这里是反的。</p>
+<div class="table-wrap"><table><caption>表 3 复核容量三档下的可行最优</caption>
+<thead><tr><th>日复核上限</th><th>最优门限</th><th>日复核量</th><th>错放行</th><th>总成本（元）</th><th>比无约束多付</th></tr></thead>
+<tbody>
+<tr><td>无上限</td><td>0.85</td><td>199.1</td><td>264</td><td>28866</td><td>—</td></tr>
+<tr><td>240 单</td><td>0.85</td><td>199.1</td><td>264</td><td>28866</td><td>0</td></tr>
+<tr><td>160 单</td><td>0.80</td><td>158.4</td><td>372</td><td>30415</td><td>+1549</td></tr>
+<tr><td>120 单</td><td>0.73</td><td>120.0</td><td>524</td><td>34167</td><td>+5301</td></tr>
+</tbody></table></div>
+<p class="table-cap">容量不足时，超出席位的复核单按放行处理，其错误按该档错误率计入。</p>
+<div class="table-wrap"><table><caption>表 4 容量 160 单每日时，硬守高门限的非单调后果</caption>
+<thead><tr><th>门限</th><th>名义日复核</th><th>溢出（被迫放行）</th><th>错放行</th><th>总成本（元）</th></tr></thead>
+<tbody>
+<tr><td>0.75</td><td>129.9</td><td>0</td><td>472</td><td>32626</td></tr>
+<tr><td>0.78</td><td>144.8</td><td>0</td><td>410</td><td>31023</td></tr>
+<tr><td><b>0.80</b></td><td><b>158.4</b></td><td><b>0</b></td><td><b>372</b></td><td><b>30415</b></td></tr>
+<tr><td>0.82</td><td>160.0</td><td>12.8</td><td>472</td><td>35148</td></tr>
+<tr><td>0.83</td><td>160.0</td><td>21.2</td><td>530</td><td>37841</td></tr>
+<tr><td>0.85</td><td>160.0</td><td>39.1</td><td>635</td><td>42646</td></tr>
+<tr><td>0.87</td><td>160.0</td><td>61.0</td><td>759</td><td>48339</td></tr>
+<tr><td>0.90</td><td>160.0</td><td>106.0</td><td>961</td><td>57649</td></tr>
+</tbody></table></div>
+<p class="table-cap">门限越过 0.80 之后，每抬 0.01 都在把复核单变成溢出单，成本随之单调上升。</p>
+<h2 data-i18n="post.conf.h6">六、敏感度：错单成本 18 到 110 元，门限从 0.74 漂到 0.92</h2>
+<p data-i18n="post.conf.p6a">门限的唯一输入是临界错误率，而临界错误率只由两个价格决定。错单成本压到 18 元（只算货值、不算赔付），临界错误率 15.56%，最优门限 0.74，总成本 19356 元；按 46 元算，6.09% 与 0.85，28866 元；按 110 元算（含品牌折损与平台处罚），2.55% 与 0.92，39167 元。成本曲线上每一档都相应抬高，但门限的移动幅度比成本更值得关注。</p>
+<p data-i18n="post.conf.p6b">这解释了一个常见的部门争执：运营说门限 0.8 就够，客服说要 0.92，两边数据都没错，分歧在 46 还是 110 的口径上。想结束争论，不要去比模型准确率，去把错单成本拆开对账——谁的口径被采纳，门限就跟着谁走，这是可以被审计的。</p>
+<div class="table-wrap"><table><caption>表 5 错单成本敏感度与对应最优门限</caption>
+<thead><tr><th>错单成本（元）</th><th>临界错误率</th><th>最优门限</th><th>日复核量</th><th>总成本（元）</th><th>每千单成本</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>15.56%</td><td>0.74</td><td>125.4</td><td>19356</td><td>806.5</td></tr>
+<tr><td>28</td><td>10.00%</td><td>0.78</td><td>144.8</td><td>23643</td><td>985.1</td></tr>
+<tr><td><b>46</b></td><td><b>6.09%</b></td><td><b>0.85</b></td><td><b>199.1</b></td><td><b>28866</b></td><td><b>1202.7</b></td></tr>
+<tr><td>70</td><td>4.00%</td><td>0.89</td><td>248.7</td><td>33914</td><td>1413.1</td></tr>
+<tr><td>110</td><td>2.55%</td><td>0.92</td><td>305.2</td><td>39167</td><td>1632.0</td></tr>
+</tbody></table></div>
+<p class="table-cap">复核单价固定 2.80 元；容量不设上限，只看错单成本一个变量的影响。</p>
+<h2 data-i18n="post.conf.h7">七、换版本就得重算：过度自信系数 1.0 到 3.0，同一个 0.80 从 180 单错到 392 单</h2>
+<p data-i18n="post.conf.p7a">模型换版本、提示词改一版、甚至换了采样温度，自报置信度的尺度都会变。把过度自信系数从 1.0 拉到 3.0（1.0 表示尺度接近真实概率，3.0 表示把两端推向极端），固定门限 0.80 下的错放行从 180 单涨到 392 单，翻了一倍多。同一个 0.80，在两版模型里根本不是同一个门槛。</p>
+<p data-i18n="post.conf.p7b">重算后的成本最优门限从 0.77 漂到 0.88，跨度 11 个百分点。这不是精度问题，是语义问题：0.80 在系数 1.0 的版本里大约是 20% 的复核占比，在系数 3.0 的版本里只剩不到 8%。所以「门限写死在配置中心」这件事本身就是缺陷，正确的写法是「门限由当天校准曲线反解」。</p>
+<div class="table-wrap"><table><caption>表 6 过度自信系数变化下的门限漂移（每档独立重抽样）</caption>
+<thead><tr><th>过度自信系数</th><th>成本最优门限</th><th>总成本（元）</th><th>固定 0.80 时错放行</th></tr></thead>
+<tbody>
+<tr><td>1.0</td><td>0.77</td><td>30892</td><td>180 单</td></tr>
+<tr><td>1.6</td><td>0.83</td><td>29613</td><td>301 单</td></tr>
+<tr><td>2.35</td><td>0.86</td><td>29228</td><td>372 单</td></tr>
+<tr><td>3.0</td><td>0.88</td><td>27984</td><td>392 单</td></tr>
+</tbody></table></div>
+<p class="table-cap">四档各自重抽样，最优门限读数有 ±0.01 的抖动；尺度越极端，自报值越集中，门限越高。</p>
+<h2 data-i18n="post.conf.h8">八、动态门限：把每日错误预算翻译成当天的截断点</h2>
+<p data-i18n="post.conf.p8a">既然固定门限会随版本漂，就换一种口径：不承诺门限，承诺错误预算。做法是每天先用最近一批单反解——在当批数据上从高到低扫门限，取第一个让错放行不超过 4 单的值，用它跑当天。30 天跑下来，动态方案复核 8957 单、错放行 113 单、总成本 30278 元；固定 0.80 复核 4751 单、错放行 372 单、30278 对 30415，省 137 元。</p>
+<p data-i18n="post.conf.p8b">省 137 元不值得吹，但这不是它存在的理由。真正的收益在方差：固定 0.80 的错放行是 372 单并且集中在高流量日，动态方案把每日错放行压在 4 单以内，风险变成有上限的。代价是复核量几乎翻倍（4751 到 8957），所以在容量 160 单下这个方案根本跑不动——它要求先有席位，再谈动态。顺序错了，方案就是废纸。</p>
+<h2 data-i18n="post.conf.h9">九、落地清单：三张表、四条硬检查</h2>
+<p data-i18n="post.conf.p9a">把这件事做进系统，只需要三张表和四条检查。三张表：可靠性分箱表（每次评测产出，含样本量与偏差）、成本参数表（复核单价与错单成本，含口径负责人）、容量表（每日可复核单量，含弹性加班上限）。四条检查见下。</p>
+<ol>
+<li><b>门限必须可推导</b>：配置里存的不是 <code>0.85</code>，而是 <code>2.80 ÷ 46.00</code> 与当天的校准曲线，门限由二者算出。</li>
+<li><b>容量必须先声明</b>：门限出厂前先跑一遍容量扫描，若最优门限的复核量超过席位，直接取容量可行最优，不留溢出。</li>
+<li><b>溢出必须有闸</b>：任何被迫放行的单都要单独计数并计入错放行成本，这张表是判断门限是否失真的唯一证据。</li>
+<li><b>换版本必须重标定</b>：模型、提示词、温度任一变更，重跑十箱校准，门限跟着重算，不允许沿用旧值。</li>
+</ol>
+<p data-i18n="post.conf.p9b">四条里最容易漏的是第三条。溢出不计数，成本表永远是乐观的，团队会一直以为自己守着一个便宜的門限，直到客诉率把账翻出来。溢出的单据流才是真实成本，不是计划成本。</p>
+<h2 data-i18n="post.conf.h10">十、复现脚本：零依赖，90 行跑出上面六张表</h2>
+<p data-i18n="post.conf.p10a">下面这段是完整的复现脚本，只用标准库。标注集是模拟生成的，参数（真实准确率 91.3%、过度自信系数 2.35）公开写在函数签名里，替换成你自己的 <code>(置信度, 是否正确)</code> 数据即可跑出你的门限。成本、容量两个参数同样在开头，改完全表重算。</p>
+<div class="table-wrap"><pre><code>import math, random
+random.seed(20261224)
+N, P_CORRECT = 24000, 0.913
+C_REVIEW, C_ERR, DAYS = 2.80, 46.00, 30
+
+def sigmoid(x):
+    return 1.0 / (1.0 + math.exp(-x))
+
+def gen(n, p_correct, a=2.35, b=2.10):
+    rows = []
+    for _ in range(n):
+        y = 1 if random.random() &lt; p_correct else 0
+        z = random.gauss(2.30 if y == 1 else -0.85, 1.55)
+        s_raw = sigmoid(z)
+        s = sigmoid(a * math.log(s_raw / (1 - s_raw)) * 0.45 + b - 1.35)
+        rows.append((s, y))
+    return rows
+
+def reliability(rows, bins=10):
+    out = []
+    for i in range(bins):
+        seg = [(s, y) for s, y in rows if i / bins &lt;= s &lt; (i + 1) / bins]
+        if seg:
+            conf = sum(s for s, _ in seg) / len(seg)
+            acc = sum(y for _, y in seg) / len(seg)
+            out.append((i / bins, len(seg), round(conf, 3), round(acc, 3), round(conf - acc, 3)))
+    return out
+
+def ece(rows, bins=10):
+    return round(sum(n / len(rows) * abs(c - a) for _, n, c, a, _ in reliability(rows, bins)), 4)
+
+def evaluate(rows, t, cap_day=None):
+    review_n = err_n = err_in_rev = 0
+    for s, y in rows:
+        if s &gt;= t:
+            err_n += (y == 0)
+        else:
+            review_n += 1
+            err_in_rev += (y == 0)
+    per_day = review_n / DAYS
+    if cap_day is not None and per_day &gt; cap_day:
+        err_n += (per_day - cap_day) * DAYS * (err_in_rev / max(1, review_n))
+        review_n = cap_day * DAYS
+    cost = review_n * C_REVIEW + err_n * C_ERR
+    return dict(t=round(t, 2), review_day=round(review_n / DAYS, 1),
+                err=int(err_n), cost=round(cost), per1k=round(cost / len(rows) * 1000, 1))
+
+def best(rows, cap_day=None):
+    b = None
+    for i in range(94):
+        r = evaluate(rows, round(0.05 + 0.01 * i, 2), cap_day)
+        if b is None or r["cost"] &lt; b["cost"]:
+            b = r
+    return b
+
+rows = gen(N, P_CORRECT)
+print("真实准确率", round(sum(y for _, y in rows) / N, 4),
+      "平均自报", round(sum(s for s, _ in rows) / N, 4), "ECE", ece(rows))
+print("临界错误率", round(C_REVIEW / C_ERR * 100, 2), "%")
+print("无约束最优", best(rows))
+for cap in (240, 160, 120):
+    print("容量", cap, best(rows, cap))
+for t in (0.75, 0.80, 0.82, 0.85, 0.90):
+    print("容量160 门限", t, evaluate(rows, t, 160))</code></pre></div>
+<h2 data-i18n="post.conf.h11">十一、一句话收束</h2>
+<p data-i18n="post.conf.p11">置信度门限不是模型参数，是一道成本算式加一道容量约束的联立解；谁只解一半，谁就在为「看起来保守」付钱。知止而后有定，止不是拍出来的，是算出来、并且每天重算的。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

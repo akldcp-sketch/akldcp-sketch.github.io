@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
     {
+    file: "2026-12-24-skill-pack-confidence-gate-review-capacity",
+    en: { title: "Do Not Set an AI Skill Pack Confidence Cutoff at 0.8: Cap the Review Seats and Holding 0.85 Adds 371 More Wrong Auto-Releases", summary: "Do not set the confidence cutoff at 0.8. On a 24,000-row labelled set the ten-bin ECE is 0.0431 and the 0.80-0.90 bin carries a 6.2% true error rate, right on the 6.09% line set by 2.80 CNY per review over 46.00 CNY per wrong release; unconstrained the optimum is 0.85 with 199.1 reviews a day and 1,202.7 CNY per thousand rows. Cap seats at 160 a day and the optimum drops to 0.80, while holding 0.85 overflows 39.1 rows daily, pushing wrong releases from 264 to 635 and adding 12,231 CNY, at which point the cutoff-error relation stops being monotone. Pricing errors from 18 to 110 CNY moves the cutoff from 0.74 to 0.92, and over-confidence from 1.0 to 3.0 moves it from 0.77 to 0.88. Six tables and a zero-dependency script." },
+    title: "AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单",
+    date: "2026-12-24",
+    tag: "AI 技能包",
+    summary: "置信度门限别拍 0.8。24000 单标注集十箱校准 ECE 0.0431，自报 0.80-0.90 箱真实错误率 6.2%，正好压在 2.80 元复核除 46.00 元错单等于 6.09% 的临界线上，无约束最优门限 0.85、日复核 199.1 单、每千单 1202.7 元。复核容量卡到 160 单每日，最优门限降到 0.80；硬守 0.85 则 39.1 单溢出被迫放行，错放行从 264 涨到 635 单、多付 12231 元，门限与错误率的关系不再单调。错单成本 18 到 110 元把门限从 0.74 推到 0.92，过度自信系数 1.0 到 3.0 从 0.77 推到 0.88。附六张表与零依赖脚本。"
+    },
+    {
     file: "2026-12-22-rag-chunk-length-recall-cost-gate",
     en: { title: "Stop Guessing RAG Chunk Size: 300 Characters Wins Under Two Gates, and a 0.85 Recall Bar Hits a Wall", summary: "Chunk size is not a matter of feel. Fifty-two articles from this site split into 354 H2 queries, scored with single-pass BM25 across 15 sizes: 60-character chunks reach only 67.23% recall, while 2,500-character chunks carry 51.24% cross-section pollution. With two gates, recall at or above 0.80 and pollution at or below 30%, the optimum is 300 characters at 1,851.4 characters per hit; raise the bar to 0.85 and no size clears both gates. Five tables and a zero-dependency script." },
     title: "RAG 分块别靠手感拍：双门限下最优 300 字，召回到 0.85 就直接撞墙",
