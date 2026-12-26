@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
     {
+    file: "2026-12-26-recall-coupon-face-value-layer-gate",
+    en: { title: "Do Not Set a Win-Back Coupon Face Value From the Pooled Curve: a 222k Pooled Gain Becomes a 26k Loss Once You Split the Pool Into Four Layers", summary: "Do not pick a win-back coupon face value off the pooled curve. On a 60,000-customer dormant pool at 268 CNY AOV, 42% margin and 8.6% natural repurchase, the break-even lift is (natural repurchase x face value + touch cost) over (gross margin - face value): 0.88pp for 10 CNY, 8.01pp for 54 CNY and 68.83pp for 100 CNY, with no solution as the face value nears 112.56 CNY. The pooled curve peaks at 53.5 CNY for 222,014.9 CNY, yet 8.6pp of the 22.73% post-coupon repurchase is deadweight, 276,060 CNY or 37.8% of coupon cost. Split into four layers (12,000 / 9,000 / 15,000 / 24,000 at 21.4% / 6.2% / 18.1% / 3.1%) the same 54 CNY coupon returns -7.70, +7.26, -6.31 and +3.99 CNY per customer for -26,079.5 CNY weighted, and only mailing L2 and L4 at 56.5 CNY yields 161,505.4 CNY. A 299 CNY minimum spend lifts it to 240,813.8 CNY, and margin 30.2% with natural repurchase 15.9% are hard veto lines. Six tables and a zero-dependency script." },
+    title: "老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万",
+    date: "2026-12-26",
+    tag: "商业操盘",
+    summary: "召回券别在全池曲线上取面额。60000 人沉默池、客单 268 元、毛利 42%、自然复购 8.6%，临界增量率等于（自然复购×面额+触达）除以（单均毛利−面额）：10 元券要 0.88pp、54 元券要 8.01pp、100 元券要 68.83pp，面额逼近 112.56 元即无解。汇总曲线最优 53.5 元、池净 22.2 万元，但券后 22.73% 复购里 8.6pp 是白拿，deadweight 27.6 万元占券成本 37.8%。切成四层（12000/9000/15000/24000，自然复购 21.4%/6.2%/18.1%/3.1%）后，同一张 54 元券人均分别为 -7.70、+7.26、-6.31、+3.99 元，加权池净 -26079.5 元；只发 L2/L4 两层、面额 56.5 元才 161505.4 元。门槛满 299 抬到 240813.8 元，毛利 30.2% 与自然复购 15.9% 是两条否决线。附六张表与零依赖脚本。"
+    },
+    {
     file: "2026-12-24-skill-pack-confidence-gate-review-capacity",
     en: { title: "Do Not Set an AI Skill Pack Confidence Cutoff at 0.8: Cap the Review Seats and Holding 0.85 Adds 371 More Wrong Auto-Releases", summary: "Do not set the confidence cutoff at 0.8. On a 24,000-row labelled set the ten-bin ECE is 0.0431 and the 0.80-0.90 bin carries a 6.2% true error rate, right on the 6.09% line set by 2.80 CNY per review over 46.00 CNY per wrong release; unconstrained the optimum is 0.85 with 199.1 reviews a day and 1,202.7 CNY per thousand rows. Cap seats at 160 a day and the optimum drops to 0.80, while holding 0.85 overflows 39.1 rows daily, pushing wrong releases from 264 to 635 and adding 12,231 CNY, at which point the cutoff-error relation stops being monotone. Pricing errors from 18 to 110 CNY moves the cutoff from 0.74 to 0.92, and over-confidence from 1.0 to 3.0 moves it from 0.77 to 0.88. Six tables and a zero-dependency script." },
     title: "AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单",

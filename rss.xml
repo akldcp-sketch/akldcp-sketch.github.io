@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>召回券别在全池曲线上取面额。60000 人沉默池、客单 268 元、毛利 42%、自然复购 8.6%，临界增量率等于（自然复购×面额+触达）除以（单均毛利−面额）：10 元券要 0.88pp、54 元券要 8.01pp、100 元券要 68.83pp，面额逼近 112.56 元即无解。汇总曲线最优 53.5 元、池净 22.2 万元，但券后 22.73% 复购里 8.6pp 是白拿，deadweight 27.6 万元占券成本 37.8%。切成四层（12000/9000/15000/24000，自然复购 21.4%/6.2%/18.1%/3.1%）后，同一张 54 元券人均分别为 -7.70、+7.26、-6.31、+3.99 元，加权池净 -26079.5 元；只发 L2/L4 两层、面额 56.5 元才 161505.4 元。门槛满 299 抬到 240813.8 元，毛利 30.2% 与自然复购 15.9% 是两条否决线。附六张表与零依赖脚本。</description>
+    </item>
     <item>
       <title>AI 技能包置信度门限别拍 0.8：复核容量一卡，守 0.85 反而多错 371 单</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-24-skill-pack-confidence-gate-review-capacity.html</link>

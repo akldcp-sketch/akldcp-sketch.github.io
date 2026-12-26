@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万 - 扶摇</title>
+  <meta name="description" content="沉默客池 60000 人、毛利 42% 时，召回券临界增量率 10 元券要 0.88pp、54 元券要 8.01pp，面额逼近单均毛利即无解。汇总曲线算出 53.5 元的最优面额、池净 22.2 万元，四层加权落地却亏 2.6 万，毛利 30.2% 与自然复购 15.9% 是两条否决线。">
+  <meta property="og:title" content="老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万 - 扶摇">
+  <meta property="og:description" content="沉默客池 60000 人、毛利 42% 时，召回券临界增量率 10 元券要 0.88pp、54 元券要 8.01pp，面额逼近单均毛利即无解。汇总曲线算出 53.5 元的最优面额、池净 22.2 万元，四层加权落地却亏 2.6 万，毛利 30.2% 与自然复购 15.9% 是两条否决线。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万 - 扶摇">
+  <meta name="twitter:description" content="沉默客池 60000 人、毛利 42% 时，召回券临界增量率 10 元券要 0.88pp、54 元券要 8.01pp，面额逼近单均毛利即无解。汇总曲线算出 53.5 元的最优面额、池净 22.2 万元，四层加权落地却亏 2.6 万，毛利 30.2% 与自然复购 15.9% 是两条否决线。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html">
+  
+  
+  
+  
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html"},"headline":"老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万","description":"沉默客池 60000 人、毛利 42% 时，召回券临界增量率 10 元券要 0.88pp、54 元券要 8.01pp，面额逼近单均毛利即无解。汇总曲线算出 53.5 元的最优面额、池净 22.2 万元，四层加权落地却亏 2.6 万，毛利 30.2% 与自然复购 15.9% 是两条否决线。","inLanguage":"zh-CN","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"商业操盘,老客召回券,增量率,最优面额,临界增量率,deadweight,分层发券,门槛档,毛利否决线,自然复购率"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业操盘","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万","item":"https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html"},"headline":"Do Not Set a Win-Back Coupon Face Value From the Pooled Curve: a 222k Pooled Gain Becomes a 26k Loss Once You Split the Pool Into Four Layers","description":"A 60,000-customer dormant pool at 42% margin: the break-even lift is 0.88pp for a 10 CNY win-back coupon and 8.01pp for 54 CNY, and no solution as the face value nears gross margin. The pooled curve peaks at 53.5 CNY for a 222k pool profit, yet the four real layers lose 26k. Margin 30.2% and natural repurchase 15.9% are hard veto lines.","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Playbook","keywords":"business playbook,win-back coupon,break-even lift,optimal face value,deadweight,layered targeting,minimum spend threshold,margin veto,natural repurchase rate"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Playbook","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Set a Win-Back Coupon Face Value From the Pooled Curve: a 222k Pooled Gain Becomes a 26k Loss Once You Split the Pool Into Four Layers","item":"https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html"}]}</script>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.rc.title">老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万</h1>
+        <p class="post-meta"><time datetime="2026-12-26">2026-12-26</time> · <span data-i18n="post.rc.tag">商业操盘</span></p>
+<div class="post-body">
+<p data-i18n="post.rc.lead">老客召回券在所有电商玩法里最简单，也最容易算错。它看着是一道发多少钱的题，实际是一道发给谁的题——而且汇总口径和分层口径会给出方向相反的答案。这一轮不拍，拿 60000 人沉默客池（90 天未复购）、客单 268 元、毛利 42%（单均毛利 112.56 元）、30 天自然复购 8.6%、短信触达 0.045 元/人，从头算一遍：汇总曲线上最优面额 53.5 元、池净收益 22.2 万元，漂亮得像一份能直接签的方案；可同一张券按真实的四层人群发下去，池净变成 -26079.5 元。差的这 24.8 万不是估算误差，是口径错位。修正后的答案只发两层、面额 56.5 元，池净 161505.4 元。</p>
+<h2 data-i18n="post.rc.h1">一、先把指标定死：召回券只看增量率，不看复购率</h2>
+<p data-i18n="post.rc.p1a">发券后复购率 22.73%、比自然状态高 14.13pp。这个 14.13 个百分点才是增量，剩下的 8.6pp 是本来就会买的人顺手领了券。按池子算：增量毛利 954406 元、券成本 729691 元、触达 2700 元，净 222014.9 元。三个数一列就清楚——券成本吃掉增量毛利的 76.5%，能有正收益完全靠量，任何一处参数漂移都会把它推回负数。</p>
+<p data-i18n="post.rc.p1b">口径先说清楚，否则后面全是各说各话。单均毛利 = 268 × 42% = 112.56 元；触达按全池算 = 60000 × 0.045 = 2700 元；券成本只落在真正核销的人身上 = 核销人数 × 面额。0 元券（只发短信不给钱）的池净收益是 -2700 元，这就是基准线——任何方案跑不过它，等于花 2700 元买了一份活动复盘报告。</p>
+<p data-i18n="post.rc.p1c">增量率的分母是池人数 60000，不是触达人数，也不是核销人数。分母一换，同一张券的增量率可以算出好几个版本，所有活动复盘互相对不上的根源都在这里。本文全部增量率的分母都是池人数。</p>
+<div class="table-wrap"><table><caption>表 0 参数与口径锚点</caption>
+<thead><tr><th>参数</th><th>取值</th><th>口径说明</th></tr></thead>
+<tbody>
+<tr><td>沉默客池 N</td><td>60000 人</td><td>90 天未复购的老客</td></tr>
+<tr><td>客单价 AOV</td><td>268 元</td><td>近 12 个月中位数</td></tr>
+<tr><td>毛利率 G</td><td>42%</td><td>扣平台佣金与履约后的商品毛利</td></tr>
+<tr><td>单均毛利 GM</td><td>112.56 元</td><td>268 × 42%</td></tr>
+<tr><td>30 天自然复购率 P0</td><td>8.6%</td><td>不发券的同期复购</td></tr>
+<tr><td>单人触达成本 C</td><td>0.045 元</td><td>短信，按全池计</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h2">二、临界增量率：面额越大，要撬动的增量越离谱</h2>
+<p data-i18n="post.rc.p2a">先给判定式。面额 d 的券要打平，需要撬动的增量复购率是：临界增量率 =（自然复购率 × d + 单人触达成本）÷（单均毛利 − d）。分子是这张券的代价——发给本来就会买的人的白拿成本，加上触达；分母是券后单均毛利，因为每核销一单，毛利就从 112.56 元掉到 112.56 − d。这张券值不值得发，只看一个比较：实测增量率是否大于临界值。</p>
+<p data-i18n="post.rc.p2b">注意分母。d 逼近 112.56 元时分母趋零，临界增量率会爆炸到任何运营都做不到的区间——100 元券要求 68.83pp 的增量，相当于 800.4% 的相对提升，池净收益 -355635.4 元就是这么来的，不是执行不力。所以面额有一条物理上限：不许接近单均毛利，这条上限比任何经验规则都硬。</p>
+<p data-i18n="post.rc.p2c">10 元券要 0.88pp，折成相对提升只要 10.3%，看着白送；54 元券要 8.01pp（93.1%），等于把复购率从 8.6% 抬到 16.6%；80 元券要 21.27pp，相当于 247.3% 的相对提升，现实里没有。表 1 把临界值和实测增量并排摆出来：10 元券实测只撬出 0.78pp，低于 0.88pp 的临界，亏 6051 元——小面额并不安全，它的问题是撬不动人。</p>
+<div class="table-wrap"><table><caption>表 1 临界增量率与实测增量对照（60000 人沉默池）</caption>
+<thead><tr><th>面额（元）</th><th>券后单均毛利（元）</th><th>临界增量率（pp）</th><th>相当于自然复购提升</th><th>实测增量（pp）</th><th>池净收益（元）</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>102.56</td><td>0.88</td><td>10.3%</td><td>0.78</td><td>-6051.0</td></tr>
+<tr><td>20</td><td>92.56</td><td>1.91</td><td>22.2%</td><td>2.27</td><td>20306.1</td></tr>
+<tr><td>30</td><td>82.56</td><td>3.18</td><td>37.0%</td><td>4.82</td><td>81440.4</td></tr>
+<tr><td>40</td><td>72.56</td><td>4.80</td><td>55.8%</td><td>8.52</td><td>161616.7</td></tr>
+<tr><td>54</td><td>58.56</td><td>8.01</td><td>93.1%</td><td>14.32</td><td>221937.6</td></tr>
+<tr><td>60</td><td>52.56</td><td>9.90</td><td>115.2%</td><td>16.42</td><td>205635.6</td></tr>
+<tr><td>80</td><td>32.56</td><td>21.27</td><td>247.3%</td><td>20.46</td><td>-15732.4</td></tr>
+<tr><td>100</td><td>12.56</td><td>68.83</td><td>800.4%</td><td>21.64</td><td>-355635.4</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h3">三、面额扫描：54 元落地，比 53.5 元只差 77 元</h2>
+<p data-i18n="post.rc.p3a">按 0.5 元步长扫到 150 元，曲线是标准倒 U：20 元才把池净收益拉正（20306.1 元），40 元 161616.7 元，50 元 217209.3 元，54 元 221937.6 元，60 元 205635.6 元，70 元 120637.7 元，80 元直接翻负 -15732.4 元，100 元 -355635.4 元。左翼爬得慢，右翼掉得快，且右翼会穿过零点。</p>
+<p data-i18n="post.rc.p3b">理论极值 53.5 元、池净 222014.9 元；落地取 54 元、221937.6 元，差 77.3 元，摊到 60000 人是每人 0.0013 元。为这 77 元纠结 53.5 还是 54，是拿真实存在的对账风险换一分钱都不值的精度——手工券、模板券、跨平台券都不支持 0.5 元粒度，按整数发才是可执行的。第五节的敏感度会说明：参数漂一个点，池净抖 2 到 4 万，77 元连噪声都算不上。</p>
+<p data-i18n="post.rc.p3c">两翼不对称这件事要记住：从 20 元爬到 54 元，面额加 34 元换来 20.1 万；从 54 元掉到 80 元，面额加 26 元送出 23.8 万。判断不确定就往左挪一档，不要往右试探，发券过头的代价是不对称的。</p>
+<div class="table-wrap"><table><caption>表 2 面额扫描：复购率、增量与池净收益</caption>
+<thead><tr><th>面额（元）</th><th>复购率</th><th>增量（pp）</th><th>人均净收益（元）</th><th>池净收益（元）</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>8.60%</td><td>0.00</td><td>-0.04</td><td>-2700.0</td></tr>
+<tr><td>10</td><td>9.38%</td><td>0.78</td><td>-0.10</td><td>-6051.0</td></tr>
+<tr><td>20</td><td>10.87%</td><td>2.27</td><td>0.34</td><td>20306.1</td></tr>
+<tr><td>30</td><td>13.42%</td><td>4.82</td><td>1.36</td><td>81440.4</td></tr>
+<tr><td>40</td><td>17.12%</td><td>8.52</td><td>2.69</td><td>161616.7</td></tr>
+<tr><td>50</td><td>21.33%</td><td>12.73</td><td>3.62</td><td>217209.3</td></tr>
+<tr><td>53.5（理论极值）</td><td>22.73%</td><td>14.13</td><td>3.70</td><td>222014.9</td></tr>
+<tr><td>54</td><td>22.92%</td><td>14.32</td><td>3.70</td><td>221937.6</td></tr>
+<tr><td>60</td><td>25.02%</td><td>16.42</td><td>3.43</td><td>205635.6</td></tr>
+<tr><td>70</td><td>27.57%</td><td>18.97</td><td>2.01</td><td>120637.7</td></tr>
+<tr><td>80</td><td>29.06%</td><td>20.46</td><td>-0.26</td><td>-15732.4</td></tr>
+<tr><td>100</td><td>30.24%</td><td>21.64</td><td>-5.93</td><td>-355635.4</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h4">四、白拿：券成本的 37.8% 送给了本来就会买的人</h2>
+<p data-i18n="post.rc.p4a">53.5 元 × 8.6% 自然复购 × 60000 人 = 276060 元。这笔钱发给了不发券也会下单的人，就是 deadweight，占券成本（729691 元）的 37.8%，占券后增量毛利（约 50.1 万元）的 55.1%。勾稽一遍：券后增量毛利 50.1 万 − 白拿 27.6 万 − 触达 0.27 万 ≈ 22.2 万，与池净收益一致。也就是说真正买到增量的钱只有一半多一点。</p>
+<p data-i18n="post.rc.p4b">想压白拿只有三条路：降面额（没用，10 元券实测就亏，撬不动人）、抬门槛（有效，见第七节）、换人群（最有效，见第五、六节）。降面额为什么没用：白拿成本正比于面额，增量也正比于面额，两者同比例缩，净额只在峰值附近小幅移动，一旦掉出峰值区就是负值。</p>
+<p data-i18n="post.rc.p4c">把 deadweight 混进增量是最常见的自欺。报表会写成「召回活动带来 13638 单复购」（22.73% × 60000），其中 5160 单不做活动也会来。活动真实贡献只有 8478 单。这个口径不改，第二年的活动预算会一路加码，因为每一份复盘都显示活动有效。</p>
+<h2 data-i18n="post.rc.h5">五、汇总曲线是混合曲线：全池算 22.2 万，落到人群是 -2.6 万</h2>
+<p data-i18n="post.rc.p5a">把池子按价值与自然复购切成四层：L1 高价值高复购 12000 人（21.4%）、L2 高价值低复购 9000 人（6.2%）、L3 低价值高复购 15000 人（18.1%）、L4 沉默低价值 24000 人（3.1%）。同一张 54 元券发下去，人均净收益分别是 -7.70、+7.26、-6.31、+3.99 元——四层里两层在亏。而汇总曲线把四层一平均，报出 +3.70 元。</p>
+<p data-i18n="post.rc.p5b">按人数加权：12000×(-7.70) + 9000×7.26 + 15000×(-6.31) + 24000×3.99 ≈ -2.6 万元，与脚本精确值 -26079.5 元对得上（表里人均保留两位小数，手算会差一百来块）。同一张券、同一批人：汇总口径赚 22.2 万，分户口径亏 2.6 万，差 24.8 万。这是辛普森悖论在发券上的标准形态——逐层都成立的结论，被汇总层推翻。</p>
+<p data-i18n="post.rc.p5c">还有一条更硬的证据：四层加权出来的自然复购率是 10.98%（6585 ÷ 60000），而汇总口径用的是 8.6%，两个数根本对不上——说明汇总参数本身就是拍的。按第六节敏感度表，自然复购 12% 时人均只剩 1.92 元、最优面额降到 51 元；10.98% 落在 8.6% 的 3.70 元与 12% 的 1.92 元之间、更靠近后者，真实人均就在 2 元这个量级，不是 3.70。</p>
+<p data-i18n="post.rc.p5d">规则一句话：面额必须逐层解，不允许在全池曲线上取极值。全池曲线只配用来定预算上限，不配用来定参数。</p>
+<div class="table-wrap"><table><caption>表 3 四层人群：54 元统一发 vs 本层最优面额</caption>
+<thead><tr><th>分层</th><th>人数</th><th>自然复购率</th><th>统一 54 元人均（元）</th><th>本层最优面额（元）</th><th>本层最优人均（元）</th></tr></thead>
+<tbody>
+<tr><td>L1 高价值高复购</td><td>12000</td><td>21.4%</td><td>-7.70</td><td>0.0（不发）</td><td>-0.04</td></tr>
+<tr><td>L2 高价值低复购</td><td>9000</td><td>6.2%</td><td>+7.26</td><td>56.5</td><td>7.33</td></tr>
+<tr><td>L3 低价值高复购</td><td>15000</td><td>18.1%</td><td>-6.31</td><td>0.0（不发）</td><td>-0.04</td></tr>
+<tr><td>L4 沉默低价值</td><td>24000</td><td>3.1%</td><td>+3.99</td><td>56.5</td><td>4.03</td></tr>
+<tr><td>合计 / 加权</td><td>60000</td><td>10.98%</td><td>-26079.5（统一发）</td><td>—</td><td>161505.4（分层发）</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h6">六、分层发券：四层里两层不该发</h2>
+<p data-i18n="post.rc.p6a">每层单独求最优：L1 的最优面额是 0 元（人均 -0.04 元，只剩触达费，发任何面额都更差）、L2 是 56.5 元（人均 7.33 元）、L3 是 0 元（-0.04 元）、L4 是 56.5 元（人均 4.03 元）。分层执行：12000×(-0.04) + 9000×7.33 + 15000×(-0.04) + 24000×4.03 ≈ 16.15 万元，与脚本 161505.4 元一致。</p>
+<p data-i18n="post.rc.p6b">和全池统一发的 -26079.5 元比，差 187584.9 元。这 18.8 万不是「省下来的券钱」，是「把不该发的人划掉」——把 L1 与 L3 共 27000 人从名单里删掉，同时把面额从 54 元微调到 56.5 元。金额构成：约 17.8 万来自删名单，约 1 万来自面额微调。</p>
+<p data-i18n="post.rc.p6c">L1/L3 不发券不等于不运营。高自然复购层该给的是服务与权益——优先发货、专属客服、积分加倍、新品先试，不是现金补贴。用券去打 21.4% 自然复购的人，是在替本来就会发生的行为付费，这是召回券最大的浪费来源，也是唯一一个不做模型就能看出来的浪费。</p>
+<p data-i18n="post.rc.p6d">一个反直觉的执行提醒：删掉 27000 个名字比调面额难推动得多，因为它伤的是「活动覆盖人数」这个 KPI。要么先把考核口径从覆盖人数改成增量净收益，要么这场分层永远落不了地。</p>
+<h2 data-i18n="post.rc.h7">七、门槛档：满 299 比满 199 多 1.88 万，满 399 就过头</h2>
+<p data-i18n="post.rc.p7a">同一张 53.5 元券挂三种门槛：满 199（响应不打折、客单 268 元）人均 3.70 元、池 222014.9 元；满 299（响应折 14%、客单抬到 302 元）人均 4.01 元、池 240813.8 元；满 399（响应只剩 55%、客单 360 元）人均 3.11 元、池 186456.2 元。门槛不是越低越好，也不是越高越好。</p>
+<p data-i18n="post.rc.p7b">门槛的作用不是省钱，是抬客单。满 299 的凑单增额 34 元按 21% 边际毛利计（凑单件多是配件与低价凑单品，还要多付一次履约与包装，不能按 42% 算），贡献 7.14 元；响应折 14% 损失一部分增量，两边相抵后仍多赚 1.88 万。满 399 把响应砍到 55%，客单溢价补不回来。</p>
+<p data-i18n="post.rc.p7c">门槛与面额必须同时定，且用同一套响应曲线。先定面额再补门槛，等于把响应折减漏掉一半，是这类方案最常见的算术漏洞。</p>
+<div class="table-wrap"><table><caption>表 4 门槛三档（面额固定 53.5 元，凑单部分按 21% 边际毛利计）</caption>
+<thead><tr><th>门槛</th><th>响应折减系数</th><th>客单（元）</th><th>复购率</th><th>人均净收益（元）</th><th>池净收益（元）</th></tr></thead>
+<tbody>
+<tr><td>满 199</td><td>1.00</td><td>268</td><td>22.73%</td><td>3.70</td><td>222014.9</td></tr>
+<tr><td>满 299</td><td>0.86</td><td>302</td><td>20.75%</td><td>4.01</td><td>240813.8</td></tr>
+<tr><td>满 399</td><td>0.55</td><td>360</td><td>16.37%</td><td>3.11</td><td>186456.2</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h8">八、毛利率否决线：30.2% 以下，任何面额都别发</h2>
+<p data-i18n="post.rc.p8a">毛利 42% 时最优 53.5 元、人均 3.70 元；40% 时 52 元、2.96 元；36% 时 48 元、1.60 元；33% 时 44 元、0.70 元；31% 时 41 元、0.19 元；30% 时 39 元、-0.04 元（池 -2580.8 元）；29% 时最优面额直接掉到 0。临界点 30.2%。</p>
+<p data-i18n="post.rc.p8b">为什么这么敏感：券成本是现金、按面额走，增量收益按毛利走。毛利率每掉 1 个点，单均毛利掉 2.68 元，最优面额掉 0.5 到 1.5 元，人均收益掉 0.3 元以上。清仓季、大促叠券、尾货打包时毛利率本来就在低位，这时候发大额召回券最危险——活动越热闹，亏得越确定。</p>
+<p data-i18n="post.rc.p8c">口径也要说清楚：这里的 42% 是扣掉平台佣金与履约后的商品毛利，不是 GMV 毛利率。拿 GMV 毛利率来套这条否决线，会系统性高估 8 到 12 个点，直接得出「可以发」的错误结论。这类错通常不是算错，是定义换了而没人发现。</p>
+<div class="table-wrap"><table><caption>表 5 毛利率敏感度：否决线在 30.2%</caption>
+<thead><tr><th>毛利率</th><th>单均毛利（元）</th><th>最优面额（元）</th><th>人均净收益（元）</th><th>池净收益（元）</th></tr></thead>
+<tbody>
+<tr><td>42%</td><td>112.56</td><td>53.5</td><td>3.70</td><td>222014.9</td></tr>
+<tr><td>40%</td><td>107.20</td><td>52.0</td><td>2.96</td><td>177529.2</td></tr>
+<tr><td>38%</td><td>101.84</td><td>50.0</td><td>2.26</td><td>135316.9</td></tr>
+<tr><td>36%</td><td>96.48</td><td>48.0</td><td>1.60</td><td>95711.2</td></tr>
+<tr><td>34%</td><td>91.12</td><td>45.5</td><td>0.99</td><td>59147.2</td></tr>
+<tr><td>32%</td><td>85.76</td><td>42.5</td><td>0.44</td><td>26144.0</td></tr>
+<tr><td>31%</td><td>83.08</td><td>41.0</td><td>0.19</td><td>11200.2</td></tr>
+<tr><td>30%</td><td>80.40</td><td>39.0</td><td>-0.04</td><td>-2580.8</td></tr>
+<tr><td>29%</td><td>77.72</td><td>0.0</td><td>-0.04</td><td>-2700.0</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h9">九、自然复购率否决线：15.9% 以上，别用券去抢</h2>
+<p data-i18n="post.rc.p9a">自然复购 8.6% 时最优 53.5 元、人均 3.70 元；12% 时 51 元、1.92 元；16% 时 47.5 元、-0.04 元（池 -2485.3 元）；21.4% 时最优面额 0 元。临界 15.9%。复购率越高，能发券的空间越小，因为白拿比例越高。</p>
+<p data-i18n="post.rc.p9b">这条回答的是最常被问、也最容易答错的问题：竞品补贴加到不眨眼，我们跟不跟？先算这层的自然复购率。竞品补贴会把一部分本来要买的老客训练成「等你发券才买」，这个动作一旦把这层自然复购从 8.6% 推到 15.9% 以上，你的发券空间就归零了——此时正确动作是修商品、修履约、修客服响应，不是加面额。加面额只是把白拿比例继续放大。</p>
+<p data-i18n="post.rc.p9c">同一批人只会被一张券打中，所以两个池子的口径不能混。L1 的 21.4% 早已越线，对它发任何面额都是白给；L4 的 3.1% 是最该发的一层。这与第六节的结论是同一件事的两面。</p>
+<div class="table-wrap"><table><caption>表 6 自然复购率敏感度：p0 既是分母，也是漏洞</caption>
+<thead><tr><th>自然复购率</th><th>最优面额（元）</th><th>复购率</th><th>人均净收益（元）</th><th>池净收益（元）</th></tr></thead>
+<tbody>
+<tr><td>3.1%</td><td>57.5</td><td>18.70%</td><td>6.76</td><td>405620.3</td></tr>
+<tr><td>6.2%</td><td>55.5</td><td>21.09%</td><td>5.01</td><td>300445.2</td></tr>
+<tr><td>8.6%</td><td>53.5</td><td>22.73%</td><td>3.70</td><td>222014.9</td></tr>
+<tr><td>12.0%</td><td>51.0</td><td>25.14%</td><td>1.92</td><td>115474.2</td></tr>
+<tr><td>16.0%</td><td>47.5</td><td>27.69%</td><td>-0.04</td><td>-2485.3</td></tr>
+<tr><td>21.4%</td><td>0.0</td><td>21.40%</td><td>-0.04</td><td>-2700.0</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.rc.h10">十、落地清单：四条硬检查，缺一条就别上</h2>
+<p data-i18n="post.rc.p10a">四条按顺序执行，任何一条没过就别发券：</p>
+<ol class="post-list">
+<li data-i18n="post.rc.li1">面额逐层解，禁止在全池曲线上取极值；全池曲线只用来定预算上限。</li>
+<li data-i18n="post.rc.li2">发券前先查两条否决线：毛利率低于 30.2% 不发，该层自然复购高于 15.9% 不发。</li>
+<li data-i18n="post.rc.li3">券成本按核销计、触达按全池计，deadweight 单独列账，不许混进增量。</li>
+<li data-i18n="post.rc.li4">门槛与面额同时定，且与面额共用同一套响应曲线；本轮可执行组合是 56.5 元 + 满 299。</li>
+</ol>
+<p data-i18n="post.rc.p10b">第四条最容易错：先定面额再补门槛，等于把响应折减漏掉一半。第一条最难推动：它要求把 27000 个名字从名单里删掉。</p>
+<h2 data-i18n="post.rc.h11">十一、复现脚本：零依赖，跑出上面全部表格</h2>
+<p data-i18n="post.rc.p11a">下面这份脚本只用标准库，逐项复现本文每一个数字。改 N、AOV、G、P0、L、K、D50、C 八个参数就能套到自己池子上。L 是响应上限增量、K 是响应斜率、D50 是半饱和面额，这三个是响应曲线的形状参数，用历史券活动的复购率反推即可。</p>
+<p data-i18n="post.rc.p11b">参数来源与假设都写在代码里：沉默池按 90 天未复购定义，客单取近 12 个月中位数，毛利率扣平台佣金与履约。跑之前请把这三项换成自己口径的值，直接抄参数是这类文章最容易被误用的地方。</p>
+<div class="table-wrap"><pre><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;老客召回券增量性与最优面额：零依赖真值计算&quot;&quot;&quot;
+import math
+
+N = 60000          # 沉默 90 天以上客池
+AOV = 268.0        # 历史客单价
+G = 0.42           # 毛利率
+P0 = 0.086         # 30 天自然复购率（不发券）
+L = 0.22           # 响应上限增量
+K = 0.075          # 响应斜率
+D50 = 45.0         # 半饱和面额
+C = 0.045          # 单次触达成本（短信）
+
+GM = AOV * G       # 单均毛利 112.56
+
+
+def sig(x):
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def resp(d, p0=P0, l=L, k=K, d50=D50):
+    lo = sig(-k * d50)
+    return p0 + l * (sig(k * (d - d50)) - lo) / (1 - lo)
+
+
+def net(d, p0=P0, l=L, k=K, d50=D50, gm=GM, c=C):
+    p = resp(d, p0, l, k, d50)
+    return p * (gm - d) - p0 * gm - c, p
+
+
+def optimum(p0=P0, l=L, k=K, d50=D50, gm=GM, c=C):
+    best = (0.0, net(0.0, p0, l, k, d50, gm, c)[0])
+    d = 0.0
+    while d &lt;= 150.0:
+        r = net(d, p0, l, k, d50, gm, c)[0]
+        if r &gt; best[1]:
+            best = (d, r)
+        d = round(d + 0.5, 1)
+    return best
+
+
+def breakeven_pp(d, p0=P0, gm=GM, c=C):
+    &quot;&quot;&quot;临界增量率（百分点）：让增量毛利刚好抵消 deadweight + 触达成本&quot;&quot;&quot;
+    return (p0 * d + c) / (gm - d) * 100
+
+
+print(&quot;=== 0 参数 ===&quot;)
+print(&quot;单均毛利 %.2f 元 | 自然复购 %.1f%% | 临界面额(自然复购者白拿) 口径&quot; % (GM, P0 * 100))
+
+print(&quot;\n=== 1 临界增量率（百分点）与相对提升要求 ===&quot;)
+for d in (10, 20, 30, 40, 54, 60, 80):
+    pp = breakeven_pp(d)
+    print(&quot;面额 %3d 元 | 临界增量 %.2f pp | 相当于自然复购的 %.1f%% 相对提升&quot; % (d, pp, pp / (P0 * 100) * 100))
+
+print(&quot;\n=== 2 面额扫描（全量 60000 人） ===&quot;)
+for d in (0, 10, 20, 30, 40, 50, 54, 60, 70, 80, 100):
+    r, p = net(d)
+    print(&quot;面额 %3d 元 | 复购率 %.2f%% | 增量 %.2f pp | 人均净收益 %6.2f 元 | 池净收益 %9.1f 元&quot;
+          % (d, p * 100, (p - P0) * 100, r, r * N))
+
+od, orr = optimum()
+op = resp(od)
+print(&quot;\n无约束最优面额 %.1f 元 | 复购率 %.2f%% | 增量 %.2f pp | 人均 %.2f 元 | 池净收益 %.1f 元&quot;
+      % (od, op * 100, (op - P0) * 100, orr, orr * N))
+print(&quot;自然复购者白拿券成本 %.1f 元/期 | 占增量毛利 %.1f%%&quot;
+      % (P0 * od * N, P0 * od / ((op - P0) * (GM - od)) * 100))
+
+print(&quot;\n=== 3 阈值统一发 vs 分层发 ===&quot;)
+layers = [
+    (&quot;L1 高价值高自然复购&quot;, 12000, 0.214, 0.10),
+    (&quot;L2 高价值低自然复购&quot;, 9000, 0.062, 0.28),
+    (&quot;L3 低价值高自然复购&quot;, 15000, 0.181, 0.09),
+    (&quot;L4 沉默低价值&quot;, 24000, 0.031, 0.15),
+]
+tot_flat = 0.0
+tot_layer = 0.0
+for name, n, p0, l in layers:
+    r_flat, p_flat = net(od, p0=p0, l=l)
+    od_l, r_l = optimum(p0=p0, l=l)
+    if r_l &lt;= 0:
+        od_l, r_l = 0.0, net(0.0, p0=p0, l=l)[0]
+    tot_flat += r_flat * n
+    tot_layer += r_l * n
+    print(&quot;%s | 人数 %5d | 自然复购 %.1f%% | 统一54元人均 %6.2f 元 | 本层最优面额 %5.1f 元 | 人均 %6.2f 元&quot;
+          % (name, n, p0 * 100, r_flat, od_l, r_l))
+print(&quot;统一 %.1f 元券全量发：%9.1f 元 | 分层发：%9.1f 元 | 差额 %9.1f 元&quot;
+      % (od, tot_flat, tot_layer, tot_layer - tot_flat))
+
+print(&quot;\n=== 4 门槛档位（响应折减 + 凑单客单提升，凑单部分按半毛利计） ===&quot;)
+ADD_G = 0.21
+for m, f, uplift in ((199, 1.00, 0.0), (299, 0.86, 34.0), (399, 0.55, 92.0)):
+    d = 53.5
+    p = P0 + (resp(d) - P0) * f
+    gm2 = GM + uplift * ADD_G
+    r = p * (gm2 - d) - P0 * GM - C
+    print(&quot;门槛 满%3d | 响应折减 %.2f | 客单 %.0f 元 | 复购率 %.2f%% | 人均净收益 %6.2f 元 | 池 %9.1f 元&quot;
+          % (m, f, AOV + uplift, p * 100, r, r * N))
+
+print(&quot;\n=== 5 毛利率否决线（1 个百分点一档） ===&quot;)
+g = 0.42
+while g &gt;= 0.25:
+    gm2 = AOV * g
+    d, r = optimum(gm=gm2)
+    print(&quot;毛利率 %2.0f%% | 单均毛利 %6.2f 元 | 最优面额 %5.1f 元 | 人均 %6.2f 元 | 池 %9.1f 元&quot;
+          % (g * 100, gm2, d, r, r * N))
+    g = round(g - 0.01, 2)
+
+print(&quot;\n=== 6 自然复购率敏感度（p0 既是分母也是漏洞） ===&quot;)
+for p0 in (0.031, 0.062, 0.086, 0.120, 0.160, 0.214):
+    d, r = optimum(p0=p0)
+    print(&quot;自然复购 %5.1f%% | 最优面额 %5.1f 元 | 复购率 %.2f%% | 人均 %6.2f 元 | 池 %9.1f 元&quot;
+          % (p0 * 100, d, resp(d, p0=p0) * 100, r, r * N))
+</code></pre></div>
+<h2 data-i18n="post.rc.h12">十二、一句话收束</h2>
+<p data-i18n="post.rc.p12">召回券从来不是发多少钱的题，是发给谁、以及你所在的那一层还剩多少毛利空间。《孙子》讲「先为不可胜」——先守住自己那层的两条否决线，再谈怎么出手。汇总曲线上最好看的那个点，往往正是落地亏得最狠的那个点。</p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>
