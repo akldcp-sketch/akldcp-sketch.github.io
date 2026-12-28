@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI 技能包</category>
+      <description>提示词缓存的临界命中率是 21.74%：10 小时工时下单包日请求不到 154 次就是白付写入溢价。20 个包全上 5 分钟 TTL 只省 36.80%，中频段选错 TTL 每天多付 19.755 元，给长尾误开缓存只多付 0.934 元；一个日期变量就能把命中率打到 0，比不缓存还贵 25%。附六张表与零依赖脚本。</description>
+    </item>
     <item>
       <title>老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html</link>

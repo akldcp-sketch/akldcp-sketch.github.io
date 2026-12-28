@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价 - 扶摇</title>
+  <meta name="description" content="提示词缓存的临界命中率是 21.74%：10 小时工时下单包日请求不到 154 次就是白付写入溢价。20 个包全上 5 分钟 TTL 只省 36.80%，中频段选错 TTL 每天多付 19.755 元，给长尾误开缓存只多付 0.934 元；一个日期变量就能把命中率打到 0，比不缓存还贵 25%。附六张表与零依赖脚本。">
+  <meta property="og:title" content="提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价 - 扶摇">
+  <meta property="og:description" content="提示词缓存的临界命中率是 21.74%：10 小时工时下单包日请求不到 154 次就是白付写入溢价。20 个包全上 5 分钟 TTL 只省 36.80%，中频段选错 TTL 每天多付 19.755 元，给长尾误开缓存只多付 0.934 元；一个日期变量就能把命中率打到 0，比不缓存还贵 25%。附六张表与零依赖脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价 - 扶摇">
+  <meta name="twitter:description" content="提示词缓存的临界命中率是 21.74%：10 小时工时下单包日请求不到 154 次就是白付写入溢价。20 个包全上 5 分钟 TTL 只省 36.80%，中频段选错 TTL 每天多付 19.755 元，给长尾误开缓存只多付 0.934 元；一个日期变量就能把命中率打到 0，比不缓存还贵 25%。附六张表与零依赖脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html">
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body .table-cap { font-size: 13px; color: var(--muted); margin: 18px 0 6px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .post-body ol, .post-body ul { margin: 0 0 20px; padding-left: 24px; }
+    .post-body li { margin-bottom: 8px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html"},"headline":"提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价","description":"提示词缓存的临界命中率是 21.74%：10 小时工时下单包日请求不到 154 次就是白付写入溢价。20 个包全上 5 分钟 TTL 只省 36.80%，中频段选错 TTL 每天多付 19.755 元，给长尾误开缓存只多付 0.934 元；一个日期变量就能把命中率打到 0，比不缓存还贵 25%。附六张表与零依赖脚本。","inLanguage":"zh-CN","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI 技能包","keywords":"AI技能包,提示词缓存,缓存命中率,盈亏平衡,写入溢价,TTL,前缀稳定性,每百万token单价,成本门槛,命中率"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI 技能包实战","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价","item":"https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html"},"headline":"Do Not Sign Off on Prompt Caching by Hit Rate: the Break-Even Is 21.74%, and Any Skill Pack Under 154 Calls a Day Just Pays the Write Premium","description":"Prompt caching breaks even at a 21.74% hit rate: over a 10-hour day any skill pack under 154 calls just pays the write premium. A 5-minute TTL on all 20 packs saves only 36.80%, a wrong TTL in the mid band costs 19.755 CNY a day, and one date variable drops the hit rate to zero, 25% dearer than no caching.","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"AI Skill Pack","keywords":"ai skill pack,prompt caching,cache hit rate,break-even,write premium,ttl,prefix stability,cost per million tokens"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"AI Skill Practice","item":"https://akldcp-sketch.github.io/ai-skill-practice.html"},{"@type":"ListItem","position":3,"name":"Do Not Sign Off on Prompt Caching by Hit Rate: the Break-Even Is 21.74%, and Any Skill Pack Under 154 Calls a Day Just Pays the Write Premium","item":"https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html"}]}</script>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+        <p class="eyebrow"><a href="../ai-skill-practice.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.pc.title">提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价</h1>
+        <p class="post-meta"><time datetime="2026-12-28">2026-12-28</time> · <span data-i18n="post.pc.tag">AI 技能包</span></p>
+<div class="post-body">
+<p data-i18n="post.pc.lead">提示词缓存被当成了一个开关：开了就省，不开就亏。它不是。缓存的本质是拿一笔写入溢价去换读取折扣，中间隔着一个硬前提——同一段前缀必须在 TTL 窗口内被重复调用。这一轮把这笔账摊开算：基准输入单价 3.00 元/百万 token，缓存写入溢价 1.25 倍（5 分钟 TTL）与 2.00 倍（1 小时 TTL），缓存读取 0.10 倍，可缓存前缀 12000 token 起，20 个技能包合计 2888 次/天，10 小时工时。结论先摆出来：临界命中率 21.74%，10 小时工时下单包日请求门槛 154 次；20 个包全部上 5 分钟 TTL 只省 36.80%；把只够 1 小时门槛的 10 个中频包硬塞进 5 分钟 TTL，每天多付 19.755 元；而一个拼在提示词开头的日期变量，能把命中率打到 0，让日成本从 8.736 元涨到 36.750 元，比完全不开缓存还贵 25%。</p>
+<h2 data-i18n="post.pc.h1">一、先把账写成一条线：临界命中率 21.74%</h2>
+<p data-i18n="post.pc.p1a">设命中率为 h，写入溢价倍数 w，读取折扣 d（均以普通输入价为 1）。那么每单位 token 的成本倍数是 w×(1−h) + d×h，而无缓存恒为 1。缓存划得来的唯一条件，是这个倍数小于 1。</p>
+<pre class="formula"><code>每 token 成本倍数 = w × (1 − h) + d × h
+打平条件      →  w × (1 − h) + d × h = 1
+临界命中率 h* →  (w − 1) ÷ (w − d)
+最小复用 N*   →  (w − d) ÷ (1 − d)
+w = 1.25, d = 0.10  →  h* = 0.25 ÷ 1.15 = 21.74%，N* = 1.2778 次</code></pre>
+<p data-i18n="post.pc.p1b">解出临界命中率：h* = (w−1) ÷ (w−d)。代入 w=1.25、d=0.10，得 0.25 ÷ 1.15 = 21.74%。这个数字不随单价变，只随写入溢价与读取折扣变——换成任何厂商的倍数关系，同一套算法直接复算。</p>
+<p data-i18n="post.pc.p1c">同一件事还有个单前缀口径，落地时更好用：一个前缀至少要被复用 N* = (w−d) ÷ (1−d) = 1.2778 次。低于 1.278 次，写入溢价一定收不回来。也就是说，一个前缀在 TTL 内只被用到 1 次，你付的是全额加 25%；被用到 2 次，才开始有得赚。表 1 是写入溢价从 1.00 到 2.50 时的两条线。</p>
+<div class="table-wrap"><table><caption>表 1 写入溢价与两条临界线（读取折扣 0.10）</caption>
+<thead><tr><th>写入溢价 w</th><th>最小复用次数 N*</th><th>临界命中率 h*</th><th>h* 处的成本倍数</th></tr></thead>
+<tbody>
+<tr><td>1.00</td><td>1.0000</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>1.25</td><td>1.2778</td><td>21.74%</td><td>0.00%</td></tr>
+<tr><td>1.50</td><td>1.5556</td><td>35.71%</td><td>0.00%</td></tr>
+<tr><td>2.00</td><td>2.1111</td><td>52.63%</td><td>0.00%</td></tr>
+<tr><td>2.50</td><td>2.6667</td><td>62.50%</td><td>0.00%</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.pc.h2">二、TTL 是第一个要拍的变量，不是默认值</h2>
+<p data-i18n="post.pc.p2a">5 分钟 TTL 的写入溢价是 1.25 倍，1 小时 TTL 是 2.00 倍。溢价一翻，临界命中率从 21.74% 跳到 52.63%，最小复用次数从 1.2778 爬到 2.1111。直观解释：TTL 越长，每次写入买到的窗口越长，厂商收的溢价也越高，你得用更多次复用去摊薄那一笔更贵的写入。</p>
+<p data-i18n="post.pc.p2b">但别急着下结论说长 TTL 不划算。溢价提高的同时，窗口数量掉了一个量级——10 小时工时里，5 分钟 TTL 有 120 个窗口，1 小时 TTL 只有 10 个。真正的取舍在第四节才显形：长 TTL 要求更高的命中率，却把日请求门槛从 154 次砍到 22 次。</p>
+<h2 data-i18n="post.pc.h3">三、命中率不是节省率：90% 命中也只省 78.50%</h2>
+<p data-i18n="post.pc.p3a">命中的 token 依然按 0.10 倍计费，它不是免费的。所以把命中率当节省率，是这类测算里最常见的一处高估——90% 命中对应的成本倍数是 0.2150，节省 78.50%；96% 命中是 0.1460，节省 85.40%。厂商宣传口径里的「最高省 90%」，对应的是命中率 100%、且前缀永不失效的理想态，现实里拿不到。</p>
+<p data-i18n="post.pc.p3b">由此得出第一个可用判据：汇报节省额要用加权平均单价算，节省率 = 1 − [w×(1−h) + d×h]；任何把命中率直接当节省率的报表，都要退回重算。表 2 是这张对照表，请特别看 21.74% 那一行——成本倍数正好 1.0000。</p>
+<div class="table-wrap"><table><caption>表 2 命中率、成本倍数与真实节省率（写入 1.25 倍、读取 0.10 倍）</caption>
+<thead><tr><th>命中率 h</th><th>成本倍数</th><th>真实节省率</th></tr></thead>
+<tbody>
+<tr><td>0%</td><td>1.2500</td><td>-25.00%</td></tr>
+<tr><td>10%</td><td>1.1350</td><td>-13.50%</td></tr>
+<tr><td>21.74%</td><td>1.0000</td><td>+0.00%</td></tr>
+<tr><td>30%</td><td>0.9050</td><td>+9.50%</td></tr>
+<tr><td>50%</td><td>0.6750</td><td>+32.50%</td></tr>
+<tr><td>70%</td><td>0.4450</td><td>+55.50%</td></tr>
+<tr><td>90%</td><td>0.2150</td><td>+78.50%</td></tr>
+<tr><td>96%</td><td>0.1460</td><td>+85.40%</td></tr>
+<tr><td>100%</td><td>0.1000</td><td>+90.00%</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.pc.h4">四、落地门槛不是全局命中率，是单包日请求 154 次</h2>
+<p data-i18n="post.pc.p4a">命中率是概率，运营要的是绝对量。10 小时工时 ÷ TTL = 窗口数：5 分钟 TTL 是 120 个窗口，1 小时 TTL 是 10 个。每个窗口只要收到请求，就要付一次写入；窗口内多出来的请求才算命中。于是单包日请求门槛 = 窗口数 × N*，5 分钟 TTL 是 120 × 1.2778 = 153.33，取整 154 次/天；1 小时 TTL 是 10 × 2.1111 = 21.11，取整 22 次/天。</p>
+<p data-i18n="post.pc.p4b">换成时间口径更好沟通：5 分钟 TTL 下，同一前缀的平均调用间隔必须短于 300 ÷ 1.2778 = 234.8 秒；1 小时 TTL 下必须短于 3600 ÷ 2.1111 = 1705.3 秒。间隔一旦超过，前缀在窗口里只出现一次，命中率是 0，那笔 25% 或 100% 的写入溢价就是纯损失。这条判据比任何命中率仪表盘都先决——先看间隔，再看命中率。</p>
+<h2 data-i18n="post.pc.h5">五、20 个技能包的全量账：全上 5 分钟 TTL 只省 36.80%</h2>
+<p data-i18n="post.pc.p5a">把一支 20 个技能包、2888 次/天的队伍摊开算（表 3）。不缓存基线 112.875 元/天；全部上 5 分钟 TTL 是 71.335 元，省 36.80%；全部上 1 小时 TTL 是 24.546 元，省 78.25%；逐包选最优是 23.612 元，省 79.08%。第一眼结论是「短 TTL 几乎没用」——因为日请求量最大的三个包（700、500、410 次）在 5 分钟 TTL 下的命中率只有 82.9%、76.0%、70.7%，全年无休地每 5 分钟付一次写入。</p>
+<div class="table-wrap"><table><caption>表 3 20 个技能包三种方案的日成本（元，前缀长度按各自 system prompt 计）</caption>
+<thead><tr><th>技能包</th><th>日请求</th><th>前缀 token</th><th>不缓存</th><th>5 分钟 TTL（命中率）</th><th>1 小时 TTL（命中率）</th><th>该包最优</th></tr></thead>
+<tbody>
+<tr><td>商品标题生成</td><td>700</td><td>14000</td><td>29.400</td><td>8.736（82.9%）</td><td>3.738（98.6%）</td><td>1 小时 · 3.738</td></tr>
+<tr><td>客服工单分类</td><td>500</td><td>9000</td><td>13.500</td><td>5.076（76.0%）</td><td>1.863（98.0%）</td><td>1 小时 · 1.863</td></tr>
+<tr><td>会话摘要</td><td>410</td><td>16000</td><td>19.680</td><td>8.592（70.7%）</td><td>2.880（97.6%）</td><td>1 小时 · 2.880</td></tr>
+<tr><td>差评归因</td><td>260</td><td>12000</td><td>9.360</td><td>5.904（53.8%）</td><td>1.620（96.2%）</td><td>1 小时 · 1.620</td></tr>
+<tr><td>广告文案变体</td><td>210</td><td>11000</td><td>6.930</td><td>5.247（42.9%）</td><td>1.320（95.2%）</td><td>1 小时 · 1.320</td></tr>
+<tr><td>详情页合规检查</td><td>180</td><td>15000</td><td>8.100</td><td>7.020（33.3%）</td><td>1.665（94.4%）</td><td>1 小时 · 1.665</td></tr>
+<tr><td>采购建议</td><td>150</td><td>13000</td><td>5.850</td><td>5.967（20.0%）</td><td>1.326（93.3%）</td><td>1 小时 · 1.326</td></tr>
+<tr><td>退款理由聚类</td><td>130</td><td>8000</td><td>3.120</td><td>3.624（7.7%）</td><td>0.768（92.3%）</td><td>1 小时 · 0.768</td></tr>
+<tr><td>邮件跟进稿</td><td>105</td><td>10000</td><td>3.150</td><td>3.938（0.0%）</td><td>0.885（90.5%）</td><td>1 小时 · 0.885</td></tr>
+<tr><td>质检报告摘要</td><td>88</td><td>14000</td><td>3.696</td><td>4.620（0.0%）</td><td>1.168（88.6%）</td><td>1 小时 · 1.168</td></tr>
+<tr><td>SKU 描述补全</td><td>70</td><td>9000</td><td>1.890</td><td>2.362（0.0%）</td><td>0.702（85.7%）</td><td>1 小时 · 0.702</td></tr>
+<tr><td>竞品参数对照</td><td>56</td><td>12000</td><td>2.016</td><td>2.520（0.0%）</td><td>0.886（82.1%）</td><td>1 小时 · 0.886</td></tr>
+<tr><td>会议纪要提炼</td><td>45</td><td>11000</td><td>1.485</td><td>1.856（0.0%）</td><td>0.775（77.8%）</td><td>1 小时 · 0.775</td></tr>
+<tr><td>知识库问答改写</td><td>36</td><td>13000</td><td>1.404</td><td>1.755（0.0%）</td><td>0.881（72.2%）</td><td>1 小时 · 0.881</td></tr>
+<tr><td>汇率播报</td><td>28</td><td>7000</td><td>0.588</td><td>0.735（0.0%）</td><td>0.458（64.3%）</td><td>1 小时 · 0.458</td></tr>
+<tr><td>库存预警解读</td><td>22</td><td>12000</td><td>0.792</td><td>0.990（0.0%）</td><td>0.763（54.5%）</td><td>1 小时 · 0.763</td></tr>
+<tr><td>供应商议价稿</td><td>18</td><td>15000</td><td>0.810</td><td>1.012（0.0%）</td><td>0.936（44.4%）</td><td>不开 · 0.810</td></tr>
+<tr><td>周报汇总</td><td>14</td><td>13000</td><td>0.546</td><td>0.682（0.0%）</td><td>0.796（28.6%）</td><td>不开 · 0.546</td></tr>
+<tr><td>招聘 JD 优化</td><td>10</td><td>9000</td><td>0.270</td><td>0.338（0.0%）</td><td>0.540（0.0%）</td><td>不开 · 0.270</td></tr>
+<tr><td>政策解读</td><td>6</td><td>16000</td><td>0.288</td><td>0.360（0.0%）</td><td>0.576（0.0%）</td><td>不开 · 0.288</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.pc.h6">六、真正亏在给中频段选错 TTL：每天多付 19.755 元</h2>
+<p data-i18n="post.pc.p6a">按两条门槛把 20 个包切三段（表 4）：6 个包过 5 分钟门槛，10 个包只过 1 小时门槛，4 个包两条都不过。教科书口径到这里会说长尾不配用缓存，但算完账是另一回事——那 10 个中频包，用 1 小时 TTL 是全场最划算的：命中率从 93.3% 到 54.5%，日成本合计 8.612 元。它们真正的风险是被统一成 5 分钟 TTL：同样这 10 个包要花 28.367 元，每天多付 19.755 元，一年多付 7210.6 元。选 TTL 这件事上，中频段的一个档位值七千块，高频段反而没有选择余地——只能上短 TTL。</p>
+<p data-i18n="post.pc.p6b">第二段是那 4 个长尾包（日请求 18、14、10、6 次）。它们即便用 1 小时 TTL 也亏：合计多付 0.934 元/天，一年 340.8 元。这个 0.934 正好等于「全部 1 小时 TTL」与「逐包选最优」的差额 24.546 − 23.612，两笔账互相对上，说明长尾的成本风险已经小到不值得再花时间。把两个数并排看：长尾误开缓存一年亏 340.8 元，中频段选错 TTL 一年亏 7210.6 元，差 21 倍。判据由此定死——先按下限把包切成段，再给每段配一个 TTL，长尾的精度不必追，中频段的那一档必须算准。</p>
+<div class="table-wrap"><table><caption>表 4 按门槛分三段与推荐档位</caption>
+<thead><tr><th>区间</th><th>包数</th><th>包含技能包</th><th>推荐</th></tr></thead>
+<tbody>
+<tr><td>5 分钟门槛也过（日请求 ≥ 154）</td><td>6</td><td>商品标题生成、客服工单分类、会话摘要、差评归因、广告文案变体、详情页合规检查</td><td>5 分钟 TTL</td></tr>
+<tr><td>只过 1 小时门槛（22 ≤ 日请求 < 154）</td><td>10</td><td>采购建议、退款理由聚类、邮件跟进稿、质检报告摘要、SKU 描述补全、竞品参数对照、会议纪要提炼、知识库问答改写、汇率播报、库存预警解读</td><td>1 小时 TTL</td></tr>
+<tr><td>两条门槛都不过（日请求 < 22）</td><td>4</td><td>供应商议价稿、周报汇总、招聘 JD 优化、政策解读</td><td>不开缓存</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.pc.h7">七、伪前缀：一个日期变量把 8.736 元变成 36.750 元</h2>
+<p data-i18n="post.pc.p7a">前面全部结论都建立在一个隐含前提上：前缀真的相同。缓存的匹配是前缀逐 token 一致，开头插进任何动态内容，缓存就从那一刻起彻底失效。拿日请求 700 次、前缀 14000 token 的商品标题生成包算（表 5）：前缀干净时命中率 82.9%、日成本 8.736 元；开头拼进「今天日期 + 店铺编号」，有效前缀变成 20 个，每个前缀只剩 35 次/天，命中率归零，日成本 36.750 元——比不缓存的 29.400 元还贵 25.00%。</p>
+<p data-i18n="post.pc.p7b">有效前缀到 5 个时还有救：命中率 14.3%，日成本 31.920 元，比基线高 8.57%——仍然是亏，只是亏得少。这里有一条容易被忽略的界线：有效前缀数一旦让「每前缀日请求」掉到 154 次以下，5 分钟 TTL 的账就翻负，而它翻负的速度比直觉快——不是省得少，是比不开还贵。判据很硬：动态变量一律放在静态前缀之后，凡是日期、用户 ID、门店号、检索片段，全部挪到 user 消息里。</p>
+<div class="table-wrap"><table><caption>表 5 有效前缀数对命中率与日成本的影响（700 次/天，14000 token）</caption>
+<thead><tr><th>有效前缀数</th><th>每前缀日请求</th><th>命中率</th><th>日成本（元）</th><th>相对不缓存</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>700.0</td><td>82.9%</td><td>8.736</td><td>-70.29%</td></tr>
+<tr><td>5</td><td>140.0</td><td>14.3%</td><td>31.920</td><td>+8.57%</td></tr>
+<tr><td>20</td><td>35.0</td><td>0.0%</td><td>36.750</td><td>+25.00%</td></tr>
+<tr><td>60</td><td>11.7</td><td>0.0%</td><td>36.750</td><td>+25.00%</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.pc.h8">八、前缀稳定化改造的回收期 114.2 天</h2>
+<p data-i18n="post.pc.p8a">伪前缀的修法是把动态变量从头部剥离，工程上不复杂：模板拆成静态段与动态段，静态段进 system，动态段进 user，20 个店铺号从「拼进前缀」改成「作为参数传入」。按一次性投入 3200 元（两个工程人日加一次回归测试）计，日节省 28.014 元，回收期 3200 ÷ 28.014 = 114.2 天，约 3.8 个月。</p>
+<p data-i18n="post.pc.p8b">这条判据的现实意义在于：缓存的第一笔钱不该花在开开关上，该花在「让前缀真的能命中」上。反过来看也成立——如果某个技能包的前缀天然不可能稳定（比如每次都要拼一份实时检索结果），那就别开缓存，直接按普通输入价买，比付了溢价再吃 0 命中便宜 25%。</p>
+<h2 data-i18n="post.pc.h9">九、命中率的收益是线性的，21.74% 以下做一半等于负收益</h2>
+<p data-i18n="post.pc.p9a">成本倍数对命中率是线性的：命中率每涨 10 个百分点，成本降 0.115 倍，从 20% 到 22% 和从 90% 到 99% 的每 pp 收益完全一样。所以不存在「先把命中率做到 60% 就不错了」这种台阶——60% 只是省 44.50%，而 21.74% 以下是负收益，中间没有可以停下来的平台。真正的非线性来自窗口数：写入次数是窗口的阶梯函数，跨过一个窗口就多一笔写入，这也是为什么门槛要用日请求量表示，而不是用命中率表示。</p>
+<h2 data-i18n="post.pc.h10">十、工时长度会把门槛整体平移：4 小时 62 次，24 小时 368 次</h2>
+<p data-i18n="post.pc.p10a">门槛里含一个窗口数，而窗口数随业务时段变。同样是 5 分钟 TTL：大促期间请求集中在 4 小时，门槛降到 62 次/天；常规 10 小时是 154 次；跨时区 24 小时连续跑，门槛涨到 368 次。1 小时 TTL 对应 9、22、51 次（表 6）。这意味着同一支队伍在大促周与小促周的最优 TTL 可能不同，缓存策略应当跟着时段走，而不是一次配置管一年。</p>
+<p data-i18n="post.pc.p10b">另外要诚实交代本文的一个简化：成本按「请求在工时内均匀分布」估算，真实请求有突发。突发对 5 分钟 TTL 是有利的（窗口更容易被打满），对 1 小时 TTL 影响不大。要更精细，就把每个窗口的实际请求数拉出来，按窗口逐笔算写入，公式不变，只是把 q ÷ 窗口数 换成真实分布。</p>
+<div class="table-wrap"><table><caption>表 6 工时长度对单包日请求门槛的影响（取整，次/天）</caption>
+<thead><tr><th>工时时段</th><th>总秒数</th><th>5 分钟窗口数</th><th>5 分钟门槛</th><th>1 小时窗口数</th><th>1 小时门槛</th></tr></thead>
+<tbody>
+<tr><td>4 小时（大促集中）</td><td>14400</td><td>48</td><td>62</td><td>4</td><td>9</td></tr>
+<tr><td>10 小时（常规）</td><td>36000</td><td>120</td><td>154</td><td>10</td><td>22</td></tr>
+<tr><td>24 小时（跨时区）</td><td>86400</td><td>288</td><td>368</td><td>24</td><td>51</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.pc.h11">十一、复现脚本：零依赖，跑出上面全部表格</h2>
+<p data-i18n="post.pc.p11a">下面这份脚本只用标准库，逐项复现本文每一个数字。改 P_UNIT（单价）、D（读取折扣）、WORK（工时秒数）和 PACKS（技能包清单）四项就能套到自己队伍上；写入溢价在 TTLS 里，按自己账单的档位填。</p>
+<pre><code>import math
+
+P_UNIT = 3.00      # 普通输入单价（元/百万 token），换成自己账单的值
+D      = 0.10      # 缓存读取折扣（0.10 倍）
+WORK   = 36000     # 每日工时秒数（10 小时）
+PREFIX = 12000     # 可缓存前缀长度（token）
+TTLS   = [(300, 1.25), (3600, 2.00)]   # (TTL 秒, 写入溢价倍数)
+
+PACKS = [           # (技能包, 日请求数, 前缀 token)
+    ("商品标题生成", 700, 14000), ("客服工单分类", 500, 9000), ("会话摘要", 410, 16000),
+    ("差评归因", 260, 12000), ("广告文案变体", 210, 11000), ("详情页合规检查", 180, 15000),
+    ("采购建议", 150, 13000), ("退款理由聚类", 130, 8000), ("邮件跟进稿", 105, 10000),
+    ("质检报告摘要", 88, 14000), ("SKU 描述补全", 70, 9000), ("竞品参数对照", 56, 12000),
+    ("会议纪要提炼", 45, 11000), ("知识库问答改写", 36, 13000), ("汇率播报", 28, 7000),
+    ("库存预警解读", 22, 12000), ("供应商议价稿", 18, 15000), ("周报汇总", 14, 13000),
+    ("招聘 JD 优化", 10, 9000), ("政策解读", 6, 16000),
+]
+
+def n_star(w, d=D):          # 单前缀最小复用次数
+    return (w - d) / (1 - d)
+
+def h_star(w, d=D):          # 临界命中率
+    return (w - 1) / (w - d)
+
+def q_star(T, w, work=WORK):  # 单包日请求门槛
+    return math.ceil(math.ceil(work / T) * n_star(w))
+
+def daily(q, L, T, w, d=D, p=P_UNIT, work=WORK):
+    windows = math.ceil(work / T)
+    writes, hits = (q, 0) if q &lt;= windows else (windows, q - windows)
+    base = q * L * p / 1e6
+    cost = (writes * L * p * w + hits * L * p * d) / 1e6
+    return cost, base, hits / q, writes, hits
+
+print("== 门槛 ==")
+for T, w in TTLS:
+    print("TTL %4ds w=%.2f | N*=%.4f | h*=%.2f%% | 门槛 %d 次/天 | 间隔上限 %.1f 秒"
+          % (T, w, n_star(w), h_star(w) * 100, q_star(T, w), T / n_star(w)))
+
+print("\n== 20 包三方案 ==")
+tb = ta = tbb = tbest = 0.0
+for name, q, l in PACKS:
+    ca, base, ha, _, _ = daily(q, l, 300, 1.25)
+    cb, _, hb, _, _ = daily(q, l, 3600, 2.00)
+    best = min((("不开", base), ("5min", ca), ("1h", cb)), key=lambda x: x[1])
+    tb += base; ta += ca; tbb += cb; tbest += best[1]
+    print("%-14s q=%4d | 基线 %7.3f | 5min %7.3f (%.1f%%) | 1h %7.3f (%.1f%%) | 最优 %s %7.3f"
+          % (name, q, base, ca, ha * 100, cb, hb * 100, best[0], best[1]))
+print("合计 基线 %.3f | 全5min %.3f (省 %.2f%%) | 全1h %.3f (省 %.2f%%) | 逐包最优 %.3f (省 %.2f%%)"
+      % (tb, ta, (1 - ta / tb) * 100, tbb, (1 - tbb / tb) * 100, tbest, (1 - tbest / tb) * 100))
+
+print("\n== 只够 1 小时门槛的包，硬上 5 分钟的代价 ==")
+mid = [x for x in PACKS if q_star(3600, 2.00) &lt;= x[1] &lt; q_star(300, 1.25)]
+hard = sum(daily(q, l, 300, 1.25)[0] for _, q, l in mid)
+right = sum(daily(q, l, 3600, 2.00)[0] for _, q, l in mid)
+print("包数 %d | 硬上5min %.3f | 1h %.3f | 多付 %.3f 元/天 | 年 %.1f 元"
+      % (len(mid), hard, right, hard - right, (hard - right) * 365))
+
+print("\n== 伪前缀 ==")
+q, l = 700, 14000
+base = q * l * P_UNIT / 1e6
+for versions in (1, 5, 20, 60):
+    c, _, h, _, _ = daily(q / versions, l, 300, 1.25)
+    print("有效前缀 %2d | 每前缀 %6.1f 次/天 | 命中率 %5.1f%% | 日成本 %7.3f | 相对基线 %+.2f%%"
+          % (versions, q / versions, h * 100, c * versions, (c * versions / base - 1) * 100))
+
+print("\n== 稳定化回收期 ==")
+before = daily(q / 20, l, 300, 1.25)[0] * 20
+after = daily(q, l, 300, 1.25)[0]
+print("改造前 %.3f | 改造后 %.3f | 日省 %.3f | 投入 3200 → 回收 %.1f 天"
+      % (before, after, before - after, 3200 / (before - after)))
+
+print("\n== 工时灵敏度 ==")
+for work in (14400, 36000, 86400):
+    print("工时 %5ds | 5min 门槛 %3d | 1h 门槛 %2d"
+          % (work, q_star(300, 1.25, work), q_star(3600, 2.00, work)))</code></pre>
+<p data-i18n="post.pc.p11b">参数来源要写清楚：单价 3.00 元/百万 token 与 1.25 倍、2.00 倍、0.10 倍这几个倍数关系，取自公开发布的缓存定价结构，用于演示倍数关系，不指向任何具体厂商；实际请以自己账单上的单价与倍数代入。统一按「窗口内只要有请求就付一次写入、其余计命中」估算，不做逐请求模拟。这些假设都写在代码里，改一处即可重算——直接抄结论才是这类文章最容易被误用的地方。</p>
+<h2 data-i18n="post.pc.h12">十二、一句话收束</h2>
+<p data-i18n="post.pc.p12">《孙子·作战》讲「日费千金，然后十万之师举矣」——缓存的写入溢价就是那笔先付的日费，钱在收益之前出去。付与不付，不看你想不想省，只看同一段前缀在 TTL 里究竟被复用了几次；这个次数算不出来，省下来的都是账面数字，亏掉的都是真账单。</p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

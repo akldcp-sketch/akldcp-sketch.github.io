@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Sign Off on Prompt Caching by Hit Rate: the Break-Even Is 21.74%, and Any Skill Pack Under 154 Calls a Day Just Pays the Write Premium</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Skill Pack</category>
+      <description>Prompt caching breaks even at a 21.74% hit rate: over a 10-hour day any skill pack under 154 calls just pays the write premium. A 5-minute TTL on all 20 packs saves only 36.80%, a wrong TTL in the mid band costs 19.755 CNY a day, and one date variable drops the hit rate to zero, 25% dearer than no caching.</description>
+    </item>
     <item>
       <title>Do Not Set a Win-Back Coupon Face Value From the Pooled Curve: a 222k Pooled Gain Becomes a 26k Loss Once You Split the Pool Into Four Layers</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-26-recall-coupon-face-value-layer-gate.html</link>

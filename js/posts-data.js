@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
     {
+    file: "2026-12-28-prompt-cache-hit-rate-breakeven-gate",
+    en: { title: "Do Not Sign Off on Prompt Caching by Hit Rate: the Break-Even Is 21.74%, and Any Skill Pack Under 154 Calls a Day Just Pays the Write Premium", summary: "Prompt caching breaks even at a 21.74% hit rate: over a 10-hour day any skill pack under 154 calls just pays the write premium. A 5-minute TTL on all 20 packs saves only 36.80%, a wrong TTL in the mid band costs 19.755 CNY a day, and one date variable drops the hit rate to zero, 25% dearer than no caching." },
+    title: "提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价",
+    date: "2026-12-28",
+    tag: "AI 技能包",
+    summary: "提示词缓存的临界命中率是 21.74%：10 小时工时下单包日请求不到 154 次就是白付写入溢价。20 个包全上 5 分钟 TTL 只省 36.80%，中频段选错 TTL 每天多付 19.755 元，给长尾误开缓存只多付 0.934 元；一个日期变量就能把命中率打到 0，比不缓存还贵 25%。附六张表与零依赖脚本。"
+    },
+    {
     file: "2026-12-26-recall-coupon-face-value-layer-gate",
     en: { title: "Do Not Set a Win-Back Coupon Face Value From the Pooled Curve: a 222k Pooled Gain Becomes a 26k Loss Once You Split the Pool Into Four Layers", summary: "Do not pick a win-back coupon face value off the pooled curve. On a 60,000-customer dormant pool at 268 CNY AOV, 42% margin and 8.6% natural repurchase, the break-even lift is (natural repurchase x face value + touch cost) over (gross margin - face value): 0.88pp for 10 CNY, 8.01pp for 54 CNY and 68.83pp for 100 CNY, with no solution as the face value nears 112.56 CNY. The pooled curve peaks at 53.5 CNY for 222,014.9 CNY, yet 8.6pp of the 22.73% post-coupon repurchase is deadweight, 276,060 CNY or 37.8% of coupon cost. Split into four layers (12,000 / 9,000 / 15,000 / 24,000 at 21.4% / 6.2% / 18.1% / 3.1%) the same 54 CNY coupon returns -7.70, +7.26, -6.31 and +3.99 CNY per customer for -26,079.5 CNY weighted, and only mailing L2 and L4 at 56.5 CNY yields 161,505.4 CNY. A 299 CNY minimum spend lifts it to 240,813.8 CNY, and margin 30.2% with natural repurchase 15.9% are hard veto lines. Six tables and a zero-dependency script." },
     title: "老客召回券别按汇总曲线拍面额：全池算赚 22.2 万，按四层人群落地亏 2.6 万",
