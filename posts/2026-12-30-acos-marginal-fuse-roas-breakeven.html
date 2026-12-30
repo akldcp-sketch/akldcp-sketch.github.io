@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏 - 扶摇</title>
+  <meta name="description" content="整体 ACoS 26.55% 掩盖第 3 档已亏。客单 68 美元、边际贡献率 42%，打平 ROAS 1/0.42=2.381；八档预算上报最优 300 美元，扣掉 10%–48% 归因重叠后真实最优仅 200 美元，第 3 档临界重叠率 20.10% 对实测 22% 已越线，第 4 档零重叠也亏。附七张表与脚本。">
+  <meta property="og:title" content="广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏 - 扶摇">
+  <meta property="og:description" content="整体 ACoS 26.55% 掩盖第 3 档已亏。客单 68 美元、边际贡献率 42%，打平 ROAS 1/0.42=2.381；八档预算上报最优 300 美元，扣掉 10%–48% 归因重叠后真实最优仅 200 美元，第 3 档临界重叠率 20.10% 对实测 22% 已越线，第 4 档零重叠也亏。附七张表与脚本。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏 - 扶摇">
+  <meta name="twitter:description" content="整体 ACoS 26.55% 掩盖第 3 档已亏。客单 68 美元、边际贡献率 42%，打平 ROAS 1/0.42=2.381；八档预算上报最优 300 美元，扣掉 10%–48% 归因重叠后真实最优仅 200 美元，第 3 档临界重叠率 20.10% 对实测 22% 已越线，第 4 档零重叠也亏。附七张表与脚本。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html">
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding: 0 0 6px; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html"},"headline":"广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏","description":"整体 ACoS 26.55% 掩盖第 3 档已亏。客单 68 美元、边际贡献率 42%，打平 ROAS 1/0.42=2.381；八档预算上报最优 300 美元，扣掉 10%–48% 归因重叠后真实最优仅 200 美元，第 3 档临界重叠率 20.10% 对实测 22% 已越线，第 4 档零重叠也亏。附七张表与脚本。","inLanguage":"zh-CN","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"边际ROAS,ACoS,广告投放,归因重叠,盈亏平衡,投放熔断,增量实验,holdout,客单价,可支配边际贡献率"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏","item":"https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html"},"headline":"Do Not Sign Off on Ad Spend by Blended ACoS: the Marginal Fuse Is ROAS 2.38, and Tier 4 Loses Even With Zero Overlap","description":"A blended ACoS of 26.55% looks safe, yet tier 3 alone already loses money. At a 68 USD AOV and a 42% contribution margin the break-even marginal ROAS is 1 over 0.42, i.e. 2.381. On eight budget tiers the reported numbers peak at 300 USD, but after stripping 10% to 48% attribution overlap the true optimum is only 200 USD: tier 3 allows a 20.10% overlap while the measured overlap is 22%, and tier 4 loses even at zero overlap. Seven tables and a zero-dependency script.","inLanguage":"en","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operating","keywords":"marginal roas,acos,ad spend,attribution overlap,break-even,budget fuse,incrementality test,holdout,aov,contribution margin"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"Do Not Sign Off on Ad Spend by Blended ACoS: the Marginal Fuse Is ROAS 2.38, and Tier 4 Loses Even With Zero Overlap","item":"https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html"}]}</script>
+<body>
+<header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/img/favicon-32.png" alt="">扶摇</a>
+      <div class="nav-links">
+        <a href="../blog.html" data-i18n="nav.blog">最新文章</a>
+        <a href="../archive.html" data-i18n="nav.archive">文汇</a>
+        <a href="../business-thinking.html" data-i18n="nav.business">商业思维</a>
+        <a href="../ai-skill-practice.html" data-i18n="nav.aiSkill">AI技能包实战</a>
+        <a href="../faq.html" data-i18n="nav.faq">常见问题</a>
+        <a href="../newsletter.html" data-i18n="nav.newsletter">订阅</a>
+        <a href="../about.html" data-i18n="nav.about">关于</a>
+        <button class="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" data-i18n-attr="aria-label:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" data-i18n-toggle aria-label="切换语言">EN</button>
+      </div>
+    </nav>
+  </header>
+    <main>
+    <article class="post">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.acos.title">广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏</h1>
+        <p class="post-meta"><time datetime="2026-12-30">2026-12-30</time> · <span data-i18n="post.acos.tag">商业操盘</span></p>
+<div class="post-body">
+<p data-i18n="post.acos.lead">整体 ACoS 26.55% 的账户，第 3 档单档其实已经在亏钱。原因很简单：整体是平均值，亏的那一档被前面赚的档位摊平了。广告预算真正要回答的问题从来不是这盘生意赚不赚，而是再多花 1 美元赚不赚。客单 68 美元、可支配边际贡献率 42%，多花 1 美元要打平，需要 2.381 的边际 ROAS，也就是 42% 的边际 ACoS。下面把八档日预算摊开，同时算两套账：平台上报口径，和扣掉归因重叠之后的真实口径。先把结论摆出来：上报口径告诉你 300 美元最优，真实口径只有 200 美元；第 3 档临界重叠率 20.10%、实测 22%，已经越线 1.90 个百分点；第 4 档就算零重叠也是亏的。</p>
+<h2 data-i18n="post.acos.h1">一、边际不是平均：多花 1 美元的打平线是 ROAS 2.381</h2>
+<p data-i18n="post.acos.p1a">设客单价 P 为 68 美元，可支配边际贡献率 g 为 42%，也就是扣掉变动成本、平台佣金、履约与支付手续费之后，真正能拿去打广告的那部分。多卖 1 美元留下 0.42 美元；多花 1 美元广告费，只有它带来的新增收入乘 0.42 大于 1 美元时才划算。把这句话写成式子，就得到全部判断的底座。</p>
+<pre class="formula"><code>边际打平条件   g × Δ收入 − Δ花费 = 0
+边际打平 ROAS   →  1 ÷ g = 1 ÷ 0.42 = 2.3810
+边际临界 ACoS   →  g = 42.00%
+真实边际 ROAS   →  该档上报增量 ROAS × (1 − 归因重叠率)
+临界重叠率 o*   →  1 − 1 ÷ (该档上报增量 ROAS × g)</code></pre>
+<p data-i18n="post.acos.p1b">三个推论直接决定后面所有判断。第一，ROAS 大于 1 不等于赚钱，必须大于 2.381。第二，任何一档只要真实边际 ROAS 小于 2.381，加预算就是扩大亏损，与整盘 ACoS 漂不漂亮无关。第三，临界重叠率只由该档上报 ROAS 决定：上报 ROAS 越低，能容忍的归因虚高越小；当上报 ROAS 掉到 2.381 以下，临界重叠率变成负数，意味着这一档零重叠也不赚钱。</p>
+<h2 data-i18n="post.acos.h2">二、八档预算摊开：上报口径最优 300 美元，真实口径只有 200 美元</h2>
+<p data-i18n="post.acos.p2a">日预算从 100 到 800 美元，每档加 100。八档上报增量 ROAS 依次是 4.60、3.72、2.98、2.26、1.85、1.52、1.24、1.01，对应的归因重叠率是 10%、16%、22%、28%、34%、39%、44%、48%。重叠率指的是这一档里不开广告也会成交的份额，来自 holdout 或增量实验，不是从平台报表里倒推出来的。</p>
+<div class="table-wrap"><table><caption>表 1 八档日预算：上报口径与真实口径（客单 68 美元，可支配边际贡献率 42%）</caption>
+<thead><tr><th>累计预算</th><th>该档上报<br>增量 ROAS</th><th>归因<br>重叠率</th><th>该档上报<br>增量收入</th><th>该档真实<br>增量收入</th><th>累计上报<br>净贡献</th><th>累计真实<br>净贡献</th><th>上报整体<br>ACoS</th><th>真实整体<br>ACoS</th></tr></thead><tbody>
+<tr><td>100 美元</td><td>4.60</td><td>10%</td><td>460.00</td><td>414.00</td><td>93.20</td><td>73.88</td><td>21.74%</td><td>24.15%</td></tr>
+<tr><td>200 美元</td><td>3.72</td><td>16%</td><td>372.00</td><td>312.48</td><td>149.44</td><td>105.12</td><td>24.04%</td><td>27.53%</td></tr>
+<tr><td>300 美元</td><td>2.98</td><td>22%</td><td>298.00</td><td>232.44</td><td>174.60</td><td><strong>102.75</strong></td><td>26.55%</td><td><strong>31.29%</strong></td></tr>
+<tr><td>400 美元</td><td>2.26</td><td>28%</td><td>226.00</td><td>162.72</td><td>169.52</td><td>71.09</td><td>29.50%</td><td>35.66%</td></tr>
+<tr><td>500 美元</td><td>1.85</td><td>34%</td><td>185.00</td><td>122.10</td><td>147.22</td><td>22.37</td><td>32.45%</td><td>40.20%</td></tr>
+<tr><td>600 美元</td><td>1.52</td><td>39%</td><td>152.00</td><td>92.72</td><td>111.06</td><td>−38.69</td><td>35.44%</td><td>44.89%</td></tr>
+<tr><td>700 美元</td><td>1.24</td><td>44%</td><td>124.00</td><td>69.44</td><td>63.14</td><td>−109.52</td><td>38.53%</td><td>49.79%</td></tr>
+<tr><td>800 美元</td><td>1.01</td><td>48%</td><td>101.00</td><td>52.52</td><td>5.56</td><td><strong>−187.46</strong></td><td>41.71%</td><td><strong>54.85%</strong></td></tr>
+</tbody></table></div>
+<p data-i18n="post.acos.p2b">读表有三个要点。上报口径的净贡献在 300 美元见顶 174.60，之后才回落；真实口径在 200 美元见顶 105.12，第 3 档已经开始往下走，300 美元档比 200 美元档每天少赚 2.38 美元。更要命的是末端：上报口径到 800 美元还剩 +5.56，账面看着还活着；真实口径是 −187.46，一天亏 187 美元，两个口径差 193.02 美元/天，一年 70453.61 美元。按平台报表继续加预算，加的不是规模，是账面幻觉。</p>
+<p data-i18n="post.acos.p2c">把这个差距说透。如果盯的是上报净贡献最大，会停在 300 美元，多花的那 100 美元每天真实少赚 2.38 美元；如果盯的是上报还正就继续加，会一路加到 800 美元，真实每天比最优少 292.59 美元，一年 106793.60 美元。前者是小数点后的误差，后者是能把一个类目做死的量级。</p>
+<h2 data-i18n="post.acos.h3">三、临界重叠率：第 3 档 20.10%，实测 22%，越线 1.90 个百分点</h2>
+<p data-i18n="post.acos.p3a">表 2 就是熔断线。上报 ROAS 4.60 的档位能容忍 48.24% 的重叠，因为它本身够厚；报到 2.98 的档位只能容忍 20.10%，而实测已经 22%，越线 1.90 个百分点，不是接近临界，是已经过线。第 4 档起临界重叠率变成负数，说明问题已经不在归因，而在 ROAS 本身：哪怕一分钱都没有虚记，2.26 也撑不起 2.381。</p>
+<div class="table-wrap"><table><caption>表 2 临界重叠率：容忍上限与实测值对比（g = 42%）</caption>
+<thead><tr><th>档位</th><th>上报增量 ROAS</th><th>真实边际 ROAS</th><th>临界重叠率 o*</th><th>实测重叠率</th><th>判定</th></tr></thead><tbody>
+<tr><td>1</td><td>4.60</td><td>4.1400</td><td>48.24%</td><td>10.00%</td><td>通过</td></tr>
+<tr><td>2</td><td>3.72</td><td>3.1248</td><td>36.00%</td><td>16.00%</td><td>通过</td></tr>
+<tr><td>3</td><td>2.98</td><td>2.3244</td><td>20.10%</td><td>22.00%</td><td><strong>越线 1.90pp</strong></td></tr>
+<tr><td>4</td><td>2.26</td><td>1.6272</td><td>−5.35%</td><td>28.00%</td><td><strong>零重叠也亏</strong></td></tr>
+<tr><td>5</td><td>1.85</td><td>1.2210</td><td>−28.70%</td><td>34.00%</td><td>零重叠也亏</td></tr>
+<tr><td>6</td><td>1.52</td><td>0.9272</td><td>−56.64%</td><td>39.00%</td><td>零重叠也亏</td></tr>
+<tr><td>7</td><td>1.24</td><td>0.6944</td><td>−92.01%</td><td>44.00%</td><td>零重叠也亏</td></tr>
+<tr><td>8</td><td>1.01</td><td>0.5252</td><td>−135.74%</td><td>48.00%</td><td>零重叠也亏</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.acos.h4">四、第 4 档零重叠也亏：归因校准救不了结构性亏损</h2>
+<p data-i18n="post.acos.p4a">很多人的第一反应是去校准归因系统。校准是对的，但校准解决的是以为赚了其实没赚，解决不了明摆着亏。第 4 档上报 ROAS 2.26，打平要 2.381，缺口 0.121，折成收入缺口约 12.1%；第 8 档上报 1.01，缺口 1.371，折成收入缺口 135.7%。这两档的重叠率退到 0 也翻不了正。区别在于：前一种情况调报表，后一种情况砍预算，混在一起处理只会两边都做不好。</p>
+<h2 data-i18n="post.acos.h5">五、毛利率动一档，熔断点跟着平移一档</h2>
+<p data-i18n="post.acos.p5a">42% 不是常数。把 g 换成 25%、30%、38%、50%、55%，临界 ROAS 分别是 4.000、3.333、2.632、2.000、1.818，真实口径的熔断档从第 2 档一路挪到第 4 档，最优预算从 100 美元挪到 300 美元。所以该投多少这个问题本身缺一个参数：g 是多少。促销让利、退货率上升、履约涨价都会把 g 往下压，g 一降熔断点就提前。</p>
+<div class="table-wrap"><table><caption>表 3 毛利率灵敏度：g 一动，临界 ROAS 与熔断档跟着平移</caption>
+<thead><tr><th>可支配边际贡献率 g</th><th>临界 ROAS 1/g</th><th>真实熔断档</th><th>真实最优预算</th><th>该档真实净贡献</th></tr></thead><tbody>
+<tr><td>25%</td><td>4.000</td><td>第 2 档</td><td>100 美元</td><td>3.50</td></tr>
+<tr><td>30%</td><td>3.333</td><td>第 2 档</td><td>100 美元</td><td>24.20</td></tr>
+<tr><td>38%</td><td>2.632</td><td>第 3 档</td><td>200 美元</td><td>76.06</td></tr>
+<tr><td>42%</td><td>2.381</td><td>第 3 档</td><td>200 美元</td><td><strong>105.12</strong></td></tr>
+<tr><td>50%</td><td>2.000</td><td>第 4 档</td><td>300 美元</td><td>179.46</td></tr>
+<tr><td>55%</td><td>1.818</td><td>第 4 档</td><td>300 美元</td><td>227.41</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.acos.h6">六、重叠率算错 10 个百分点，预算只推错一档</h2>
+<p data-i18n="post.acos.p6a">重叠率是最容易被估错的一项。把八档重叠率整体下移 10 个百分点，熔断档从第 3 档退到第 4 档，真实最优从 200 美元回到 300 美元，净贡献从 105.12 涨到 150.21；整体上移 10 个百分点，最优仍是 200 美元，净贡献掉到 70.18。也就是说，重叠率的误差主要影响能赚多少，对停在哪的影响只有一档。这个结论有用：不必为了把重叠率算到小数点后而停下投放，但必须清楚自己在哪一档。</p>
+<div class="table-wrap"><table><caption>表 4 重叠率整体平移 ±10 个百分点对熔断点与最优预算的影响</caption>
+<thead><tr><th>情形</th><th>八档重叠率</th><th>真实熔断档</th><th>真实最优预算</th><th>该档真实净贡献</th></tr></thead><tbody>
+<tr><td>整体下移 10pp</td><td>0/6/12/18/24/29/34/38%</td><td>第 4 档</td><td>300 美元</td><td>150.21</td></tr>
+<tr><td>基准</td><td>10/16/22/28/34/39/44/48%</td><td>第 3 档</td><td>200 美元</td><td><strong>105.12</strong></td></tr>
+<tr><td>整体上移 10pp</td><td>20/26/32/38/44/49/54/58%</td><td>第 3 档</td><td>200 美元</td><td>70.18</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.acos.h7">七、分档贡献率：把 42% 摊成 45/40/36，最优回到 300 美元</h2>
+<p data-i18n="post.acos.p7a">前面用的是统一 42%，现在按档给：前 3 档 45%，吃的是精准流量、退货低；第 4 到 5 档 40%；第 6 到 8 档 36%，泛流量、退货高、履约吃紧。结果真实净贡献峰值出现在 300 美元、131.51，比统一 42% 口径高出 26.39；熔断档是第 4 档，因为该档 g 只有 40%，临界 ROAS 2.5，而真实边际只有 1.6272。这张表的价值不在数字，在于否掉全局一个毛利的做法：熔断永远发生在下一档，判断的是下一档的 g，不是账户平均值。</p>
+<div class="table-wrap"><table><caption>表 5 分档贡献率 45/45/45/40/40/36/36/36：真实净贡献的重心回到第 3 档</caption>
+<thead><tr><th>档位</th><th>该档 g</th><th>真实边际 ROAS</th><th>累计真实净贡献</th></tr></thead><tbody>
+<tr><td>1</td><td>45%</td><td>4.1400</td><td>86.30</td></tr>
+<tr><td>2</td><td>45%</td><td>3.1248</td><td>126.92</td></tr>
+<tr><td>3</td><td>45%</td><td>2.3244</td><td><strong>131.51</strong></td></tr>
+<tr><td>4</td><td>40%</td><td>1.6272</td><td>48.66</td></tr>
+<tr><td>5</td><td>40%</td><td>1.2210</td><td>−2.50</td></tr>
+<tr><td>6</td><td>36%</td><td>0.9272</td><td>−118.87</td></tr>
+<tr><td>7</td><td>36%</td><td>0.6944</td><td>−193.88</td></tr>
+<tr><td>8</td><td>36%</td><td>0.5252</td><td>−274.97</td></tr>
+</tbody></table></div>
+<h2 data-i18n="post.acos.h8">八、holdout 撑不起 3% 增量：8 周窗口只够测到 6.72%</h2>
+<p data-i18n="post.acos.p8a">那能不能直接把重叠率测出来？可以先算账。基准转化率 2.8%、双尾 5%、功效 80%，两比例 Z 检验下每组所需曝光 614298；站点日均 8900 个访客，等于 69.0 天一组，两组并行也要两个多月。八档同时比较则要 Bonferroni 把 α 压到 0.00625，每组 1000501 曝光、112.4 天。反过来看窗口能力：7 天窗口每组 62300 曝光，只能检出 9.57% 的相对增量；14 天 6.72%；30 天 4.57%。</p>
+<div class="table-wrap"><table><caption>表 6 holdout 样本量（基准转化率 2.8%、双尾 5%、功效 80%、日均 8900 访客）</caption>
+<thead><tr><th>要检出的相对增量</th><th>单臂每组曝光</th><th>折合天数</th><th>八臂 Bonferroni 每组曝光</th><th>折合天数</th></tr></thead><tbody>
+<tr><td>3%</td><td>614,298</td><td>69.0 天</td><td>1,000,501</td><td>112.4 天</td></tr>
+<tr><td>5%</td><td>223,259</td><td>25.1 天</td><td>363,620</td><td>40.9 天</td></tr>
+<tr><td>10%</td><td>57,132</td><td>6.4 天</td><td>93,050</td><td>10.5 天</td></tr>
+<tr><td>20%</td><td>14,939</td><td>1.7 天</td><td>24,330</td><td>2.7 天</td></tr>
+<tr><td>窗口能力：7 天</td><td>62,300</td><td>—</td><td>可检出 9.57%</td><td>八臂 12.29%</td></tr>
+<tr><td>窗口能力：14 天</td><td>124,600</td><td>—</td><td>可检出 6.72%</td><td>八臂 8.61%</td></tr>
+<tr><td>窗口能力：30 天</td><td>267,000</td><td>—</td><td>可检出 4.57%</td><td>八臂 5.85%</td></tr>
+</tbody></table></div>
+<p data-i18n="post.acos.p8b">结论很硬：少于 8 周，5% 以下的增量测不出来，3% 更测不出来。这解释了为什么现实里重叠率总是估的，不是不想测，是样本量不够加上季节漂移。所以口径上要认两件事：重叠率只能拿到量级，10% 还是 30%；而熔断决策必须建立在零重叠是否也亏这条硬线上。表 2 第 4 档就是这条硬线的用法。</p>
+<h2 data-i18n="post.acos.h9">九、档位粒度：连续等边际点 288.6 美元，只值 8.24 美元一天</h2>
+<p data-i18n="post.acos.p9a">离散八档是妥协。把八档的边际真实 ROAS 对区间中点（50、150 一直到 750）做线性拟合，得 m(x) = 3.8256 − 0.005006x，与临界 2.381 的交点在 288.56 美元。也就是说 200 到 288.6 这一段其实还有正边际，只是档位粒度太粗，看不见。按拟合曲线积分，这一段能多拿 8.24 美元/天、一年 3009.35 美元。</p>
+<div class="table-wrap"><table><caption>表 7 线性拟合 m(x) = 3.8256 − 0.005006x 的残差（区间中点，单位：美元与 ROAS）</caption>
+<thead><tr><th>区间中点（美元）</th><th>拟合值</th><th>实测值</th><th>残差</th></tr></thead><tbody>
+<tr><td>50</td><td>3.5753</td><td>4.1400</td><td>−0.5647</td></tr>
+<tr><td>150</td><td>3.0746</td><td>3.1248</td><td>−0.0502</td></tr>
+<tr><td>250</td><td>2.5740</td><td>2.3244</td><td>+0.2496</td></tr>
+<tr><td>450</td><td>1.5727</td><td>1.2210</td><td>+0.3517</td></tr>
+<tr><td>750</td><td>0.0708</td><td>0.5252</td><td>−0.4544</td></tr>
+</tbody></table></div>
+<p data-i18n="post.acos.p9b">拟合残差要摆出来看：中点 50 处残差 −0.5647，中点 450 处 +0.3517，中点 750 处 −0.4544，说明真实曲线比直线更陡、两头更弯，288.6 这个数只当量级参考。落地不用这么细：把预算档从 100 美元缩到 50 美元，粗解与连续解的差就从 88.56 掉到 20 美元量级。别为了 8 美元一天去建一套调参系统，但也别把 200 当成精确最优。</p>
+<h2 data-i18n="post.acos.h10">十、可复现代码：三行核心，一张表复算全部结论</h2>
+<p data-i18n="post.acos.p10a">下面的脚本零依赖，只改开头四个参数就能换一套数据。核心只有三行：累计真实收入、真实净贡献、真实边际 ROAS。任何人拿到自己的分档报表，替换两个列表就能重算。</p>
+<pre><code>#!/usr/bin/env python3
+# 边际熔断 ROAS：八档预算全部核算（零依赖）
+AOV, G, STEP = 68.0, 0.42, 100.0          # 客单价 / 可支配边际贡献率 / 每档增量花费
+MROAS = [4.60, 3.72, 2.98, 2.26, 1.85, 1.52, 1.24, 1.01]   # 各档上报增量 ROAS
+OVER  = [0.10, 0.16, 0.22, 0.28, 0.34, 0.39, 0.44, 0.48]   # 各档归因重叠率
+
+ROAS_STAR = 1.0 / G                       # 2.3810 —— 边际打平线
+cum_rep = cum_tru = cum_spend = 0.0
+rows = []
+for i, (m, o) in enumerate(zip(MROAS, OVER), 1):
+    cum_rep   += STEP * m                 # 累计上报收入
+    cum_tru   += STEP * m * (1 - o)       # ① 累计真实收入
+    cum_spend += STEP
+    rows.append(dict(k=i, spend=cum_spend, m=m, o=o,
+                     rep_net=cum_rep * G - cum_spend,          # 上报净贡献
+                     tru_net=cum_tru * G - cum_spend,          # ② 真实净贡献
+                     tru_mroas=m * (1 - o),                    # ③ 真实边际 ROAS
+                     o_crit=1 - 1.0 / (m * G)))                # 临界重叠率
+
+for r in rows:
+    print("%d档 %4.0f美元 | 上报ROAS %.2f | 重叠 %4.1f%% | 上报净 %8.2f | 真实净 %8.2f"
+          " | 真实边际 %.4f | 临界重叠 %+7.2f%% %s"
+          % (r["k"], r["spend"], r["m"], r["o"] * 100, r["rep_net"], r["tru_net"],
+             r["tru_mroas"], r["o_crit"] * 100,
+             "越线" if r["o"] &gt; r["o_crit"] else ""))
+
+best_rep = max(rows, key=lambda r: r["rep_net"])
+best_tru = max(rows, key=lambda r: r["tru_net"])
+cut_tru  = next(r["k"] for r in rows if r["tru_mroas"] &lt; ROAS_STAR)
+cut_rep  = next(r["k"] for r in rows if r["m"] &lt; ROAS_STAR)
+print("上报口径最优 %.0f 美元(%.2f) | 真实口径最优 %.0f 美元(%.2f)"
+      % (best_rep["spend"], best_rep["rep_net"], best_tru["spend"], best_tru["tru_net"]))
+print("熔断档: 上报第 %d 档 / 真实第 %d 档" % (cut_rep, cut_tru))</code></pre>
+<p data-i18n="post.acos.p10b">参数口径必须写清：客单价 68 美元、可支配边际贡献率 42%、每档增量 100 美元，全部是演示用的构造数据，不指向任何具体账户；重叠率按不开广告也会成交的份额理解，取 holdout 或增量实验的估计值。真实使用时，把自己账户的分档报表导出来替换两个列表，其余不动。</p>
+<h2 data-i18n="post.acos.h11">十一、落地清单：五件事，按顺序做</h2>
+<p data-i18n="post.acos.p11a">一、先算 g，再谈 ACoS。g 不落到小数点后两位，所有 ROAS 门槛都是猜的。二、把预算报表拆成档，每档单独看增量 ROAS；整盘 ACoS 只用于对外汇报，不用于决策。三、建立零重叠硬线，上报 ROAS 小于等于 1/g 的档位直接砍，不与归因校准混谈。四、重叠率只做量级判断，要做 5% 以下的增量检验先算样本量，算不出来就别做。五、熔断点每季度重算，g 变了门槛就变；促销季与旺季退货期单独一套。</p>
+<h2 data-i18n="post.acos.h12">十二、一句话收束</h2>
+<p data-i18n="post.acos.p12">《孙子·谋攻》讲知彼知己，百战不殆。广告报表是那个己，归因重叠是那个彼；整体 ACoS 只是把两边的糊涂账平均了一下，看着体面。真正决定生死的，是下一档那 100 美元花出去、扣掉本该发生的成交之后还剩几分钱。算得出来，就停在该停的地方；算不出来，就先把预算砍到零重叠也亏的那条线之前。</p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

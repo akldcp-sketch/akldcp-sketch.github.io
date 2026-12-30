@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>整体 ACoS 26.55% 掩盖了单档亏损。客单 68 美元、可支配边际贡献率 42%，边际打平 ROAS 是 1/0.42=2.381、临界 ACoS 42%；八档日预算（每档加 100 美元）上报增量 ROAS 4.60 到 1.01，归因重叠 10% 到 48%，上报口径净贡献在 300 美元见顶 174.60，真实口径只有 200 美元见顶 105.12，300 档比 200 档每天少赚 2.38 美元。临界重叠率第 3 档 20.10% 而实测 22%，越线 1.90 个百分点；第 4 档起临界重叠率为负，零重叠也亏。推到 800 美元上报还余 +5.56，真实 −187.46，差 193.02 美元/天、一年 70453.61 美元。毛利率 25% 到 55% 把熔断档从第 2 档挪到第 4 档；重叠率整体错 10pp 只挪一档；holdout 每组 614298 曝光才能检出 3% 增量，8 周窗口只够测 6.72%；连续等边际点 288.6 美元只值 8.24 美元/天。附七张表与零依赖脚本。</description>
+    </item>
     <item>
       <title>提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html</link>

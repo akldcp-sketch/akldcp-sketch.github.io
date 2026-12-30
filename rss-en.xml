@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Do Not Sign Off on Ad Spend by Blended ACoS: the Marginal Fuse Is ROAS 2.38, and Tier 4 Loses Even With Zero Overlap</title>
+      <link>https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Business Operating</category>
+      <description>A blended ACoS of 26.55% hides a losing tier. At a 68 USD AOV and 42% contribution margin the break-even marginal ROAS is 1/0.42 = 2.381 (marginal ACoS 42%). Across eight 100-USD budget tiers, reported incremental ROAS runs from 4.60 down to 1.01 with attribution overlap from 10% to 48%: the reported net peaks at 300 USD with 174.60, the true net peaks at 200 USD with 105.12, and tier 3 earns 2.38 USD less per day than tier 2. Tier 3 tolerates a 20.10% overlap while the measured figure is 22%, 1.90 points over the line; from tier 4 on the tolerated overlap turns negative, so it loses even at zero overlap. Pushed to 800 USD the reported net is still +5.56 while the true net is -187.46: 193.02 USD a day, 70453.61 USD a year. Margin from 25% to 55% moves the fuse from tier 2 to tier 4, a 10pp overlap error moves the budget by one tier, a holdout needs 614,298 impressions per arm to detect a 3% lift (an 8-week window only resolves 6.72%), and the continuous equal-margin point of 288.6 USD is worth just 8.24 USD a day. Seven tables and a zero-dependency script.</description>
+    </item>
     <item>
       <title>Do Not Sign Off on Prompt Caching by Hit Rate: the Break-Even Is 21.74%, and Any Skill Pack Under 154 Calls a Day Just Pays the Write Premium</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-28-prompt-cache-hit-rate-breakeven-gate.html</link>

@@ -1,6 +1,14 @@
 /* 博客文章数据源：所有页面共享，新增文章只需在这里加一条 */
 window.POSTS_DATA = [
     {
+    file: "2026-12-30-acos-marginal-fuse-roas-breakeven",
+    en: { title: "Do Not Sign Off on Ad Spend by Blended ACoS: the Marginal Fuse Is ROAS 2.38, and Tier 4 Loses Even With Zero Overlap", summary: "A blended ACoS of 26.55% hides a losing tier. At a 68 USD AOV and 42% contribution margin the break-even marginal ROAS is 1/0.42 = 2.381 (marginal ACoS 42%). Across eight 100-USD budget tiers, reported incremental ROAS runs from 4.60 down to 1.01 with attribution overlap from 10% to 48%: the reported net peaks at 300 USD with 174.60, the true net peaks at 200 USD with 105.12, and tier 3 earns 2.38 USD less per day than tier 2. Tier 3 tolerates a 20.10% overlap while the measured figure is 22%, 1.90 points over the line; from tier 4 on the tolerated overlap turns negative, so it loses even at zero overlap. Pushed to 800 USD the reported net is still +5.56 while the true net is -187.46: 193.02 USD a day, 70453.61 USD a year. Margin from 25% to 55% moves the fuse from tier 2 to tier 4, a 10pp overlap error moves the budget by one tier, a holdout needs 614,298 impressions per arm to detect a 3% lift (an 8-week window only resolves 6.72%), and the continuous equal-margin point of 288.6 USD is worth just 8.24 USD a day. Seven tables and a zero-dependency script." },
+    title: "广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏",
+    date: "2026-12-30",
+    tag: "商业操盘",
+    summary: "整体 ACoS 26.55% 掩盖了单档亏损。客单 68 美元、可支配边际贡献率 42%，边际打平 ROAS 是 1/0.42=2.381、临界 ACoS 42%；八档日预算（每档加 100 美元）上报增量 ROAS 4.60 到 1.01，归因重叠 10% 到 48%，上报口径净贡献在 300 美元见顶 174.60，真实口径只有 200 美元见顶 105.12，300 档比 200 档每天少赚 2.38 美元。临界重叠率第 3 档 20.10% 而实测 22%，越线 1.90 个百分点；第 4 档起临界重叠率为负，零重叠也亏。推到 800 美元上报还余 +5.56，真实 −187.46，差 193.02 美元/天、一年 70453.61 美元。毛利率 25% 到 55% 把熔断档从第 2 档挪到第 4 档；重叠率整体错 10pp 只挪一档；holdout 每组 614298 曝光才能检出 3% 增量，8 周窗口只够测 6.72%；连续等边际点 288.6 美元只值 8.24 美元/天。附七张表与零依赖脚本。"
+    },
+    {
     file: "2026-12-28-prompt-cache-hit-rate-breakeven-gate",
     en: { title: "Do Not Sign Off on Prompt Caching by Hit Rate: the Break-Even Is 21.74%, and Any Skill Pack Under 154 Calls a Day Just Pays the Write Premium", summary: "Prompt caching breaks even at a 21.74% hit rate: over a 10-hour day any skill pack under 154 calls just pays the write premium. A 5-minute TTL on all 20 packs saves only 36.80%, a wrong TTL in the mid band costs 19.755 CNY a day, and one date variable drops the hit rate to zero, 25% dearer than no caching." },
     title: "提示词缓存别按命中率拍板：临界命中率 21.74%，单包日请求不到 154 次全是白付写入溢价",
