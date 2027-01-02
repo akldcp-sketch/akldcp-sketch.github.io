@@ -5,9 +5,17 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>Business operations, cross-border growth and AI skill packs — field notes from running a 49-store, 9-brand operation.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss-en.xml" rel="self" type="application/rss+xml"/>
-    <item>
+        <item>
+      <title>A Backup Supplier Is Not Safety Stock: Switching Latency kappa 0.67 Is Already Over the Line, and the Penalty Only Covers 11.46%</title>
+      <link>https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>Business Operating</category>
+      <description>Two phrases do the most damage in supply talks: we have a backup supplier, and the contract carries a penalty. With a 30-day main lead time, a 20-day switching latency and five days of stock, the result is 15 hard stockout days, a 3,000-unit gap and 66,000 USD of lost gross profit; adding 9,240 USD of ranking-recovery loss and 29,500 USD of switching cost gives 104,740 USD. A penalty capped at 10 percent of a 120,000 USD batch, i.e. 12,000 USD, yields a loss-difference coverage of only 11.46 percent, and closing it at 0.8 needs an 83,792 USD cap, or 0.70 times goods value. Switching latency divided by main lead time gives kappa: a local quick-response plant runs 0.400, a domestic standby on air freight 0.667, a nearby plant on ocean freight 1.333, and only a ready-stock trader and a second production line at five days arrive before stock runs out. Carrying fifteen days of safety stock costs 2,425 USD a month and breaks even at a 2.3153 percent monthly stockout probability, 24.50 percent annualised; across daily volumes from 50 to 800 the threshold only moves between 2.00 and 2.41 percent, so small volume is no excuse. Of three options, no stock and safety stock cross at 4.0417 percent, while routine standby purchasing costs a flat 48,000 USD a month and only wins at a 5 percent probability if the premium is at most 0.777 USD a unit. Seven tables and a zero-dependency script.</description>
+    </item>
+<item>
       <title>Do Not Sign Off on Ad Spend by Blended ACoS: the Marginal Fuse Is ROAS 2.38, and Tier 4 Loses Even With Zero Overlap</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</link>
       <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</guid>

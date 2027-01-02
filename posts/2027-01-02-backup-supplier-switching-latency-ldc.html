@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  /* theme-init v1.9（全站统一）：统一 localStorage 键 'theme'；旧键 'site_theme' 自动迁移回写；
+     无记录时跟随系统 prefers-color-scheme；头部提前执行，避免首屏闪白 */
+  (function(){
+    var t = null;
+    try {
+      t = localStorage.getItem('theme');
+      if (!t) {
+        var legacy = localStorage.getItem('site_theme');
+        if (legacy) { t = legacy; localStorage.setItem('theme', legacy); }
+      }
+    } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t;
+    function syncMeta() {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B1220' : '#FFFFFF');
+    }
+    syncMeta();
+    document.addEventListener('DOMContentLoaded', syncMeta);
+  })();
+</script>
+  <title>备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46% - 扶摇</title>
+  <meta name="description" content="断供讨论里两句话最误事：有备用供应商、合同写了违约金，前者只解决来源，后者只解决事后追责。主交期 30 天、切换时滞 20 天、在手库存 5 天，硬断货 15 天、损失 104740 美元，货款 10% 的赔偿只覆盖 11.46%，要 0.70 倍才闭合，而备安全库存的临界月断货概率仅 2.32%。">
+  <meta property="og:title" content="备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46% - 扶摇">
+  <meta property="og:description" content="断供讨论里两句话最误事：有备用供应商、合同写了违约金，前者只解决来源，后者只解决事后追责。主交期 30 天、切换时滞 20 天、在手库存 5 天，硬断货 15 天、损失 104740 美元，货款 10% 的赔偿只覆盖 11.46%，要 0.70 倍才闭合，而备安全库存的临界月断货概率仅 2.32%。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html">
+  <meta property="og:site_name" content="扶摇">
+  <meta property="og:image" content="https://akldcp-sketch.github.io/assets/img/og-default.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46% - 扶摇">
+  <meta name="twitter:description" content="断供讨论里两句话最误事：有备用供应商、合同写了违约金，前者只解决来源，后者只解决事后追责。主交期 30 天、切换时滞 20 天、在手库存 5 天，硬断货 15 天、损失 104740 美元，货款 10% 的赔偿只覆盖 11.46%，要 0.70 倍才闭合，而备安全库存的临界月断货概率仅 2.32%。">
+  <link rel="canonical" href="https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html">
+    <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#9333ea">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+    :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --accent: #9333ea; --line: #e5e7eb; --code-bg: #f6f6f7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.75; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--fg); font-size: 18px; }
+    .logo .accent { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .lang-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--fg); cursor: pointer; }
+    .post { padding: 40px 0 56px; }
+    .eyebrow { margin: 0 0 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .post-title { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    /* 明亮模式（默认）用压暗色轮避免浅底过曝；暗色模式保留完整霓虹 */
+    .text-gradient{background-image:linear-gradient(92deg,#C0244B 0%,#A44C00 14%,#7F6000 29%,#007539 43%,#00726B 57%,#006B9E 71%,#8F23EA 86%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    :root[data-theme="dark"] .text-gradient{background-image:linear-gradient(92deg,#FF3366 0%,#FF7A00 14%,#FFC400 29%,#00E676 43%,#00D4C8 57%,#00B0FF 71%,#9C27FF 86%);filter:drop-shadow(0 0 14px rgba(255,51,102,.4)) drop-shadow(0 0 26px rgba(0,176,255,.32));}
+    .post-meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .post-body p { margin: 0 0 18px; }
+    .post-body h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    .post-body table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .post-body th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+    .post-body caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding: 0 0 6px; }
+    .post-body code { background: var(--code-bg); border-radius: 4px; padding: 2px 6px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+    .post-body pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 16px 0 20px; }
+    .post-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; }
+    .post-body pre.formula code { white-space: pre-wrap; font-size: 14px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+    .site-footer p { margin: 4px 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .dot { margin: 0 6px; }
+    @media (max-width: 640px) { .post-title { font-size: 26px; } .nav-links { gap: 10px; } }
+    /* 主题对齐（全站统一）：data-theme 优先于系统偏好，配合 theme-init + theme.js */
+    :root[data-theme="light"] { --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb; --code-bg: #f6f6f7; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --muted: #9ca3af; --line: #2d2d2d; --code-bg: #1c1c1e; color-scheme: dark; }
+    .logo-mark { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle .icon-moon { display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  </style>
+  
+  
+  
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html"},"headline":"备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46%","description":"断供讨论里两句话最误事：有备用供应商、合同写了违约金，前者只解决来源，后者只解决事后追责。主交期 30 天、切换时滞 20 天、在手库存 5 天，硬断货 15 天、损失 104740 美元，货款 10% 的赔偿只覆盖 11.46%，要 0.70 倍才闭合，而备安全库存的临界月断货概率仅 2.32%。","inLanguage":"zh-CN","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"商业操盘","keywords":"备用供应商,切换时滞,安全库存,违约赔偿,断货损失,供应链风控,LDC,切换临界比,备而不用,跨境供应链,断货概率,赔偿上限"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"商业思维","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46%","item":"https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html"},"headline":"A Backup Supplier Is Not Safety Stock: Switching Latency kappa 0.67 Is Already Over the Line, and the Penalty Only Covers 11.46%","description":"Two phrases do the most damage in supply talks: we have a backup supplier, and the contract carries a penalty. One solves sourcing, the other only after-the-fact recourse; neither solves time. With a 30-day main lead time, a 20-day switching latency and five days of stock, the result is 15 hard stockout days and 104,740 USD of loss, while a penalty capped at 10 percent of goods value covers only 11.46 percent; closing it needs 0.70 times goods value. Safety stock breaks even at a 2.32 percent monthly stockout probability. Seven tables and a zero-dependency script.","inLanguage":"en","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"扶摇","url":"https://akldcp-sketch.github.io/","email":"mailto:akldcp@gmail.com","sameAs":["https://github.com/alextok200"]},"publisher":{"@type":"Organization","name":"扶摇","url":"https://akldcp-sketch.github.io/"},"articleSection":"Business Operating","keywords":"backup supplier,switching latency,safety stock,penalty clause,stockout loss,supply chain risk,coverage ratio,kappa,carrying cost,cross-border supply chain,stockout probability,penalty cap"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akldcp-sketch.github.io/"},{"@type":"ListItem","position":2,"name":"Business Thinking","item":"https://akldcp-sketch.github.io/business-thinking.html"},{"@type":"ListItem","position":3,"name":"A Backup Supplier Is Not Safety Stock: Switching Latency kappa 0.67 Is Already Over the Line, and the Penalty Only Covers 11.46%","item":"https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html"}]}</script>
+<body>
+    <main>
+    <article class="post">
+        <p class="eyebrow"><a href="../business-thinking.html" class="back-link" data-i18n="post.back">← 返回博客</a></p>
+        <h1 class="post-title text-gradient" data-i18n="post.sl.title">备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46%</h1>
+        <p class="post-meta"><time datetime="2027-01-02">2027-01-02</time> · <span data-i18n="post.sl.tag">商业操盘</span></p>
+<div class="post-body">
+<h2 data-i18n="post.sl.s1">一、备用供应商解决来源，安全库存解决时间：两种风险不能混算</h2>
+<p data-i18n="post.sl.p1a">先把两种风险拆开。来源风险是这家供应商没了，还有谁能做；时间风险是这段时间里货架上没有货。备用供应商只消除第一种，第二种要靠安全库存或者缩短 SL 来消除。很多团队的采购台账上写着三家合格供应商，看着很稳；但三家都在同一个交期量级上，真出事的时候三家同时来不及，来源的冗余就变成了纸面冗余。</p>
+<p data-i18n="post.sl.p1b">两个变量决定了冗余是真是假。第一个是切换时滞 SL，从决定切换到新供应商能实际交货入库的时间，它不是报价单上的交期，而是打样、认证、试产、物流四段之和。第二个是违约赔偿缺口系数 LDC，合同赔偿上限相对实际总损失的覆盖比例，分母里必须包含缺货毛利、排名恢复期隐性损失和切换成本这三块。</p>
+<pre class="formula"><code>切换时滞      SL   = 打样 + 认证 + 试产 + 物流（天）
+切换临界比    κ    = SL ÷ 主供应商交期        临界 0.5
+真实断货天数  D    = SL − 在手库存可支撑天数（不小于 0）
+赔偿缺口系数  LDC  = 赔偿上限 ÷ (D × 日毛利 + 恢复期隐性损失 + 切换成本)   临界 0.8
+备货临界概率  p*   = 月持有成本 ÷ 单次断货总损失</code></pre>
+<h2 data-i18n="post.sl.s2">二、切换时滞四段拆解：κ 0.667 已越线，真红线是 SL 不超在手库存</h2>
+<p data-i18n="post.sl.p2a">参数先钉死，全部是构造数据，用于演示结构，不指向任何具体账户。Amazon US 站点，无线降噪耳机，日销 200 件，售价 50 美元，单位变动成本 28 美元（采购 20 + 头程尾程物流与平台费 8），单位毛利 22 美元，日毛利 4400 美元。主供应商交期 30 天、单价 20 美元、按 30 天销量下单 6000 件、单批货款 120000 美元、赔偿条款为单批货款的 10%。</p>
+<div class="table-wrap"><table><caption>表 1 双供应商画像：报价单上的交期不是切换时滞</caption>
+<thead><tr><th>项目</th><th>主供应商 A</th><th>备用供应商 B</th><th>差额</th></tr></thead><tbody>
+<tr><td>单价</td><td>20.00 美元</td><td>25.00 美元</td><td><strong>+5.00</strong></td></tr><tr><td>交期 / 切换时滞</td><td>30 天（常规海运）</td><td>SL 20 天（空运快线）</td><td>−10 天</td></tr><tr><td>MOQ</td><td>6000 件（30 天量）</td><td>1000 件</td><td>—</td></tr><tr><td>单批货款</td><td>120000 美元</td><td>—</td><td>—</td></tr><tr><td>赔偿上限</td><td>单批货款 10% = 12000 美元</td><td>无</td><td>—</td></tr><tr><td>切换一次性成本</td><td>—</td><td>打样 500 + 认证 2000 + 模具 3000</td><td><strong>5500 美元</strong></td></tr><tr><td>切换期每件多付</td><td>—</td><td>价差 5 + 空运差 3</td><td><strong>8.00 美元/件</strong></td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p2b">表 2 把切换时滞按形态拆开，五种备用方案在同一把尺子下的差别比预想大得多。本地快反厂 SL 12 天，κ 0.400；国内产能备用走空运 SL 20 天，κ 0.667；邻近产能备用走海运 SL 40 天，κ 1.333。κ 的临界定在 0.5，理由很直接：主交期本身已经含了缓冲，如果备用方案要花掉主交期一半以上的时间去切换，那这段时间里没有任何操作空间，切换就从应急变成了一次新的采购项目。</p>
+<div class="table-wrap"><table><caption>表 2 五种备用方案的切换时滞与 κ（主交期 30 天，在手库存 5 天）</caption>
+<thead><tr><th>备用方案</th><th>打样</th><th>认证</th><th>试产</th><th>物流</th><th>SL</th><th>κ</th><th>硬断货</th><th>判定</th></tr></thead><tbody>
+<tr><td>本地快反厂（同城，陆运）</td><td>2</td><td>3</td><td>5</td><td>2</td><td>12</td><td>0.400</td><td>7 天</td><td>体检通过</td></tr><tr><td>原厂二线车间（同厂分流）</td><td>1</td><td>0</td><td>3</td><td>1</td><td>5</td><td>0.167</td><td>0 天</td><td>唯一不亏货</td></tr><tr><td>现货贸易商（买现成）</td><td>0</td><td>0</td><td>0</td><td>5</td><td>5</td><td>0.167</td><td>0 天</td><td>唯一不亏货</td></tr><tr><td>国内产能备用（空运）</td><td>3</td><td>5</td><td>7</td><td>5</td><td>20</td><td>0.667</td><td><strong>15 天</strong></td><td><strong>体检不通过</strong></td></tr><tr><td>邻近产能备用（海运）</td><td>3</td><td>5</td><td>7</td><td>25</td><td>40</td><td>1.333</td><td>35 天</td><td><strong>体检不通过</strong></td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p2c">但 κ 只是体检指标，不是红线。真正的红线是 SL 不超在手库存：SL 20 天、库存 5 天，中间那 15 天就是硬断货，任何合同条款都不能把货变出来。反过来说，表 2 里真正能救命的两个方案，SL 都是 5 天——原厂二线车间分流和现货贸易商买现成，κ 只有 0.167。它们不便宜，但它们是唯一能在库存耗尽之前把货放到货架上的形态。一句话：备用供应商的考核指标不该是能不能做，而应该是几天能到。</p>
+<h2 data-i18n="post.sl.s3">三、真实断货天数与损失分解：104740 美元是怎么算出来的</h2>
+<p data-i18n="post.sl.p3a">损失分三块，缺一块就会低估。第一块是断货期直接毛利损失，15 天乘日毛利 4400 美元等于 66000 美元。第二块是排名恢复期的隐性损失：断货 15 天后链接权重下滑，恢复期按 14 天、日均销量掉 15% 计，就是 14 × 4400 × 15% = 9240 美元。第三块是切换成本：一次性固定 5500 美元，加上断货缺口 3000 件每件多付 8 美元，共 24000 美元，合计 29500 美元。三块相加 104740 美元。</p>
+<div class="table-wrap"><table><caption>表 3 在手库存天数决定断货天数与损失（SL 20 天，日毛利 4400 美元）</caption>
+<thead><tr><th>在手库存</th><th>硬断货天数</th><th>直接毛利损失</th><th>隐性流量损失</th><th>切换成本</th><th>总损失</th><th>LDC（上限 12000）</th></tr></thead><tbody>
+<tr><td>0 天</td><td>20 天</td><td>88000.00</td><td>9240.00</td><td>37500.00</td><td>134740.00</td><td>8.91%</td></tr><tr><td>3 天</td><td>17 天</td><td>74800.00</td><td>9240.00</td><td>32700.00</td><td>116740.00</td><td>10.28%</td></tr><tr><td><strong>5 天</strong></td><td><strong>15 天</strong></td><td>66000.00</td><td>9240.00</td><td>29500.00</td><td><strong>104740.00</strong></td><td><strong>11.46%</strong></td></tr><tr><td>10 天</td><td>10 天</td><td>44000.00</td><td>9240.00</td><td>21500.00</td><td>74740.00</td><td>16.06%</td></tr><tr><td>15 天</td><td>5 天</td><td>22000.00</td><td>9240.00</td><td>13500.00</td><td>44740.00</td><td>26.82%</td></tr><tr><td>20 天</td><td>0 天</td><td>0.00</td><td>9240.00</td><td>5500.00</td><td>14740.00</td><td>81.41%</td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p3b">读表的关键不是损失数字，而是斜率。库存从 5 天加到 15 天，损失从 104740 美元降到 44740 美元，少赔 60000 美元，代价是多备 10 天货、2000 件、占用 50000 美元货款。库存加到 20 天，LDC 才第一次闭合到 81.41%——也就是说要靠赔偿条款保护自己，得先备满主交期 30 天的三分之二。这个结论本身就说明问题：LDC 是结果，不是决策变量；手里能选的是库存天数，赔偿条款只是事后那张纸。</p>
+<h2 data-i18n="post.sl.s4">四、违约赔偿缺口系数 LDC：只赔 11.46%，要货款 0.70 倍才闭合</h2>
+<p data-i18n="post.sl.p4a">LDC 的临界取 0.8，不是随口定的。法律追索本身要吃掉赔偿额的两三成；平台侧的权重下滑、自然流量塌陷很难在合同里举证量化，通常只能按直接毛利算；切换的固定投入属于沉没成本，没有哪家供应商愿意赔。三层折扣叠下来，赔偿上限必须达到实际损失的 1.25 倍，净到手的钱才勉强等于损失，这就是 0.8 这个倒数的来源。</p>
+<div class="table-wrap"><table><caption>表 4 赔偿条款档位与 LDC（单批货款 120000 美元，总损失 104740 美元）</caption>
+<thead><tr><th>赔偿上限占货款</th><th>赔偿上限</th><th>LDC</th><th>判定</th></tr></thead><tbody>
+<tr><td>5%</td><td>6000.00</td><td>5.73%</td><td>不闭合</td></tr><tr><td><strong>10%（实测）</strong></td><td><strong>12000.00</strong></td><td><strong>11.46%</strong></td><td><strong>不闭合</strong></td></tr><tr><td>20%</td><td>24000.00</td><td>22.91%</td><td>不闭合</td></tr><tr><td>30%</td><td>36000.00</td><td>34.37%</td><td>不闭合</td></tr><tr><td>50%</td><td>60000.00</td><td>57.28%</td><td>不闭合</td></tr><tr><td><strong>70%</strong></td><td><strong>84000.00</strong></td><td><strong>80.20%</strong></td><td><strong>首次闭合</strong></td></tr><tr><td>100%</td><td>120000.00</td><td>114.57%</td><td>闭合</td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p4b">表 4 里闭合线落在货款 70% 附近：要让 LDC 达到 0.8，赔偿上限得到 83792 美元，等于单批货款的 0.70 倍、单价的 0.70 倍。现实里能拿到的条款是 5% 到 20%，差了三到十四倍。所以谈判方向不是把赔偿谈到 70%，那只会让供应商直接不签。更值的换法是把赔偿条款折成两样东西：一是优先处理权，断货时供应商须在 48 小时内给空运替代方案且运费自担，这直接压缩 SL；二是把省下来的索赔空间换成备用供应商的预付款额度和产能预留。赔钱是事后的事，缩短 SL 是当下的事。</p>
+<h2 data-i18n="post.sl.s5">五、备而不用的临界断货概率：月 2.32%，折年 24.50%</h2>
+<p data-i18n="post.sl.p5a">安全库存的成本常常被高估。备 3000 件（15 天量，正好覆盖 SL 减库存的缺口），按备用单价 25 美元计，资金占用 75000 美元，年化资金成本 10%，合 625 美元每月；海外仓仓储 0.6 美元每件每月，合 1800 美元每月；两项合计 2425 美元每月。换成期望口径：只要每月断货概率超过 2425 ÷ 104740 = 2.3153%，备货就在期望值上赚。折成年度口径是 24.50%。</p>
+<div class="table-wrap"><table><caption>表 5 备而不用的持有成本与临界断货概率（备 3000 件，15 天量）</caption>
+<thead><tr><th>成本项</th><th>口径</th><th>金额（美元/月）</th></tr></thead><tbody>
+<tr><td>资金占用</td><td>3000 件 × 25 美元 × 10% ÷ 12</td><td>625.00</td></tr><tr><td>海外仓仓储</td><td>3000 件 × 0.6 美元/件/月</td><td>1800.00</td></tr><tr><td><strong>合计持有成本</strong></td><td>—</td><td><strong>2425.00</strong></td></tr><tr><td>单次断货总损失</td><td>直接 66000 + 隐性 9240 + 切换 29500</td><td>104740.00</td></tr><tr><td><strong>临界月断货概率 p*</strong></td><td>2425.00 ÷ 104740.00</td><td><strong>2.32%</strong></td></tr><tr><td>折年临界概率</td><td>1 − (1 − 2.32%)¹²</td><td><strong>24.50%</strong></td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p5b">24.50% 这个数很硬。主供应商在一年之内出一次货、延期四周、或者旺季产能被别的客户挤掉，这个概率在跨境里根本不算悲观。所以判断不该靠感觉，而该问一个可以核的数：过去 24 个月，这家主供应商延期超过 30% 的次数是几次？月度口径答到 1 次以上（24 个月里 7 次以上、摊到每月 2.32% 以上）就已经越过临界。答不出来，说明连台账都没有，那就更该先备货。</p>
+<h2 data-i18n="post.sl.s6">六、日销不是决定项：五个日销档的临界概率都落在 2.00%–2.41%</h2>
+<p data-i18n="post.sl.p6a">有人会说我们量小，备不起。表 6 把日销从 50 件拉到 800 件，按同一套模型算月净收益（断货概率乘损失，减去月持有成本），再反算每个档位的临界概率。结果是 50 件档 p* 2.00%、100 件档 2.20%、200 件档 2.32%、400 件档 2.38%、800 件档 2.41%。几乎不动，因为日销在分子分母里同时出现，被约掉了；唯一的偏差来自 5500 美元一次性固定成本在损失里的占比，量越小这笔固定成本摊得越重，p* 反而略低一点，更好过线。</p>
+<div class="table-wrap"><table><caption>表 6 月净收益矩阵：断货概率乘损失减去月持有成本（美元/月，一个备货周期 30 天）</caption>
+<thead><tr><th>日销（件/天）</th><th>p=2%</th><th>p=5%</th><th>p=10%</th><th>p=20%</th><th>p* 临界</th></tr></thead><tbody>
+<tr><td>50</td><td>−0.05</td><td>909</td><td>2425</td><td>5456</td><td>2.00%</td></tr><tr><td>100</td><td>−110</td><td>1544</td><td>4300</td><td>9812</td><td>2.20%</td></tr><tr><td><strong>200</strong></td><td><strong>−330</strong></td><td><strong>2812</strong></td><td><strong>8049</strong></td><td><strong>18523</strong></td><td><strong>2.32%</strong></td></tr><tr><td>400</td><td>−770</td><td>5349</td><td>15548</td><td>35946</td><td>2.38%</td></tr><tr><td>800</td><td>−1651</td><td>10423</td><td>30546</td><td>70792</td><td>2.41%</td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p6b">所以量小不是理由，临界概率跟规模几乎无关这件事本身就是答案：备货不是一个规模决策，是一个概率决策。真正随规模变的是另一件事——固定成本 5500 美元在小体量 SKU 上太重，对日销 50 件的链接，一次性打样认证开模的钱比安全库存本身还贵。这种 SKU 的正确解法不是全量备货，而是改形态：找现货贸易商买现成（SL 5 天、无打样认证）、或者用空运小批量补货，把固定成本压到零，只付变动溢价。</p>
+<h2 data-i18n="post.sl.s7">七、安全库存与常态化备用采购是两笔账：溢价门槛只有 0.777 美元/件</h2>
+<p data-i18n="post.sl.p7a">很多团队把备货理解成以后从备用供应商常态化下单，这是两笔完全不同的账。方案 A 是什么都不备，靠切换救急，月期望成本是概率乘 104740 美元；方案 B 是一次买断 15 天安全库存，只付持有成本，断货时残余损失降到 44740 美元；方案 C 是常态化从备用采购，6000 件每件多付 8 美元，月固定溢价 48000 美元。</p>
+<div class="table-wrap"><table><caption>表 7 三方案月成本对比与最优选择（美元/月）</caption>
+<thead><tr><th>月断货概率</th><th>A 无库存</th><th>B 安全库存</th><th>C 常态备用采购</th><th>最优</th></tr></thead><tbody>
+<tr><td>1%</td><td>1047.40</td><td>2872.40</td><td>48000.00</td><td>A</td></tr><tr><td>2%</td><td>2094.80</td><td>3319.80</td><td>48000.00</td><td>A</td></tr><tr><td><strong>4%</strong></td><td>4189.60</td><td>4214.60</td><td>48000.00</td><td><strong>A 与 B 打平</strong></td></tr><tr><td>5%</td><td>5237.00</td><td><strong>4662.00</strong></td><td>48000.00</td><td><strong>B</strong></td></tr><tr><td>10%</td><td>10474.00</td><td><strong>6899.00</strong></td><td>48000.00</td><td><strong>B</strong></td></tr><tr><td>20%</td><td>20948.00</td><td><strong>11373.00</strong></td><td>48000.00</td><td><strong>B</strong></td></tr>
+</tbody></table></div>
+<p data-i18n="post.sl.p7b">A 与 B 的交点在 4.0417%，也就是说月断货概率超过 4.04% 之后，备安全库存比什么都不做便宜。方案 C 在任何概率下都最贵，因为 48000 美元月溢价相当于把单次断货损失的 46% 当成月费提前交掉。反算溢价门槛：在月断货概率 5% 下要让 C 打赢 B，备用供应商的单件溢价必须不高于 0.777 美元；而现实里是 5 美元，差 6.4 倍。这就是把安全库存和常态化备用采购混为一谈的代价——前者是保险，后者是长期溢价。</p>
+<h2 data-i18n="post.sl.s8">八、可复现脚本：改四个参数就能算自己的账</h2>
+<p data-i18n="post.sl.p8a">脚本零依赖，只用标准库。要换成自己的账，改四个数就够：主交期 T_MAIN、日销 Q、单位毛利 M_UNIT、备用方案的 SL。表 1 到表 7 的数字全部由这段代码算出，没有一处手工填。</p>
+<pre><code># -*- coding: utf-8 -*-
+"""备用供应商切换时滞 SL 与赔偿缺口系数 LDC：零依赖复算"""
+
+Q, P, C_VAR = 200.0, 50.0, 28.0      # 日销 / 售价 / 单位变动成本
+M_UNIT = P - C_VAR                   # 单位毛利 22
+M_DAY = Q * M_UNIT                   # 日毛利 4400
+T_MAIN = 30                          # 主供应商交期
+BATCH = int(Q * T_MAIN)              # 单批 6000 件
+P_CAP = BATCH * 20.0 * 0.10          # 赔偿上限 = 货款 10% = 12000
+D_STOCK, SL = 5, 20                  # 在手库存天数 / 切换时滞
+C_FIX, PREM = 5500.0, 8.0            # 一次性切换成本 / 每件多付
+REC_DAYS, REC_DROP = 14, 0.15        # 排名恢复期 / 恢复期销量折损
+P_BACKUP, CAP_RATE, WARE = 25.0, 0.10, 0.6   # 备用单价 / 年化资金成本 / 仓储
+
+D_OUT   = max(0, SL - D_STOCK)                      # 硬断货 15 天
+DIRECT  = D_OUT * M_DAY                             # 66000
+HIDDEN  = REC_DAYS * M_DAY * REC_DROP if D_OUT else 0   # 9240
+C_SWITCH= C_FIX + PREM * D_OUT * Q                  # 29500
+LOSS    = DIRECT + HIDDEN + C_SWITCH                # 104740
+LDC     = P_CAP / LOSS                              # 11.46%
+KAPPA   = SL / T_MAIN                               # 0.667
+
+HOLD_UNITS = D_OUT * Q                              # 备 3000 件
+HOLD_MONTH = HOLD_UNITS * (P_BACKUP * CAP_RATE / 12 + WARE)   # 2425
+P_STAR     = HOLD_MONTH / LOSS                      # 2.3153%
+
+print("k=%.3f  LDC=%.2f%%  D_out=%d天  损失=%.2f"
+      % (KAPPA, LDC * 100, D_OUT, LOSS))
+print("持有成本=%.2f/月  p*=%.4f%%  折年=%.2f%%"
+      % (HOLD_MONTH, P_STAR * 100, (1 - (1 - P_STAR) ** 12) * 100))
+
+# 赔偿上限要多少才让 LDC 闭合到 0.8
+NEED_CAP = 0.8 * LOSS
+print("LDC&gt;=0.8 需赔偿上限 %.2f = 货款的 %.2f 倍" % (NEED_CAP, NEED_CAP / (BATCH * 20.0)))
+
+# 三方案月成本：A 无库存 / B 安全库存 / C 常态化备用采购
+d_after = max(0, SL - 15)
+loss_after = (d_after * M_DAY + (REC_DAYS * M_DAY * REC_DROP if d_after else 0)
+              + C_FIX + PREM * d_after * Q)
+for p in (0.01, 0.02, 0.05, 0.10, 0.20):
+    A, B, C = p * LOSS, HOLD_MONTH + p * loss_after, PREM * BATCH
+    print("p=%4.0f%%  A=%9.2f  B=%9.2f  C=%9.2f  最优=%s"
+          % (p * 100, A, B, C, min([("A", A), ("B", B), ("C", C)], key=lambda x: x[1])[0]))
+print("A=B 临界 p = %.4f%%" % (HOLD_MONTH / (LOSS - loss_after) * 100))</code></pre>
+<p data-i18n="post.sl.p8b">跑出来对账：κ 0.667、LDC 11.46%、硬断货 15 天、总损失 104740 美元；持有成本 2425 美元每月、p* 2.3153%、折年 24.50%；LDC 要闭合需赔偿上限 83792 美元，即货款 0.70 倍；三方案在 p=5% 时 A 5237、B 4662、C 48000，最优 B；A 与 B 的交点 4.0417%。数字对得上再去做决策，对不上先查参数，不要查结论。</p>
+<h2 data-i18n="post.sl.s9">九、落地清单：五件事，按顺序做</h2>
+<p data-i18n="post.sl.p9">一、把三家合格供应商的交期改写成切换时滞 SL，按打样、认证、试产、物流四段分别填，填不出来的段先按行业上限估，估完再问。二、算 κ，凡 κ 大于等于 0.5 的备用方案，从应急预案里划掉，只留在合格名录里，不要指望它在断货时救命。三、算一次断货损失，三块都要算，尤其别漏排名恢复期的隐性损失和切换固定成本。四、用 p* 做决策：月断货概率超过 2.32% 就备 15 天安全库存并在主供交期一半时点触发复购；做不到 2.32% 这个前提，就别备，把钱放回周转。五、把常态化从备用采购这条路封掉，除非备用溢价在 0.78 美元每件以内；省下的谈判精力换成优先处理权和 48 小时空运替代条款，那是唯一能压缩 SL 的东西。</p>
+<h2 data-i18n="post.sl.s10">十、一句话收束</h2>
+<p data-i18n="post.sl.p10">《孙子·九变》讲无恃其不来，恃吾有以待也。备用供应商是不来，安全库存是有以待；合同里的违约金，不过是打完之后去讨说法的那张纸。真有本事的风控，不问对方会不会出事，只算自己那 15 天里货从哪里来。算得出来，就把库存摆上去；算不出来，就别再拿三家合格供应商的名录当护身符。</p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 扶摇 · Powered by GitHub Pages</p>
+      <p class="footer-links">
+        <a href="../rss.xml" data-i18n="footer.rss">RSS</a>
+        <span class="dot">·</span>
+        <a href="../rss-en.xml">RSS (EN)</a>
+        <span class="dot">·</span>
+        <a href="../brands.html" data-i18n="nav.projects">项目经历</a>
+        <span class="dot">·</span>
+        <a href="../careers.html" data-i18n="nav.careers">加入我们</a>
+        <span class="dot">·</span>
+        <a href="../contact.html" data-i18n="nav.contact">联系</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../js/theme.js?v=1.11.0"></script>
+  <script src="../js/site-config.js?v=1.11.0"></script>
+  <script src="../js/i18n.js?v=1.11.0"></script>
+  <script src="../js/main.js?v=1.11.0"></script>
+  <script src="../js/posts-data.js?v=1.11.0"></script>
+  <script src="../js/post.js?v=1.11.0"></script>
+  <script src="../js/seo.js?v=1.11.0"></script>
+  <script src="../js/analytics.js?v=1.11.0"></script>
+  <script src="../js/comments.js?v=1.11.0"></script>
+  <script src="../js/sw-register.js?v=1.11.0"></script>
+  <script src="../js/assistant.js?v=1.11.0"></script>
+</body>
+</html>

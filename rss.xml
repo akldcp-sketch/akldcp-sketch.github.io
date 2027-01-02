@@ -5,8 +5,16 @@
     <link>https://akldcp-sketch.github.io/blog.html</link>
     <description>商业操盘、跨境增长与 AI 技能包的实战笔记，来自一个 49 店铺、9 品牌的操盘现场。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://akldcp-sketch.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>备用供应商不等于安全库存：切换时滞 κ 0.67 已越线，违约金只赔 11.46%</title>
+      <link>https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html</link>
+      <guid isPermaLink="true">https://akldcp-sketch.github.io/posts/2027-01-02-backup-supplier-switching-latency-ldc.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>商业操盘</category>
+      <description>断供讨论里两句话最误事：有备用供应商、合同写了违约金。主交期 30 天、备用方案切换时滞 20 天、在手库存 5 天，硬断货 15 天、缺口 3000 件、直接毛利损失 66000 美元，加排名恢复期隐性损失 9240 美元与切换成本 29500 美元，总损失 104740 美元；合同赔偿上限取单批货款 120000 美元的 10%，即 12000 美元，赔偿缺口系数 LDC 只有 11.46%，要闭合到 0.8 需赔偿上限 83792 美元、等于货款 0.70 倍。切换临界比 κ 等于 SL 除以主交期，五种备用方案里本地快反 0.400、国内空运 0.667、邻近海运 1.333，只有 SL 5 天的现货贸易商与原厂二线车间能在库存耗尽前到货。备 15 天安全库存的持有成本 2425 美元每月，临界月断货概率 2.3153%、折年 24.50%；日销 50 件到 800 件，临界概率只在 2.00% 到 2.41% 之间波动，量小不是不备的理由。三方案对比：无库存与安全库存在 4.0417% 打平，常态化备用采购月溢价 48000 美元，要在 p=5% 下打赢安全库存，单件溢价必须不超过 0.777 美元。附七张表与零依赖脚本。</description>
+    </item>
     <item>
       <title>广告投放别按整体 ACoS 拍板：边际熔断 ROAS 2.38，第 4 档零重叠也亏</title>
       <link>https://akldcp-sketch.github.io/posts/2026-12-30-acos-marginal-fuse-roas-breakeven.html</link>
